@@ -39,7 +39,7 @@ Define the fundamental data types and traits that the storage engine will use. T
 | TICKET-02-005 | **StorageEngine Trait** | P0 | M | 🔴 | **REVISED** - fjall abstraction |
 | TICKET-02-006 | LSN and Sequence Types | P0 | S | 🔴 | |
 | TICKET-02-007 | Page Types and Constants | P0 | S | 🔴 | |
-| TICKET-02-008 | ecsdb-storage Crate Initialization | P0 | S | 🔴 | |
+| TICKET-02-008 | ecsdb-storage Crate Initialization | P0 | S | 🟢 | |
 | TICKET-02-009 | Key Encoding Module | P0 | M | 🔴 | |
 | TICKET-02-010 | Checksum Utilities | P1 | S | 🔴 | |
 | TICKET-02-011 | **fjall StorageEngine Adapter** | P0 | L | 🔴 | **NEW** - fjall implementation |

@@ -11,12 +11,12 @@
 Initialize the `ecsdb-storage` crate within the workspace. This crate will contain all storage engine types, traits, and implementations. Set up the crate structure, dependencies, and module organization to support the Sprint 02 deliverables.
 
 ## Acceptance Criteria
-- [ ] Crate created at `ecsdb-storage/`
-- [ ] Cargo.toml configured with required dependencies
-- [ ] Module structure established
-- [ ] Crate compiles successfully
-- [ ] Re-exports organized for clean public API
-- [ ] Error types established at crate root
+- [x] Crate created at `ecsdb-storage/`
+- [x] Cargo.toml configured with required dependencies
+- [x] Module structure established
+- [x] Crate compiles successfully
+- [x] Re-exports organized for clean public API
+- [x] Error types established at crate root
 
 ## Technical Details
 
@@ -162,13 +162,13 @@ ecsdb-storage/
 | `Cargo.toml` (workspace) | Modify | Add ecsdb-storage to members if not present |
 
 ## Testing Requirements
-- [ ] `cargo check -p ecsdb-storage` succeeds
-- [ ] `cargo doc -p ecsdb-storage` builds documentation
-- [ ] `cargo clippy -p ecsdb-storage` passes with no warnings
+- [x] `cargo check -p ecsdb-storage` succeeds
+- [x] `cargo doc -p ecsdb-storage` builds documentation
+- [x] `cargo clippy -p ecsdb-storage` passes with no warnings
 
 ## Definition of Done
-- [ ] Crate compiles with no warnings
-- [ ] Crate is a member of the workspace
-- [ ] Documentation builds successfully
-- [ ] Module structure ready for subsequent tickets
-- [ ] All dependency versions are consistent with workspace
+- [x] Crate compiles with no warnings
+- [x] Crate is a member of the workspace
+- [x] Documentation builds successfully
+- [x] Module structure ready for subsequent tickets
+- [x] All dependency versions are consistent with workspace

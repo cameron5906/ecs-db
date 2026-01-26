@@ -22,7 +22,7 @@
 | Sprint | Name | Status | Notes |
 |--------|------|--------|-------|
 | 01 | Foundation & Project Setup | 🟢 | All tickets complete |
-| 02 | Storage Core Types | 🔴 📝 | **REVISED**: Added fjall adapter, ComponentData, CF manager |
+| 02 | Storage Core Types | 🟡 📝 | **REVISED**: TICKET-02-008 complete, 11 tickets remaining |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 02 | TICKET-02-008 complete - ecsdb-storage crate initialization |
 | 2026-01-26 | 01 | **SPRINT 01 COMPLETE** - All 6 tickets done (foundation, error types, proto, config, CI/CD) |
 | 2026-01-26 | 01 | TICKET-01-006 complete - GitHub Actions CI/CD pipeline |
 | 2026-01-26 | 01 | TICKET-01-005 complete - Configuration types |
