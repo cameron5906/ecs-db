@@ -1,0 +1,138 @@
+# ECSdb Sprint Tracker
+
+## Status Legend
+- 🔴 Not Started
+- 🟡 In Progress
+- 🟢 Complete
+- ⏸️ Blocked
+- 📝 Revised (architectural changes)
+
+## Architectural Revision Notice
+
+> **IMPORTANT**: The following sprints have been revised due to architectural changes:
+>
+> | Change | Impact |
+> |--------|--------|
+> | **fjall as storage engine** | Sprint 03, 04, 05, 18 simplified (delegated to fjall) |
+> | **Per-component column families** | Sprint 02, 06, 10, 12 updated for column family storage |
+> | **New tickets created** | TICKET-02-011, TICKET-02-012, TICKET-04-016 |
+
+## Sprint Status
+
+| Sprint | Name | Status | Notes |
+|--------|------|--------|-------|
+| 01 | Foundation & Project Setup | 🔴 | - |
+| 02 | Storage Core Types | 🔴 📝 | **REVISED**: Added fjall adapter, ComponentData, CF manager |
+| 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
+| 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
+| 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
+| 06 | Indexing | 🔴 📝 | GIN index updated for column families |
+| 07 | Schema Registry | 🔴 | - |
+| 08 | Query Parser | 🔴 | - |
+| 09 | Query Planner | 🔴 | - |
+| 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
+| 11 | Transactions (MVCC) | 🔴 | - |
+| 12 | Temporal Features | 🔴 📝 | Per-component version history |
+| 13 | Relationships & Edges | 🔴 | - |
+| 14 | Uniqueness Constraints | 🔴 | - |
+| 15 | gRPC Server | 🔴 | - |
+| 16 | Client Library | 🔴 | - |
+| 17 | Scale-Ready Architecture | 🔴 | - |
+| 18 | Production Hardening | 🔴 📝 | **SIMPLIFIED**: Compaction delegated to fjall |
+
+## Revised Critical Path
+
+With fjall as the storage engine, the critical path is simplified:
+
+```
+Sprint 01 (Foundation)
+    ↓
+Sprint 02 (Storage Core + fjall adapter) ──── KEY SPRINT
+    ↓
+Sprint 03 (WAL) ← SIMPLIFIED: Only txn recovery layer
+    ↓
+Sprint 04 (MemTable/SSTable) ← SIMPLIFIED: fjall config only
+    ↓
+Sprint 06 (Indexing) ─────────────────────┐
+    ↓                                     │
+Sprint 11 (Transactions/MVCC) ────────────┤
+    ↓                                     │
+Sprint 07 (Schema Registry)               │
+Sprint 08 (Query Parser) ─────────────────┤
+    ↓                                     │
+Sprint 09 (Query Planner)                 │
+    ↓                                     │
+Sprint 10 (Query Executor) ───────────────┤
+Sprint 12 (Temporal) ─────────────────────┤
+Sprint 13 (Relationships) ────────────────┤
+Sprint 14 (Constraints) ──────────────────┘
+    ↓
+Sprint 15 (gRPC Server)
+    ↓
+Sprint 16 (Client) + Sprint 17 (Scale-Ready)
+    ↓
+Sprint 18 (Production)
+```
+
+**Note**: Sprint 05 (Buffer Pool) may be optional since fjall handles caching.
+
+## Milestone Definitions
+
+### M1: Storage Engine Core (REVISED)
+**Sprints:** 01-02 (plus simplified 03-04)
+**Deliverable:** Working fjall-based storage with column families, component data, WAL integration
+**Effort reduction:** ~60% less custom code due to fjall
+
+### M2: Indexing & Schema
+**Sprints:** 06-07
+**Deliverable:** B-Tree, bitmap (Roaring), and property indexes; schema validation
+
+### M3: Query Engine
+**Sprints:** 08-10
+**Deliverable:** Full Nebula.Queries parsing and execution with column family reads
+
+### M4: Transactions & Temporal
+**Sprints:** 11-12
+**Deliverable:** MVCC with snapshot isolation, per-component temporal queries
+
+### M5: Data Model Complete
+**Sprints:** 13-14
+**Deliverable:** Relationships and uniqueness constraints
+
+### M6: Server & Client
+**Sprints:** 15-16
+**Deliverable:** gRPC server with Rust client
+
+### M7: Production Ready
+**Sprints:** 17-18
+**Deliverable:** Scale-ready, crash recovery (simplified), observability
+
+## New Tickets Summary
+
+| Ticket | Sprint | Description |
+|--------|--------|-------------|
+| TICKET-02-011 | 02 | fjall StorageEngine adapter implementation |
+| TICKET-02-012 | 02 | Column family management for dynamic component types |
+| TICKET-04-016 | 04 | fjall configuration and tuning |
+
+## Deferred Tickets Summary
+
+The following tickets are **deferred** because fjall handles the functionality:
+
+| Sprint | Tickets | Reason |
+|--------|---------|--------|
+| 03 | 03-001 through 03-005, 03-007 through 03-009 | fjall built-in WAL |
+| 04 | 04-002 through 04-015 | fjall MemTable/SSTable handling |
+| 05 | TBD | fjall block cache |
+| 18 | 18-006 through 18-009 | fjall compaction |
+
+## Recent Updates
+
+| Date | Sprint | Update |
+|------|--------|--------|
+| 2026-01-26 | 02 | Added TICKET-02-011 (fjall adapter), TICKET-02-012 (CF manager) |
+| 2026-01-26 | 02 | Revised TICKET-02-004 (ComponentData), TICKET-02-005 (StorageEngine) |
+| 2026-01-26 | 03 | Simplified WAL tickets - delegated to fjall |
+| 2026-01-26 | 04 | Simplified MemTable/SSTable tickets - delegated to fjall |
+| 2026-01-26 | 04 | Added TICKET-04-016 (fjall configuration) |
+| - | - | Project initialized |
