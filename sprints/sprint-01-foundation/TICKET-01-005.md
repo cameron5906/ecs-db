@@ -11,12 +11,12 @@
 Define configuration structures for ECSdb including database configuration (storage settings, buffer pool, WAL) and server configuration (network, gRPC settings). All configurations should have sensible defaults and support serialization for file-based configuration.
 
 ## Acceptance Criteria
-- [ ] EcsDbConfig struct defined with all storage-related fields
-- [ ] ServerConfig struct defined with network settings
-- [ ] Default trait implemented with production-ready defaults
-- [ ] Serde serialization/deserialization support
-- [ ] Configuration validation methods
-- [ ] Builder pattern for ergonomic construction
+- [x] EcsDbConfig struct defined with all storage-related fields
+- [x] ServerConfig struct defined with network settings
+- [x] Default trait implemented with production-ready defaults
+- [x] Serde serialization/deserialization support
+- [x] Configuration validation methods
+- [x] Builder pattern for ergonomic construction
 
 ## Technical Details
 
@@ -397,15 +397,15 @@ impl EcsDbConfigBuilder {
 | ecsdb-core/src/lib.rs | Modify | Add config module export |
 
 ## Testing Requirements
-- [ ] Default configuration is valid
-- [ ] Configuration serializes/deserializes correctly
-- [ ] Validation catches invalid page sizes
-- [ ] Validation catches invalid buffer pool sizes
-- [ ] Builder pattern works correctly
-- [ ] wal_dir() returns correct paths
+- [x] Default configuration is valid
+- [x] Configuration serializes/deserializes correctly
+- [x] Validation catches invalid page sizes
+- [x] Validation catches invalid buffer pool sizes
+- [x] Builder pattern works correctly
+- [x] wal_dir() returns correct paths
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added
-- [ ] Default values reviewed for production use
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added
+- [x] Default values reviewed for production use
