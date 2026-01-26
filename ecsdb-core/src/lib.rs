@@ -25,6 +25,9 @@ pub mod jsonb;
 pub mod sequence;
 pub mod traits;
 
+// Re-exports for convenience
+pub use error::{EcsDbError, Result};
+
 #[cfg(test)]
 mod tests {
     #[test]
