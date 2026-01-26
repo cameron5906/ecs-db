@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "ecsdb-client",
     "ecsdb-core",
+    "ecsdb-index",
     "ecsdb-proto",
     "ecsdb-query",
     "ecsdb-server",

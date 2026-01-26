@@ -1,0 +1,25 @@
+[package]
+name = "ecsdb-index"
+description = "Indexing structures for ECSdb - B-Tree, Bitmap, and GIN indexes"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Error handling
+thiserror.workspace = true
+
+# Serialization (for serde derives on public types)
+serde = { workspace = true, features = ["derive"] }
+
+# Bitmap indexes
+roaring = "0.10"
+
+[dev-dependencies]
+# Testing
+tempfile.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
