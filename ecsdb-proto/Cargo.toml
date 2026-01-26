@@ -9,3 +9,9 @@ rust-version.workspace = true
 description = "Protocol buffer definitions for ECSdb"
 
 [dependencies]
+prost = { workspace = true }
+prost-types = "0.12"
+tonic = { workspace = true }
+
+[build-dependencies]
+tonic-build = "0.11"

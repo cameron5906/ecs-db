@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package ecsdb.v1;
+
+import "ecsdb/v1/entity.proto";
+import "ecsdb/v1/query.proto";
+
+// ECSdb gRPC service for entity and component operations.
+service EcsDb {
+  // Entity operations
+  rpc CreateEntity(CreateEntityRequest) returns (CreateEntityResponse);
+  rpc GetEntity(GetEntityRequest) returns (GetEntityResponse);
+  rpc UpdateEntity(UpdateEntityRequest) returns (UpdateEntityResponse);
+  rpc DeleteEntity(DeleteEntityRequest) returns (DeleteEntityResponse);
+
+  // Edge operations
+  rpc CreateEdge(CreateEdgeRequest) returns (CreateEdgeResponse);
+  rpc DeleteEdge(DeleteEdgeRequest) returns (DeleteEdgeResponse);
+
+  // Query operations
+  rpc Query(QueryRequest) returns (QueryResponse);
+  rpc GetChildren(GetChildrenRequest) returns (GetChildrenResponse);
+  rpc GetParents(GetParentsRequest) returns (GetParentsResponse);
+}

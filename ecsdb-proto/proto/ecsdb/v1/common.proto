@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package ecsdb.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Unique identifier for an entity, stored as a UUID in bytes format.
+message EntityId {
+  bytes value = 1;
+}
+
+// Error response returned by the server.
+message Error {
+  // Error code matching gRPC status codes (e.g., "NOT_FOUND", "INVALID_ARGUMENT").
+  string code = 1;
+  // Human-readable error message.
+  string message = 2;
+}
+
+// Metadata attached to entities and edges.
+message Metadata {
+  // When the resource was created.
+  google.protobuf.Timestamp created_at = 1;
+  // When the resource was last updated.
+  google.protobuf.Timestamp updated_at = 2;
+  // Version number for optimistic concurrency control.
+  uint64 version = 3;
+}

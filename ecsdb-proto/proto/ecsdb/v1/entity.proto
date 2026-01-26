@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package ecsdb.v1;
+
+import "ecsdb/v1/common.proto";
+import "google/protobuf/struct.proto";
+
+// An entity in the ECS data model.
+message Entity {
+  // Unique identifier for this entity.
+  EntityId id = 1;
+  // Components attached to this entity, keyed by component type name.
+  map<string, google.protobuf.Value> components = 2;
+  // Entity metadata.
+  Metadata metadata = 3;
+}
+
+// A directed edge between two entities.
+message Edge {
+  // The parent entity ID.
+  EntityId parent_id = 1;
+  // The child entity ID.
+  EntityId child_id = 2;
+  // Optional label for the edge relationship.
+  string label = 3;
+  // Edge metadata.
+  Metadata metadata = 4;
+}
+
+// Request to create a new entity.
+message CreateEntityRequest {
+  // Components to attach to the new entity.
+  map<string, google.protobuf.Value> components = 1;
+}
+
+// Response containing the created entity.
+message CreateEntityResponse {
+  Entity entity = 1;
+}
+
+// Request to get an entity by ID.
+message GetEntityRequest {
+  EntityId id = 1;
+}
+
+// Response containing the requested entity.
+message GetEntityResponse {
+  Entity entity = 1;
+}
+
+// Request to update an entity's components.
+message UpdateEntityRequest {
+  // The entity ID to update.
+  EntityId id = 1;
+  // Components to set (replaces existing components with same keys).
+  map<string, google.protobuf.Value> components = 2;
+  // Expected version for optimistic concurrency (0 to skip check).
+  uint64 expected_version = 3;
+}
+
+// Response containing the updated entity.
+message UpdateEntityResponse {
+  Entity entity = 1;
+}
+
+// Request to delete an entity.
+message DeleteEntityRequest {
+  EntityId id = 1;
+}
+
+// Response for entity deletion.
+message DeleteEntityResponse {
+  // True if the entity was deleted.
+  bool deleted = 1;
+}
+
+// Request to create an edge between entities.
+message CreateEdgeRequest {
+  EntityId parent_id = 1;
+  EntityId child_id = 2;
+  string label = 3;
+}
+
+// Response containing the created edge.
+message CreateEdgeResponse {
+  Edge edge = 1;
+}
+
+// Request to delete an edge.
+message DeleteEdgeRequest {
+  EntityId parent_id = 1;
+  EntityId child_id = 2;
+}
+
+// Response for edge deletion.
+message DeleteEdgeResponse {
+  bool deleted = 1;
+}
