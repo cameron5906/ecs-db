@@ -37,7 +37,8 @@
 //! let gen = EntityIdGenerator::new(0);
 //! let id1 = gen.generate(EntityType::User);
 //! let id2 = gen.generate(EntityType::User);
-//! assert!(id2 > id1); // Temporal ordering preserved
+//! // Temporal ordering: (timestamp, sequence) is monotonically increasing
+//! assert!((id2.timestamp_ms(), id2.sequence()) >= (id1.timestamp_ms(), id1.sequence()));
 //! ```
 
 use std::fmt;

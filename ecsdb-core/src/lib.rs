@@ -5,6 +5,7 @@
 //!
 //! # Module Overview
 //!
+//! - [`component`] - ComponentData for per-component storage in column families
 //! - [`config`] - Configuration types for database and server settings
 //! - [`edge`] - Edge type for entity relationships
 //! - [`entity`] - Entity type for the ECS data model
@@ -16,6 +17,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod component;
 pub mod config;
 pub mod edge;
 pub mod entity;
