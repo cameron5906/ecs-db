@@ -37,6 +37,7 @@
 #![warn(missing_docs)]
 #![forbid(unsafe_code)]
 
+pub mod cf_manager;
 pub mod checksum;
 pub mod component;
 pub mod edge;
