@@ -22,7 +22,7 @@
 | Sprint | Name | Status | Notes |
 |--------|------|--------|-------|
 | 01 | Foundation & Project Setup | 🟢 | All tickets complete |
-| 02 | Storage Core Types | 🟡 📝 | **REVISED**: 8 tickets complete, 4 tickets remaining |
+| 02 | Storage Core Types | 🟢 📝 | **REVISED**: All 12 tickets complete |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
@@ -130,6 +130,11 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 02 | **SPRINT 02 COMPLETE** - All 12 tickets done (types, fjall adapter, column families, encoding, checksum) |
+| 2026-01-26 | 02 | TICKET-02-010 complete - Checksum Utilities with CRC32, builder, reader/writer wrappers |
+| 2026-01-26 | 02 | TICKET-02-007 complete - Page Types and Constants (PageId, PageHeader, PageFlags, utilities) |
+| 2026-01-26 | 02 | TICKET-02-012 complete - Column Family Manager for dynamic component types |
+| 2026-01-26 | 02 | TICKET-02-011 complete - fjall StorageEngine Adapter implementation |
 | 2026-01-26 | 02 | TICKET-02-009 complete - Key Encoding Module with lexicographic ordering |
 | 2026-01-26 | 02 | TICKET-02-005 complete - StorageEngine trait with column families, snapshots, batch writes |
 | 2026-01-26 | 02 | TICKET-02-003 complete - Edge Core Type with EdgeType, EdgeKey, EdgeQuery |
