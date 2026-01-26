@@ -43,6 +43,7 @@ pub mod edge;
 pub mod encoding;
 pub mod engine;
 pub mod entity;
+pub mod fjall;
 pub mod id;
 pub mod page;
 pub mod sequence;
