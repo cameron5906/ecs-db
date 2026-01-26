@@ -12,14 +12,22 @@ Implement the `StorageEngine` trait using fjall as the underlying LSM-tree stora
 
 Using fjall instead of a custom LSM implementation saves ~100K lines of storage engine code while providing battle-tested reliability.
 
+## Status: 🟢 Complete
+
 ## Acceptance Criteria
-- [ ] FjallStorageEngine implements StorageEngine trait
-- [ ] Column family support via fjall partitions
-- [ ] Snapshot support for MVCC reads
-- [ ] Batch write atomicity
-- [ ] Proper error mapping from fjall errors
-- [ ] Configuration passthrough for tuning
-- [ ] Integration tests pass against trait contract
+- [x] FjallStorageEngine implements StorageEngine trait
+- [x] Column family support via fjall partitions
+- [x] Snapshot support for MVCC reads
+- [x] Batch write atomicity
+- [x] Proper error mapping from fjall errors
+- [x] Configuration passthrough for tuning
+- [x] Integration tests pass against trait contract
+
+## Implementation Notes
+- fjall 2.x API uses `keyspace.instant()` for snapshot seqno (not `keyspace.snapshot()`)
+- Snapshots are per-partition in fjall, so FjallSnapshot stores just the seqno
+- Empty keys are not supported by fjall's underlying LSM-tree
+- 43 tests covering all functionality including CRUD, scans, snapshots, batches
 
 ## Technical Details
 
