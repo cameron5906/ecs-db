@@ -11,14 +11,14 @@
 Define a 128-bit `EntityId` type that provides globally unique identification with embedded partition hints for distributed routing. The ID encodes timestamp, sequence, entity type, and partition information to enable efficient sorting, partitioning, and time-based queries without additional lookups.
 
 ## Acceptance Criteria
-- [ ] EntityId is exactly 128 bits (16 bytes)
-- [ ] Partition hint extractable without external lookup
-- [ ] Timestamp component enables time-range queries
-- [ ] Sequence component ensures uniqueness within same millisecond
-- [ ] Entity type encoded for type-aware routing
-- [ ] Lexicographic byte ordering matches temporal ordering
-- [ ] Display and FromStr implementations for human-readable format
-- [ ] Serde serialization supports both binary and string formats
+- [x] EntityId is exactly 128 bits (16 bytes)
+- [x] Partition hint extractable without external lookup
+- [x] Timestamp component enables time-range queries
+- [x] Sequence component ensures uniqueness within same millisecond
+- [x] Entity type encoded for type-aware routing
+- [x] Lexicographic byte ordering matches temporal ordering
+- [x] Display and FromStr implementations for human-readable format
+- [x] Serde serialization supports both binary and string formats
 
 ## Technical Details
 
@@ -298,18 +298,18 @@ impl EntityIdGenerator {
 | `ecsdb-storage/Cargo.toml` | Modify | Add hex and rand dependencies |
 
 ## Testing Requirements
-- [ ] Unit test: EntityId creation and field extraction
-- [ ] Unit test: Timestamp ordering matches byte ordering
-- [ ] Unit test: Partition hint extraction
-- [ ] Unit test: Display and FromStr round-trip
-- [ ] Unit test: Serde JSON serialization (human readable)
-- [ ] Unit test: Serde bincode serialization (binary)
-- [ ] Unit test: EntityIdGenerator uniqueness under contention
-- [ ] Benchmark: ID generation throughput
+- [x] Unit test: EntityId creation and field extraction
+- [x] Unit test: Timestamp ordering matches byte ordering
+- [x] Unit test: Partition hint extraction
+- [x] Unit test: Display and FromStr round-trip
+- [x] Unit test: Serde JSON serialization (human readable)
+- [ ] Unit test: Serde bincode serialization (binary) - deferred, bincode not in deps
+- [x] Unit test: EntityIdGenerator uniqueness under contention
+- [ ] Benchmark: ID generation throughput - deferred
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] ID generation is thread-safe
-- [ ] Lexicographic ordering verified
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added for all public items
+- [x] ID generation is thread-safe
+- [x] Lexicographic ordering verified
