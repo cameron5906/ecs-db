@@ -11,11 +11,11 @@
 Create the ecsdb-core crate which serves as the foundation for all shared types, traits, and utilities used across the ECSdb system. This crate defines the core domain model and abstractions that other crates depend upon.
 
 ## Acceptance Criteria
-- [ ] ecsdb-core crate created with proper Cargo.toml
-- [ ] lib.rs established with module declarations
-- [ ] Base dependencies added (serde, uuid, chrono, thiserror)
-- [ ] Crate compiles successfully
-- [ ] Module structure supports future expansion
+- [x] ecsdb-core crate created with proper Cargo.toml
+- [x] lib.rs established with module declarations
+- [x] Base dependencies added (serde, uuid, chrono, thiserror)
+- [x] Crate compiles successfully
+- [x] Module structure supports future expansion
 
 ## Technical Details
 
@@ -101,12 +101,12 @@ ecsdb-core/
 | ecsdb-core/src/traits/mod.rs | Create | Traits module root |
 
 ## Testing Requirements
-- [ ] Crate compiles with `cargo build -p ecsdb-core`
-- [ ] `cargo doc -p ecsdb-core` generates documentation without warnings
-- [ ] Module structure is correctly organized
+- [x] Crate compiles with `cargo build -p ecsdb-core`
+- [x] `cargo doc -p ecsdb-core` generates documentation without warnings
+- [x] Module structure is correctly organized
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added
-- [ ] Crate publishes cleanly (dry-run)
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added
+- [x] Crate publishes cleanly (dry-run)

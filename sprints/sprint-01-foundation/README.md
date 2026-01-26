@@ -20,7 +20,7 @@ Establish the Rust workspace, core crate structure, and foundational types that 
 | ID | Title | Priority | Complexity | Status |
 |----|-------|----------|------------|--------|
 | TICKET-01-001 | Rust Workspace Setup | P0 | S | 🟢 |
-| TICKET-01-002 | ecsdb-core Crate Initialization | P0 | S | 🔴 |
+| TICKET-01-002 | ecsdb-core Crate Initialization | P0 | S | 🟢 |
 | TICKET-01-003 | ecsdb-proto Crate Initialization | P0 | S | 🔴 |
 | TICKET-01-004 | Result and Error Types | P0 | M | 🔴 |
 | TICKET-01-005 | Configuration Types | P1 | M | 🔴 |
