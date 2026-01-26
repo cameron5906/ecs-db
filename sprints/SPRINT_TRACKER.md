@@ -26,7 +26,7 @@
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🟢 📝 | **SIMPLIFIED**: Delegated to fjall; config ticket complete |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
-| 06 | Indexing | 🔴 📝 | GIN index updated for column families |
+| 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🔴 | - |
 | 08 | Query Parser | 🔴 | - |
 | 09 | Query Planner | 🔴 | - |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 06 | TICKET-06-008 complete - Bitmap Index Operations with query builder, cardinality estimator, batch ops |
 | 2026-01-26 | 06 | TICKET-06-007 complete - Component Bitmap Index with RoaringBitmap set operations |
 | 2026-01-26 | 06 | TICKET-06-001 complete - Index Trait Definition with IndexKey, IndexValue, Index, extension traits |
 | 2026-01-26 | 04 | TICKET-04-016 complete - fjall Configuration and Tuning with presets, compression tiers, validation |
