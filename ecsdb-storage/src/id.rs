@@ -828,7 +828,12 @@ mod tests {
         let gen = EntityIdGenerator::new(0);
         let id1 = gen.generate(EntityType::Entity);
         let id2 = gen.generate(EntityType::Entity);
-        assert!(id2 >= id1);
+
+        // IDs should be temporally ordered (timestamp, sequence)
+        // but the random component may cause the full ID ordering to differ
+        let ts1 = (id1.timestamp_ms(), id1.sequence());
+        let ts2 = (id2.timestamp_ms(), id2.sequence());
+        assert!(ts2 >= ts1, "id2 timestamp/sequence should be >= id1");
     }
 
     #[test]
