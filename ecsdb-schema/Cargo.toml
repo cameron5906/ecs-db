@@ -19,6 +19,9 @@ chrono = { workspace = true, features = ["serde"] }
 # Async
 async-trait.workspace = true
 
+# Validation
+jsonschema.workspace = true
+
 # Error handling
 thiserror.workspace = true
 

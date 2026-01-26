@@ -91,8 +91,13 @@ mod component;
 mod error;
 mod registry;
 mod validation;
+mod validator;
 
 pub use component::{ComponentSchema, SchemaId, SchemaVersion, VersionBump};
 pub use error::SchemaError;
 pub use registry::{ListOptions, SchemaInfo, SchemaRegistry, SchemaRegistryBatch};
 pub use validation::{ValidationError, ValidationResult};
+pub use validator::{
+    CompiledSchema, CustomValidator, EntityValidationResult, EntityValidator, SchemaValidator,
+    ValidationPipeline,
+};
