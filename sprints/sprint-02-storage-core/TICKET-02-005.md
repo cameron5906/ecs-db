@@ -18,13 +18,13 @@
 Define the `StorageEngine` trait that abstracts the underlying key-value storage (fjall). This trait provides the low-level primitives that higher-level entity/component operations are built upon. The design allows for future migration to RocksDB if scale requires.
 
 ## Acceptance Criteria
-- [ ] StorageEngine trait defines get, put, delete, scan operations
-- [ ] Column family support for per-component-type storage
-- [ ] Snapshot support for MVCC reads
-- [ ] Async trait methods for I/O operations
-- [ ] Batch write support for atomic multi-key updates
-- [ ] ScanIterator type for efficient range scans
-- [ ] Clear abstraction that could work with RocksDB as fallback
+- [x] StorageEngine trait defines get, put, delete, scan operations
+- [x] Column family support for per-component-type storage
+- [x] Snapshot support for MVCC reads
+- [x] Async trait methods for I/O operations
+- [x] Batch write support for atomic multi-key updates
+- [x] ScanIterator type for efficient range scans
+- [x] Clear abstraction that could work with RocksDB as fallback
 
 ## Technical Details
 
@@ -337,15 +337,15 @@ Column Families:
 | `ecsdb-storage/Cargo.toml` | Modify | Add async-trait dependency |
 
 ## Testing Requirements
-- [ ] Unit test: WriteBatch operations
-- [ ] Unit test: ScanOptions configuration
-- [ ] Unit test: Column family name generation
-- [ ] Integration test: Mock implementation compiles
-- [ ] Trait object safety verified
+- [x] Unit test: WriteBatch operations
+- [x] Unit test: ScanOptions configuration
+- [x] Unit test: Column family name generation
+- [x] Integration test: Mock implementation compiles
+- [x] Trait object safety verified
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] Trait is compatible with fjall's API
-- [ ] All method signatures reviewed for ergonomics
+- [x] Code compiles with no warnings
+- [x] All tests pass (26 tests)
+- [x] Documentation added for all public items
+- [x] Trait is compatible with fjall's API
+- [x] All method signatures reviewed for ergonomics
