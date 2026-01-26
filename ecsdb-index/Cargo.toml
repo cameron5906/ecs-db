@@ -18,6 +18,9 @@ serde = { workspace = true, features = ["derive"] }
 # Bitmap indexes
 roaring = "0.10"
 
+# Concurrency
+parking_lot.workspace = true
+
 [dev-dependencies]
 # Testing
 tempfile.workspace = true
