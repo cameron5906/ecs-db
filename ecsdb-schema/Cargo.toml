@@ -16,6 +16,9 @@ serde_json.workspace = true
 # Time handling
 chrono = { workspace = true, features = ["serde"] }
 
+# Async
+async-trait.workspace = true
+
 # Error handling
 thiserror.workspace = true
 

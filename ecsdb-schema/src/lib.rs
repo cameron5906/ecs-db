@@ -2,8 +2,9 @@
 //!
 //! This crate provides the schema registry infrastructure for ECSdb, including:
 //! - Component schema definitions with JSON Schema support
+//! - Schema registry trait for storage backends
+//! - Validation result types
 //! - Semantic versioning for schema evolution
-//! - Serialization for persistent storage
 //!
 //! # Overview
 //!
@@ -39,6 +40,30 @@
 //! assert_eq!(schema.name, restored.name);
 //! ```
 //!
+//! # Schema Registry
+//!
+//! The [`SchemaRegistry`] trait provides the interface for managing schemas:
+//!
+//! ```rust,ignore
+//! use ecsdb_schema::{SchemaRegistry, ComponentSchema, ValidationResult};
+//!
+//! async fn example(registry: &impl SchemaRegistry) {
+//!     // Register a schema
+//!     let schema = ComponentSchema::new("Health", json!({
+//!         "type": "object",
+//!         "properties": {
+//!             "current": { "type": "integer" },
+//!             "max": { "type": "integer" }
+//!         }
+//!     }));
+//!     registry.register(schema).await?;
+//!
+//!     // Validate data
+//!     let result = registry.validate("Health", &json!({"current": 100, "max": 100})).await?;
+//!     assert!(result.is_valid);
+//! }
+//! ```
+//!
 //! # Schema Versioning
 //!
 //! Schemas use semantic versioning:
@@ -64,6 +89,10 @@
 
 mod component;
 mod error;
+mod registry;
+mod validation;
 
 pub use component::{ComponentSchema, SchemaId, SchemaVersion, VersionBump};
 pub use error::SchemaError;
+pub use registry::{ListOptions, SchemaInfo, SchemaRegistry, SchemaRegistryBatch};
+pub use validation::{ValidationError, ValidationResult};
