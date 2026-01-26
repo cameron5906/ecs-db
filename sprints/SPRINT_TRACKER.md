@@ -21,7 +21,7 @@
 
 | Sprint | Name | Status | Notes |
 |--------|------|--------|-------|
-| 01 | Foundation & Project Setup | 🔴 | - |
+| 01 | Foundation & Project Setup | 🟡 | TICKET-01-001 complete |
 | 02 | Storage Core Types | 🔴 📝 | **REVISED**: Added fjall adapter, ComponentData, CF manager |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 01 | TICKET-01-001 complete - Rust workspace setup |
 | 2026-01-26 | 02 | Added TICKET-02-011 (fjall adapter), TICKET-02-012 (CF manager) |
 | 2026-01-26 | 02 | Revised TICKET-02-004 (ComponentData), TICKET-02-005 (StorageEngine) |
 | 2026-01-26 | 03 | Simplified WAL tickets - delegated to fjall |
