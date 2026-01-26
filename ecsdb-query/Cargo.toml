@@ -1,0 +1,11 @@
+[package]
+name = "ecsdb-query"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Query parser and executor for ECSdb"
+
+[dependencies]
