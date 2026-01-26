@@ -11,13 +11,13 @@
 Define the core `Entity` struct that represents a single entity in the ECS database. An entity is the fundamental unit of storage, identified by a unique `EntityId`, and can have components attached to it. The entity struct tracks ownership, lifecycle state, temporal metadata, and MVCC visibility through xmin/xmax fields.
 
 ## Acceptance Criteria
-- [ ] Entity struct defined with all required fields
-- [ ] EntityState enum defined (Active, Deleted, Tombstone)
-- [ ] Serde serialization/deserialization implemented
-- [ ] Entity supports MVCC visibility checks via xmin/xmax
-- [ ] Personal entity flag properly handled
-- [ ] Created/deleted timestamps use proper temporal types
-- [ ] Unit tests cover all entity states and transitions
+- [x] Entity struct defined with all required fields
+- [x] EntityState enum defined (Active, Deleted, Tombstone)
+- [x] Serde serialization/deserialization implemented
+- [x] Entity supports MVCC visibility checks via xmin/xmax
+- [x] Personal entity flag properly handled
+- [x] Created/deleted timestamps use proper temporal types
+- [x] Unit tests cover all entity states and transitions
 
 ## Technical Details
 
@@ -159,16 +159,16 @@ impl Entity {
 | `ecsdb-storage/src/lib.rs` | Modify | Export entity module |
 
 ## Testing Requirements
-- [ ] Unit test: Entity creation with default values
-- [ ] Unit test: Personal entity creation
-- [ ] Unit test: MVCC visibility checks
-- [ ] Unit test: State transitions (Active -> Deleted -> Tombstone)
-- [ ] Unit test: Serialization round-trip with serde_json
-- [ ] Unit test: Serialization round-trip with bincode
+- [x] Unit test: Entity creation with default values
+- [x] Unit test: Personal entity creation
+- [x] Unit test: MVCC visibility checks
+- [x] Unit test: State transitions (Active -> Deleted -> Tombstone)
+- [x] Unit test: Serialization round-trip with serde_json
+- [ ] Unit test: Serialization round-trip with bincode - deferred, bincode not in deps
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] Entity integrates with EntityId from TICKET-02-002
-- [ ] Entity integrates with Sequence from TICKET-02-006
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added for all public items
+- [x] Entity integrates with EntityId from TICKET-02-002
+- [x] Entity integrates with Sequence from TICKET-02-006
