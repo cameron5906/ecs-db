@@ -9,3 +9,41 @@ rust-version.workspace = true
 description = "Storage engine for ECSdb"
 
 [dependencies]
+# Core crate
+ecsdb-core = { path = "../ecsdb-core" }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true }
+async-trait = "0.1"
+futures = "0.3"
+
+# Error handling
+thiserror = { workspace = true }
+
+# Utilities
+chrono = { workspace = true }
+bytes = { workspace = true }
+parking_lot = { workspace = true }
+hex = "0.4"
+rand = "0.8"
+uuid = { workspace = true }
+
+# Storage
+crc32fast = { workspace = true }
+
+# Tracing
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util", "macros"] }
+proptest = { workspace = true }
+tempfile = { workspace = true }
+criterion = { workspace = true }
+
+[[bench]]
+name = "id_generation"
+harness = false
