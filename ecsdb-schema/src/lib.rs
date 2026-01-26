@@ -1,0 +1,69 @@
+//! ECSdb Schema Registry
+//!
+//! This crate provides the schema registry infrastructure for ECSdb, including:
+//! - Component schema definitions with JSON Schema support
+//! - Semantic versioning for schema evolution
+//! - Serialization for persistent storage
+//!
+//! # Overview
+//!
+//! Every ECS component in ECSdb must have a registered schema that defines
+//! its structure. Schemas use JSON Schema (draft-07) for validation and
+//! support versioning for safe evolution over time.
+//!
+//! # Example
+//!
+//! ```rust
+//! use ecsdb_schema::{ComponentSchema, SchemaVersion, SchemaId};
+//! use serde_json::json;
+//!
+//! // Define a Position component schema
+//! let schema = ComponentSchema::new("Position", json!({
+//!     "type": "object",
+//!     "properties": {
+//!         "x": { "type": "number" },
+//!         "y": { "type": "number" },
+//!         "z": { "type": "number" }
+//!     },
+//!     "required": ["x", "y"]
+//! }))
+//! .with_description("3D position in world space");
+//!
+//! // Get the unique identifier
+//! let id = schema.id();
+//! assert_eq!(id.to_string(), "Position@1.0.0");
+//!
+//! // Serialize for storage
+//! let bytes = schema.to_bytes().unwrap();
+//! let restored = ComponentSchema::from_bytes(&bytes).unwrap();
+//! assert_eq!(schema.name, restored.name);
+//! ```
+//!
+//! # Schema Versioning
+//!
+//! Schemas use semantic versioning:
+//! - **Major**: Breaking changes (field removed, type changed)
+//! - **Minor**: Backward-compatible additions (new optional field)
+//! - **Patch**: Bug fixes in validation rules
+//!
+//! ```rust
+//! use ecsdb_schema::SchemaVersion;
+//!
+//! let v1 = SchemaVersion::initial(); // 1.0.0
+//! let v2 = v1.bump_minor();          // 1.1.0
+//! let v3 = v1.bump_major();          // 2.0.0
+//!
+//! // Same major version = compatible
+//! assert!(v1.is_compatible_with(&v2));
+//! // Different major version = incompatible
+//! assert!(!v1.is_compatible_with(&v3));
+//! ```
+
+#![warn(missing_docs)]
+#![forbid(unsafe_code)]
+
+mod component;
+mod error;
+
+pub use component::{ComponentSchema, SchemaId, SchemaVersion, VersionBump};
+pub use error::SchemaError;
