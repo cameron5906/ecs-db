@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 02 | TICKET-02-006 complete - LSN and Sequence types |
 | 2026-01-26 | 02 | TICKET-02-008 complete - ecsdb-storage crate initialization |
 | 2026-01-26 | 01 | **SPRINT 01 COMPLETE** - All 6 tickets done (foundation, error types, proto, config, CI/CD) |
 | 2026-01-26 | 01 | TICKET-01-006 complete - GitHub Actions CI/CD pipeline |

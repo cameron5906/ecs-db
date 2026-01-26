@@ -11,12 +11,12 @@
 Define the `LSN` (Log Sequence Number) and `Sequence` types used for ordering operations and tracking WAL positions. LSN provides a global ordering of all write operations, while Sequence provides per-entity version ordering. Both types must be monotonically increasing and support atomic generation.
 
 ## Acceptance Criteria
-- [ ] LSN type represents 64-bit log sequence number
-- [ ] Sequence type represents 64-bit version sequence
-- [ ] Both types are Copy, comparable, and serializable
-- [ ] Thread-safe atomic generators for both types
-- [ ] Display formatting shows human-readable values
-- [ ] LSN encodes file segment and offset information
+- [x] LSN type represents 64-bit log sequence number
+- [x] Sequence type represents 64-bit version sequence
+- [x] Both types are Copy, comparable, and serializable
+- [x] Thread-safe atomic generators for both types
+- [x] Display formatting shows human-readable values
+- [x] LSN encodes file segment and offset information
 
 ## Technical Details
 
@@ -323,18 +323,18 @@ impl Default for SequenceGenerator {
 | `ecsdb-storage/src/lib.rs` | Modify | Export sequence module |
 
 ## Testing Requirements
-- [ ] Unit test: LSN segment/offset encoding
-- [ ] Unit test: LSN comparison and ordering
-- [ ] Unit test: LSN display formatting
-- [ ] Unit test: Sequence ordering and next()
-- [ ] Unit test: SequenceGenerator uniqueness under contention
-- [ ] Unit test: LsnGenerator allocation
-- [ ] Unit test: Generator reset and recovery
-- [ ] Benchmark: Generator throughput
+- [x] Unit test: LSN segment/offset encoding
+- [x] Unit test: LSN comparison and ordering
+- [x] Unit test: LSN display formatting
+- [x] Unit test: Sequence ordering and next()
+- [x] Unit test: SequenceGenerator uniqueness under contention
+- [x] Unit test: LsnGenerator allocation
+- [x] Unit test: Generator reset and recovery
+- [ ] Benchmark: Generator throughput (deferred)
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] Thread safety verified with concurrent tests
-- [ ] Serialization round-trip verified
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added for all public items
+- [x] Thread safety verified with concurrent tests
+- [x] Serialization round-trip verified
