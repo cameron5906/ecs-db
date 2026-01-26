@@ -43,7 +43,7 @@ The MemTable/SSTable sprint has been significantly simplified because fjall prov
 | TICKET-04-013 | LSM Level Metadata | P2 | 📝 DEFERRED | Delegated to fjall |
 | TICKET-04-014 | Manifest File Persistence | P2 | 📝 DEFERRED | Delegated to fjall |
 | TICKET-04-015 | MemTable/SSTable Iterator Integration | P2 | 📝 DEFERRED | Delegated to fjall |
-| **TICKET-04-016** | **fjall Configuration and Tuning** | **P0** | 🔴 | **NEW** - Active ticket |
+| **TICKET-04-016** | **fjall Configuration and Tuning** | **P0** | 🟢 | **COMPLETE** - Configuration module |
 
 ## What fjall Provides
 
@@ -78,8 +78,8 @@ Configure fjall for optimal ECSdb performance:
 - [x] ~~Bloom filters reduce disk reads~~ → fjall provides
 - [x] ~~Two-level index enables fast lookups~~ → fjall provides
 - [x] ~~Flush produces valid SSTable files~~ → fjall provides
-- [ ] **FjallConfig provides optimal settings for ECSdb**
-- [ ] **Performance benchmarks validate configuration**
+- [x] **FjallConfig provides optimal settings for ECSdb**
+- [ ] **Performance benchmarks validate configuration** (deferred to Sprint 18)
 
 ## Effort Reduction
 

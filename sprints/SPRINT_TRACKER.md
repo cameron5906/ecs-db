@@ -24,7 +24,7 @@
 | 01 | Foundation & Project Setup | 🟢 | All tickets complete |
 | 02 | Storage Core Types | 🟢 📝 | **REVISED**: All 12 tickets complete |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
-| 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
+| 04 | MemTable & SSTable | 🟢 📝 | **SIMPLIFIED**: Delegated to fjall; config ticket complete |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
 | 06 | Indexing | 🔴 📝 | GIN index updated for column families |
 | 07 | Schema Registry | 🔴 | - |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 04 | TICKET-04-016 complete - fjall Configuration and Tuning with presets, compression tiers, validation |
 | 2026-01-26 | 02 | **SPRINT 02 COMPLETE** - All 12 tickets done (types, fjall adapter, column families, encoding, checksum) |
 | 2026-01-26 | 02 | TICKET-02-010 complete - Checksum Utilities with CRC32, builder, reader/writer wrappers |
 | 2026-01-26 | 02 | TICKET-02-007 complete - Page Types and Constants (PageId, PageHeader, PageFlags, utilities) |
