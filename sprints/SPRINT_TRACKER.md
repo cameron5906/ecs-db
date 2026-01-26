@@ -22,7 +22,7 @@
 | Sprint | Name | Status | Notes |
 |--------|------|--------|-------|
 | 01 | Foundation & Project Setup | 🟢 | All tickets complete |
-| 02 | Storage Core Types | 🟡 📝 | **REVISED**: 7 tickets complete, 5 tickets remaining |
+| 02 | Storage Core Types | 🟡 📝 | **REVISED**: 8 tickets complete, 4 tickets remaining |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 02 | TICKET-02-009 complete - Key Encoding Module with lexicographic ordering |
 | 2026-01-26 | 02 | TICKET-02-005 complete - StorageEngine trait with column families, snapshots, batch writes |
 | 2026-01-26 | 02 | TICKET-02-003 complete - Edge Core Type with EdgeType, EdgeKey, EdgeQuery |
 | 2026-01-26 | 02 | TICKET-02-004 complete - ComponentData type with MessagePack serialization |

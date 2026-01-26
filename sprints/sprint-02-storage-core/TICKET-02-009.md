@@ -11,12 +11,12 @@
 Implement a key encoding module that provides lexicographically sortable byte representations for entities and edges. This encoding enables efficient range scans in LSM-tree storage by ensuring that related keys are physically adjacent and that byte comparison matches logical ordering.
 
 ## Acceptance Criteria
-- [ ] Entity keys encode to lexicographically sortable bytes
-- [ ] Edge keys support both forward and reverse index encoding
-- [ ] Encoding is invertible (decode recovers original values)
-- [ ] Integers encode in big-endian for correct ordering
-- [ ] Variable-length strings properly escaped
-- [ ] Composite keys maintain component ordering
+- [x] Entity keys encode to lexicographically sortable bytes
+- [x] Edge keys support both forward and reverse index encoding
+- [x] Encoding is invertible (decode recovers original values)
+- [x] Integers encode in big-endian for correct ordering
+- [x] Variable-length strings properly escaped
+- [x] Composite keys maintain component ordering
 
 ## Technical Details
 
@@ -388,17 +388,17 @@ mod tests {
 | `ecsdb-storage/src/lib.rs` | Modify | Export encoding module |
 
 ## Testing Requirements
-- [ ] Unit test: Entity key encode/decode round-trip
-- [ ] Unit test: Edge key encode/decode round-trip (forward and reverse)
-- [ ] Unit test: Integer encoding maintains ordering
-- [ ] Unit test: String encoding handles null bytes
-- [ ] Unit test: Successor key computation
-- [ ] Property test: Encoding is bijective
-- [ ] Property test: Ordering is preserved
+- [x] Unit test: Entity key encode/decode round-trip
+- [x] Unit test: Edge key encode/decode round-trip (forward and reverse)
+- [x] Unit test: Integer encoding maintains ordering
+- [x] Unit test: String encoding handles null bytes
+- [x] Unit test: Successor key computation
+- [x] Property test: Encoding is bijective
+- [x] Property test: Ordering is preserved
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] Ordering guarantees verified with property tests
-- [ ] Encoding is compatible with RocksDB/LSM key comparison
+- [x] Code compiles with no warnings
+- [x] All tests pass (39 tests)
+- [x] Documentation added for all public items
+- [x] Ordering guarantees verified with property tests
+- [x] Encoding is compatible with RocksDB/LSM key comparison
