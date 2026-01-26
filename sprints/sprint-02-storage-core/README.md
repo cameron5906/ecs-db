@@ -35,7 +35,7 @@ Define the fundamental data types and traits that the storage engine will use. T
 | TICKET-02-001 | Entity Core Type | P0 | M | 🟢 | |
 | TICKET-02-002 | EntityId Type with Partition Support | P0 | L | 🟢 | |
 | TICKET-02-003 | Edge Core Type | P0 | S | 🔴 | |
-| TICKET-02-004 | **ComponentData Type** | P0 | M | 🔴 | **REVISED** - per-component storage |
+| TICKET-02-004 | **ComponentData Type** | P0 | M | 🟢 | **REVISED** - per-component storage |
 | TICKET-02-005 | **StorageEngine Trait** | P0 | M | 🔴 | **REVISED** - fjall abstraction |
 | TICKET-02-006 | LSN and Sequence Types | P0 | S | 🟢 | |
 | TICKET-02-007 | Page Types and Constants | P0 | S | 🔴 | |

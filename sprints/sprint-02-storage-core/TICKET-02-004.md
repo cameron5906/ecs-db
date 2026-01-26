@@ -18,12 +18,12 @@
 Define a `ComponentData` structure that represents a single component attached to an entity. Each component type is stored in its own column family in fjall, enabling efficient queries like "all entities with Position" to load only Position data. The ComponentData type includes versioning for temporal queries.
 
 ## Acceptance Criteria
-- [ ] ComponentData struct defined with entity_id, component_type, version, data, and MVCC fields
-- [ ] ComponentTypeId for efficient component type identification
-- [ ] Binary serialization using MessagePack (faster than JSON)
-- [ ] Key encoding for column family storage: `entity_id:version`
-- [ ] Supports MVCC visibility via xmin/xmax
-- [ ] Conversion to/from serde_json::Value for query compatibility
+- [x] ComponentData struct defined with entity_id, component_type, version, data, and MVCC fields
+- [x] ComponentTypeId for efficient component type identification
+- [x] Binary serialization using MessagePack (faster than JSON)
+- [x] Key encoding for column family storage: `entity_id:version`
+- [x] Supports MVCC visibility via xmin/xmax
+- [x] Conversion to/from serde_json::Value for query compatibility
 
 ## Technical Details
 
@@ -225,16 +225,16 @@ Column Family: _metadata
 | `ecsdb-core/Cargo.toml` | Modify | Add rmp-serde dependency |
 
 ## Testing Requirements
-- [ ] Unit test: ComponentData creation and versioning
-- [ ] Unit test: Key encoding/decoding round-trip
-- [ ] Unit test: MessagePack serialization round-trip
-- [ ] Unit test: JSON conversion round-trip
-- [ ] Unit test: MVCC visibility rules
-- [ ] Benchmark: MessagePack vs JSON serialization performance
+- [x] Unit test: ComponentData creation and versioning
+- [x] Unit test: Key encoding/decoding round-trip
+- [x] Unit test: MessagePack serialization round-trip
+- [x] Unit test: JSON conversion round-trip
+- [x] Unit test: MVCC visibility rules
+- [ ] Benchmark: MessagePack vs JSON serialization performance - deferred
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added for all public items
-- [ ] MessagePack serialization verified for space efficiency
-- [ ] Key encoding verified for correct lexicographic ordering
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Documentation added for all public items
+- [x] MessagePack serialization verified for space efficiency
+- [x] Key encoding verified for correct lexicographic ordering

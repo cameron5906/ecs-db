@@ -22,7 +22,7 @@
 | Sprint | Name | Status | Notes |
 |--------|------|--------|-------|
 | 01 | Foundation & Project Setup | 🟢 | All tickets complete |
-| 02 | Storage Core Types | 🟡 📝 | **REVISED**: 4 tickets complete, 8 tickets remaining |
+| 02 | Storage Core Types | 🟡 📝 | **REVISED**: 5 tickets complete, 7 tickets remaining |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🔴 📝 | **SIMPLIFIED**: Delegated to fjall; added config ticket |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 02 | TICKET-02-004 complete - ComponentData type with MessagePack serialization |
 | 2026-01-26 | 02 | TICKET-02-001 complete - Entity core type with MVCC support |
 | 2026-01-26 | 02 | TICKET-02-002 complete - EntityId with partition support |
 | 2026-01-26 | 02 | TICKET-02-006 complete - LSN and Sequence types |
