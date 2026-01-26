@@ -21,7 +21,7 @@ Implement the schema registry that makes ECSdb the source of truth for component
 
 | ID | Title | Priority | Complexity | Status |
 |----|-------|----------|------------|--------|
-| TICKET-07-001 | ComponentSchema Type | P0 | M | 🔴 |
+| TICKET-07-001 | ComponentSchema Type | P0 | M | 🟢 |
 | TICKET-07-002 | SchemaRegistry Trait | P0 | M | 🔴 |
 | TICKET-07-003 | Schema Storage (_schemas table) | P0 | M | 🔴 |
 | TICKET-07-004 | JSON Schema Validation | P0 | L | 🔴 |
