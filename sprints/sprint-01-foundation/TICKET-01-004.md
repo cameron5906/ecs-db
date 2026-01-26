@@ -11,12 +11,12 @@
 Define the comprehensive error handling strategy for ECSdb. This includes the main EcsDbError enum with all error variants, a Result type alias, and From implementations for converting standard library and third-party errors.
 
 ## Acceptance Criteria
-- [ ] EcsDbError enum defined with all planned error variants
-- [ ] Result<T> type alias created for convenience
-- [ ] From implementations for std::io::Error, serde_json::Error, etc.
-- [ ] Error messages are clear and actionable
-- [ ] Errors implement std::error::Error trait
-- [ ] Error variants support context/source chaining
+- [x] EcsDbError enum defined with all planned error variants
+- [x] Result<T> type alias created for convenience
+- [x] From implementations for std::io::Error, serde_json::Error, etc.
+- [x] Error messages are clear and actionable
+- [x] Errors implement std::error::Error trait
+- [x] Error variants support context/source chaining
 
 ## Technical Details
 
@@ -203,14 +203,14 @@ impl From<uuid::Error> for EcsDbError {
 | ecsdb-core/src/lib.rs | Modify | Add error module export |
 
 ## Testing Requirements
-- [ ] All error variants can be constructed
-- [ ] From implementations work correctly
-- [ ] Error messages are formatted properly
-- [ ] is_retriable() returns correct values
-- [ ] error_code() returns valid gRPC codes
+- [x] All error variants can be constructed
+- [x] From implementations work correctly
+- [x] Error messages are formatted properly
+- [x] is_retriable() returns correct values
+- [x] error_code() returns valid gRPC codes
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Documentation added
-- [ ] Error messages reviewed for clarity
+- [x] Code compiles with no warnings
+- [x] All tests pass (26 unit tests + 4 doc tests)
+- [x] Documentation added
+- [x] Error messages reviewed for clarity
