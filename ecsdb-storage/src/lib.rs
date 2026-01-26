@@ -21,6 +21,7 @@
 //! - [`page`] - Page types and constants
 //! - [`encoding`] - Key encoding utilities
 //! - [`checksum`] - Checksum utilities
+//! - [`config`] - Configuration types for storage engine tuning
 //!
 //! # Example
 //!
@@ -40,6 +41,7 @@
 pub mod cf_manager;
 pub mod checksum;
 pub mod component;
+pub mod config;
 pub mod edge;
 pub mod encoding;
 pub mod engine;
