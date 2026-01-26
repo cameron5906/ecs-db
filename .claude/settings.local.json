@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(dir \"C:\\\\Users\\\\camer\\\\RiderProjects\\\\Nebula.NET\\\\src\\\\Nebula.Queries\" /s /b)",
+      "WebFetch(domain:postgrespro.com)",
+      "Bash(dir:*)"
+    ]
+  }
+}
