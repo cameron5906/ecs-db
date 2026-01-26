@@ -1,11 +1,37 @@
-//! ECSdb Core - Core types and traits for ECSdb
+//! ECSdb Core Library
 //!
-//! This crate provides the foundational types used throughout the ECSdb system.
+//! This crate provides the foundational types, traits, and utilities
+//! for the ECSdb Entity Component System database.
+//!
+//! # Module Overview
+//!
+//! - [`config`] - Configuration types for database and server settings
+//! - [`edge`] - Edge type for entity relationships
+//! - [`entity`] - Entity type for the ECS data model
+//! - [`entity_id`] - EntityId type using UUIDv7
+//! - [`error`] - Error types and Result alias
+//! - [`jsonb`] - JSONB value wrapper for component data
+//! - [`sequence`] - LSN, TransactionId, and sequence generators
+//! - [`traits`] - Core traits for storage and other abstractions
+
+#![forbid(unsafe_code)]
+
+pub mod config;
+pub mod edge;
+pub mod entity;
+pub mod entity_id;
+pub mod error;
+pub mod jsonb;
+pub mod sequence;
+pub mod traits;
 
 #[cfg(test)]
 mod tests {
     #[test]
-    fn workspace_compiles() {
+    fn crate_structure_valid() {
+        // This test verifies the module structure compiles correctly.
+        // If any module is missing or malformed, this crate will fail to compile.
+        // The actual test is that this file compiles with all module declarations.
         assert!(true);
     }
 }
