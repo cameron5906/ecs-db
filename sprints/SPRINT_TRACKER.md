@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 06 | TICKET-06-007 complete - Component Bitmap Index with RoaringBitmap set operations |
 | 2026-01-26 | 06 | TICKET-06-001 complete - Index Trait Definition with IndexKey, IndexValue, Index, extension traits |
 | 2026-01-26 | 04 | TICKET-04-016 complete - fjall Configuration and Tuning with presets, compression tiers, validation |
 | 2026-01-26 | 02 | **SPRINT 02 COMPLETE** - All 12 tickets done (types, fjall adapter, column families, encoding, checksum) |

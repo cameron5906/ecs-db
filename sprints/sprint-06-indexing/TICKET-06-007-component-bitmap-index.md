@@ -517,28 +517,37 @@ pub struct ComponentIndexStats {
 }
 ```
 
+## Status: 🟢 Complete
+
 ## Acceptance Criteria
 
 1. **Single Bitmap Operations**
-   - [ ] Add entity to component
-   - [ ] Remove entity from component
-   - [ ] Check if entity has component
-   - [ ] Iterate entities with component
+   - [x] Add entity to component
+   - [x] Remove entity from component
+   - [x] Check if entity has component
+   - [x] Iterate entities with component
 
 2. **Set Operations**
-   - [ ] AND (entities_with_all)
-   - [ ] OR (entities_with_any)
-   - [ ] AND NOT (entities_with_without)
-   - [ ] Count variants for efficiency
+   - [x] AND (entities_with_all)
+   - [x] OR (entities_with_any)
+   - [x] AND NOT (entities_with_without)
+   - [x] Count variants for efficiency
 
 3. **Entity Operations**
-   - [ ] Get all components for entity
-   - [ ] Remove entity from all bitmaps
+   - [x] Get all components for entity
+   - [x] Remove entity from all bitmaps
 
 4. **Persistence**
-   - [ ] Serialize individual bitmap
-   - [ ] Serialize entire index
-   - [ ] Deserialize correctly
+   - [x] Serialize individual bitmap
+   - [x] Serialize entire index
+   - [x] Deserialize correctly
+
+## Implementation Notes
+- 35 unit tests covering all operations
+- Thread-safe via RwLock<HashMap>
+- Dirty tracking for incremental persistence
+- Entity IDs limited to u32::MAX (4 billion)
+- Comprehensive statistics collection
 
 ## Testing Requirements
 
