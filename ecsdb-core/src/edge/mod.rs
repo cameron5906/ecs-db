@@ -60,7 +60,9 @@
 mod adjacency_pointer;
 mod error;
 mod forward_index;
+mod operations;
 mod reverse_index;
+mod store;
 mod types;
 
 pub use adjacency_pointer::{
@@ -71,9 +73,14 @@ pub use error::{EdgeResult, EdgeStorageError};
 pub use forward_index::{
     ForwardAdjacencyIndex, ForwardAdjacencyList, ForwardEdgeEntry, OutgoingEdgeIterator,
 };
+pub use operations::{
+    BatchOperationSummary, CreateEdgeRequest, EdgeOperationResult, EdgeQueryOptions,
+    UpdateEdgeRequest,
+};
 pub use reverse_index::{
     IncomingEdgeIterator, ReverseAdjacencyIndex, ReverseAdjacencyList, ReverseEdgeEntry,
 };
+pub use store::{EdgeStore, EdgeStoreConfig, EntityValidator};
 pub use types::{Edge, EdgeId, EdgeMetadata, EdgeRef, EdgeVersion, RelationshipType};
 
 #[cfg(test)]
