@@ -60,6 +60,7 @@
 mod adjacency_pointer;
 mod error;
 mod forward_index;
+mod manager;
 mod operations;
 mod reverse_index;
 mod store;
@@ -72,6 +73,10 @@ pub use adjacency_pointer::{
 pub use error::{EdgeResult, EdgeStorageError};
 pub use forward_index::{
     ForwardAdjacencyIndex, ForwardAdjacencyList, ForwardEdgeEntry, OutgoingEdgeIterator,
+};
+pub use manager::{
+    AsyncRelationshipManager, AsyncRelationshipResult, RelationshipDirection, RelationshipFilter,
+    RelationshipManager, RelationshipManagerExt, RelationshipResult, RelationshipStats,
 };
 pub use operations::{
     BatchOperationSummary, CreateEdgeRequest, EdgeOperationResult, EdgeQueryOptions,
