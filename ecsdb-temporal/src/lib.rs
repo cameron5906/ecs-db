@@ -68,6 +68,10 @@ pub use checkpoint::{
     TransactionCheckpointHook, TriggerMode,
 };
 pub use error::{CheckpointId, TemporalError, TemporalResult};
+pub use index::{
+    FileIndexStorage, IndexStats, InMemoryIndexStorage, TemporalIndex, TemporalIndexEntry,
+    TemporalIndexKey, TemporalIndexStorage, TemporalIndexValue,
+};
 pub use storage::{
     CheckpointLocation, CheckpointStorageTrait, FileCheckpointStorage, InMemoryCheckpointStorage,
     StorageConfig, StorageStats, TemporalKey,
