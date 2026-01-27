@@ -29,8 +29,10 @@
 //! ```
 
 pub mod expression;
+pub mod schema;
 pub mod translate;
 mod transform;
+pub mod validate;
 mod visitor;
 
 pub use transform::{

@@ -25,5 +25,12 @@ chrono = { workspace = true, features = ["serde"] }
 # Parser combinators for SQL-like syntax
 nom = "7"
 
+# Async support
+async-trait = "0.1"
+
+# Schema registry integration
+ecsdb-schema = { path = "../ecsdb-schema" }
+
 [dev-dependencies]
 pretty_assertions.workspace = true
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

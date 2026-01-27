@@ -70,6 +70,15 @@ pub use plan::{
         PlanTranslator, TranslateContext, TranslateError,
         translate, translate_with_context,
     },
+    schema::{
+        json_schema_to_property_type, property_type_to_json_schema,
+        get_property_type_from_schema, is_valid_property_path,
+        is_required_property, is_nullable,
+    },
+    validate::{
+        SchemaAwarePlanner, ValidatedPlan, SchemaValidationError,
+        PlanSchemaValidator,
+    },
 };
 pub use optimize::{
     OptimizationRule, OptimizeError, Optimizer,
