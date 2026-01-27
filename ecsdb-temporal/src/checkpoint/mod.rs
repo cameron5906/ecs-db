@@ -12,6 +12,13 @@
 //! - Metadata about when and why the checkpoint was created
 //! - Links to previous checkpoints for chain traversal
 //!
+//! # Modules
+//!
+//! - [`creator`]: Checkpoint creation logic with entity state providers
+//! - [`tracker`]: Entity change tracking for pending modifications
+//! - [`trigger`]: Checkpoint trigger configuration and modes
+//! - [`transaction`]: Transaction commit hooks for checkpoint creation
+//!
 //! # Example
 //!
 //! ```rust
@@ -32,6 +39,11 @@
 //! assert_eq!(checkpoint.state_snapshot.component_count(), 2);
 //! ```
 
+pub mod creator;
+pub mod tracker;
+pub mod transaction;
+pub mod trigger;
+
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -40,6 +52,11 @@ use uuid::Uuid;
 
 use crate::error::{CheckpointId, TemporalError, TemporalResult};
 use crate::Timestamp;
+
+pub use creator::{CheckpointCreator, CheckpointCreatorStats, EntityStateProvider};
+pub use tracker::{CheckpointInfo, EntityChangeTracker, PendingChange};
+pub use transaction::{EntityModification, ModificationType, TransactionCheckpointHook};
+pub use trigger::{CheckpointTriggerConfig, TriggerMode};
 
 /// A checkpoint representing a full snapshot of entity state at a point in time.
 ///
@@ -187,7 +204,7 @@ impl Checkpoint {
     }
 
     /// Estimate the size of an entity snapshot in bytes.
-    fn estimate_size(snapshot: &EntitySnapshot) -> u64 {
+    pub(crate) fn estimate_size(snapshot: &EntitySnapshot) -> u64 {
         let components_size: usize = snapshot
             .components
             .iter()
@@ -479,8 +496,7 @@ impl From<&Checkpoint> for CompactCheckpoint {
 impl CompactCheckpoint {
     /// Convert back to a full Checkpoint.
     pub fn to_checkpoint(&self) -> TemporalResult<Checkpoint> {
-        let entity_id =
-            Uuid::from_bytes(self.entity_id);
+        let entity_id = Uuid::from_bytes(self.entity_id);
 
         let components: BTreeMap<String, JsonValue> = serde_json::from_str(&self.components_json)
             .map_err(|e| TemporalError::SerializationError(e.to_string()))?;
@@ -530,8 +546,8 @@ mod tests {
     #[test]
     fn test_checkpoint_new() {
         let entity_id = Uuid::new_v4();
-        let snapshot = EntitySnapshot::new()
-            .with_component("Test".to_string(), json!({"value": 42}));
+        let snapshot =
+            EntitySnapshot::new().with_component("Test".to_string(), json!({"value": 42}));
 
         let checkpoint = Checkpoint::new(
             CheckpointId::new(1),
@@ -690,8 +706,8 @@ mod tests {
 
     #[test]
     fn test_entity_snapshot_with_component() {
-        let snapshot = EntitySnapshot::new()
-            .with_component("Position".to_string(), json!({"x": 0, "y": 0}));
+        let snapshot =
+            EntitySnapshot::new().with_component("Position".to_string(), json!({"x": 0, "y": 0}));
 
         assert!(!snapshot.is_empty());
         assert_eq!(snapshot.component_count(), 1);

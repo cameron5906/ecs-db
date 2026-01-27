@@ -60,6 +60,13 @@ pub mod storage;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
+pub use checkpoint::{
+    Checkpoint, CheckpointBuilder, CheckpointCreator, CheckpointCreatorStats, CheckpointInfo,
+    CheckpointMetadata, CheckpointReason, CheckpointTriggerConfig, CompactCheckpoint,
+    EntityChangeTracker, EntityModification, EntitySnapshot, EntityStateProvider,
+    ModificationType, PendingChange, RelationshipDirection, RelationshipSnapshot,
+    TransactionCheckpointHook, TriggerMode,
+};
 pub use error::{CheckpointId, TemporalError, TemporalResult};
 pub use storage::{
     CheckpointLocation, CheckpointStorageTrait, FileCheckpointStorage, InMemoryCheckpointStorage,
