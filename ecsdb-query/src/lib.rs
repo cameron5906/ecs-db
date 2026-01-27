@@ -90,4 +90,5 @@ pub use optimize::{
 };
 pub use stats::{
     TableStats, ColumnStats, IndexStats, StatValue, Histogram,
+    MostCommonValues, CollectorConfig, StatisticsCollector, StatisticsStore,
 };
