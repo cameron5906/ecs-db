@@ -89,6 +89,7 @@
 
 pub mod cache;
 mod component;
+pub mod deprecation;
 mod error;
 pub mod manager;
 pub mod migration;
@@ -122,4 +123,8 @@ pub use manager::{
 pub use rejection::{
     ComponentValidationConfig, ComponentValidationResult, ComponentValidator,
     UnknownComponentError, ValidatesComponents,
+};
+pub use deprecation::{
+    DeprecatedSchemaInfo, DeprecationCheck, DeprecationError, DeprecationExt, DeprecationInfo,
+    DeprecationRequest, DeprecationService, SchemaStatus,
 };
