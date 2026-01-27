@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 07 | TICKET-07-009 complete - Unknown Component Rejection with ComponentValidator, strict/lenient modes, fail-fast |
 | 2026-01-26 | 07 | TICKET-07-008 complete - Schema Registry Manager with RegistryConfig, SchemaTransaction, events, RegistryStats |
 | 2026-01-26 | 07 | TICKET-07-007 complete - Schema Cache with LRU eviction, TTL support, CacheStats, CachedLoader |
 | 2026-01-26 | 07 | TICKET-07-006 complete - Schema Migration Support with Migration, MigrationRegistry, MigrationExecutor, BFS path-finding |
