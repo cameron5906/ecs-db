@@ -34,7 +34,7 @@ Implement Multi-Version Concurrency Control (MVCC) for non-blocking reads and sn
 | TICKET-11-010 | Lock Escalation | P1 | M | 🟢 |
 | TICKET-11-011 | Serializable Snapshot Isolation (SSI) | P1 | XL | 🟢 |
 | TICKET-11-012 | Transaction Manager | P0 | L | 🟢 |
-| TICKET-11-013 | WAL Writer Implementation | P0 | L | 🔴 |
+| TICKET-11-013 | WAL Writer Implementation | P0 | L | 🟢 |
 | TICKET-11-014 | Recovery Implementation | P0 | L | 🔴 |
 | TICKET-11-015 | Garbage Collection | P1 | M | 🔴 |
 
