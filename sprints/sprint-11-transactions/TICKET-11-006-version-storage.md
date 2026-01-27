@@ -11,12 +11,12 @@
 Implement the version storage mechanism for MVCC using an inline current version with overflow chain strategy. The current (most recent) version is stored inline with the entity, while older versions are linked in a chain for historical access and garbage collection.
 
 ## Acceptance Criteria
-- [ ] Inline storage for current version (fast path)
-- [ ] Overflow chain for historical versions
-- [ ] Version chain traversal for snapshot reads
-- [ ] Efficient memory layout for cache locality
-- [ ] Thread-safe version updates with atomic operations
-- [ ] Support for version reclamation
+- [x] Inline storage for current version (fast path)
+- [x] Overflow chain for historical versions
+- [x] Version chain traversal for snapshot reads
+- [x] Efficient memory layout for cache locality
+- [x] Thread-safe version updates with atomic operations
+- [x] Support for version reclamation
 
 ## Technical Details
 
@@ -487,8 +487,8 @@ mod tests {
 - Older versions lazily traversed only when needed
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Thread-safety verified with concurrent tests
-- [ ] Memory reclamation tested
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Thread-safety verified with concurrent tests
+- [x] Memory reclamation tested
+- [x] Documentation added for public types
