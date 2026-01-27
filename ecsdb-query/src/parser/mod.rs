@@ -18,6 +18,7 @@
 //! ```
 
 mod component;
+mod property;
 mod root;
 
 pub use root::{parse_root_scope, ParseContext};
