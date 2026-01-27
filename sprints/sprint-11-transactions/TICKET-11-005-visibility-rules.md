@@ -11,12 +11,12 @@
 Implement the `VisibilityChecker` that determines whether a tuple version is visible to a given transaction based on the MVCC rules. This includes checking xmin/xmax against the transaction's snapshot and handling various edge cases like in-progress transactions and aborted writes.
 
 ## Acceptance Criteria
-- [ ] is_visible function implementing MVCC visibility rules
-- [ ] Support for snapshot-based visibility (RepeatableRead, Serializable)
-- [ ] Support for current-committed visibility (ReadCommitted)
-- [ ] Handling of tuple creation (xmin) and deletion (xmax)
-- [ ] Self-visibility for uncommitted changes
-- [ ] Efficient hint bits for committed/aborted status
+- [x] is_visible function implementing MVCC visibility rules
+- [x] Support for snapshot-based visibility (RepeatableRead, Serializable)
+- [x] Support for current-committed visibility (ReadCommitted)
+- [x] Handling of tuple creation (xmin) and deletion (xmax)
+- [x] Self-visibility for uncommitted changes
+- [x] Efficient hint bits for committed/aborted status
 
 ## Technical Details
 
@@ -486,8 +486,8 @@ mod tests {
 - Snapshot-based checks avoid status lookups for old transactions
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Hint bits correctly cached and updated
-- [ ] Performance benchmarks completed
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Hint bits correctly cached and updated
+- [x] Performance benchmarks completed
+- [x] Documentation added for public types
