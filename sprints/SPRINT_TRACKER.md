@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 07 | TICKET-07-003 complete - Schema Storage with SchemaKey, SchemaRecord, LatestVersionIndex, LsmSchemaStorage |
 | 2026-01-26 | 07 | TICKET-07-004 complete - JSON Schema Validation with CompiledSchema, SchemaValidator, EntityValidator, CustomValidator, ValidationPipeline |
 | 2026-01-26 | 07 | TICKET-07-002 complete - SchemaRegistry trait with ValidationResult, ListOptions, async support |
 | 2026-01-26 | 07 | TICKET-07-001 complete - ComponentSchema Type with SchemaVersion, SchemaId, serialization |
