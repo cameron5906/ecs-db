@@ -17,6 +17,7 @@ thiserror = { workspace = true }
 bytes = { workspace = true }
 parking_lot = { workspace = true }
 rmp-serde = "1.3"
+bincode = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }
