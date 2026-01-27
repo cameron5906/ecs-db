@@ -36,7 +36,7 @@ Implement Multi-Version Concurrency Control (MVCC) for non-blocking reads and sn
 | TICKET-11-012 | Transaction Manager | P0 | L | 🟢 |
 | TICKET-11-013 | WAL Writer Implementation | P0 | L | 🟢 |
 | TICKET-11-014 | Recovery Implementation | P0 | L | 🟢 |
-| TICKET-11-015 | Garbage Collection | P1 | M | 🔴 |
+| TICKET-11-015 | Garbage Collection | P1 | M | 🟢 |
 
 ## Acceptance Criteria
 - [ ] Concurrent transactions see consistent snapshots
