@@ -88,7 +88,10 @@ pub use deadlock::{VictimSelection, WaitForGraph};
 pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
 pub use lock::{LockEntry, LockMode, LockRequest, LockTable};
 pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
-pub use version::{Version, VersionChainStats};
+pub use version::{
+    Version, VersionChain, VersionChainStats, VersionError, VersionNode, VersionedEntity,
+    VersionedValue,
+};
 pub use visibility::{
     check_visibility, HintBitFlag, HintBits, ReadCommittedChecker, TransactionStatusLookup,
     TupleHeader, Visibility, VisibilityChecker,

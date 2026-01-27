@@ -27,6 +27,8 @@ use std::fmt;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use serde::{Deserialize, Serialize};
+
 /// Number of bits for the epoch portion.
 #[allow(dead_code)]
 const EPOCH_BITS: u32 = 8;
@@ -47,7 +49,7 @@ const EPOCH_SHIFT: u32 = SEQUENCE_BITS;
 /// while the sequence ensures uniqueness within each epoch.
 ///
 /// IDs are monotonically increasing and can be compared directly.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[repr(transparent)]
 pub struct TransactionId(u64);
 
