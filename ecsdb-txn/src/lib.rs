@@ -75,7 +75,7 @@ pub mod visibility;
 
 // Re-export main types for convenience
 pub use error::{TxnError, TxnResult};
-pub use id::{TransactionId, TransactionIdGenerator};
+pub use id::{TransactionId, TransactionIdAllocator, TransactionIdGenerator};
 pub use manager::{TransactionHandle, TransactionManager, TxnManagerConfig};
 pub use snapshot::Snapshot;
 pub use state::{IsolationLevel, Transaction, TransactionState};
