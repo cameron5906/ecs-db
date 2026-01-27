@@ -61,6 +61,10 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
 pub use error::{CheckpointId, TemporalError, TemporalResult};
+pub use storage::{
+    CheckpointLocation, CheckpointStorageTrait, FileCheckpointStorage, InMemoryCheckpointStorage,
+    StorageConfig, StorageStats, TemporalKey,
+};
 
 /// Default checkpoint creation interval in milliseconds.
 pub const DEFAULT_CHECKPOINT_INTERVAL_MS: u64 = 1000;
