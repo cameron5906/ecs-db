@@ -11,12 +11,12 @@
 Implement Serializable Snapshot Isolation (SSI) which extends snapshot isolation to provide full serializability. SSI tracks read-write dependencies between concurrent transactions and detects dangerous structures (cycles in the serialization graph) that could lead to anomalies, aborting one transaction to maintain serializability.
 
 ## Acceptance Criteria
-- [ ] Read-write dependency tracking (rw-antidependency)
-- [ ] Predicate locking for phantom prevention
-- [ ] Dangerous structure detection (consecutive rw-antidependencies)
-- [ ] Transaction abort on serialization failure
-- [ ] Integration with snapshot and lock manager
-- [ ] SSI-specific statistics
+- [x] Read-write dependency tracking (rw-antidependency)
+- [x] Predicate locking for phantom prevention
+- [x] Dangerous structure detection (consecutive rw-antidependencies)
+- [x] Transaction abort on serialization failure
+- [x] Integration with snapshot and lock manager
+- [x] SSI-specific statistics
 
 ## Technical Details
 
