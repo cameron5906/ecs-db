@@ -27,7 +27,7 @@ Implement the Nebula.Queries JSON query language parser, converting JSON input t
 | TICKET-08-006 | Property Scope Parser | P0 | M | 🟢 |
 | TICKET-08-007 | Temporal Operators Parser | P0 | M | 🟢 |
 | TICKET-08-008 | Aggregate Operators Parser | P1 | M | 🟢 |
-| TICKET-08-009 | Query Parser Entry Point | P0 | M | 🔴 |
+| TICKET-08-009 | Query Parser Entry Point | P0 | M | 🟢 |
 | TICKET-08-010 | Parser Error Types | P0 | S | 🟢 |
 | TICKET-08-011 | Query Validation | P1 | M | 🔴 |
 | TICKET-08-012 | Query Serialization | P2 | S | 🔴 |

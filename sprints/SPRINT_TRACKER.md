@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | TICKET-08-009 complete - Query Parser Entry Point with ParseOptions, parse/parse_value functions, routing, utility functions, Parseable/QueryValueExt traits |
 | 2026-01-26 | 08 | TICKET-08-008 complete - Aggregate Operators Parser with $count, $sum, $avg, $min, $max; groupBy, aliased selections |
 | 2026-01-26 | 08 | TICKET-08-007 complete - Temporal Operators Parser with $asOf, $during, $changed; ISO 8601, Unix millis, date-only timestamps |
 | 2026-01-26 | 08 | TICKET-08-006 complete - Property Scope Parser with $eq/$neq/$gt/$gte/$lt/$lte, $in/$nin, $ilike/$regex, $exists/$type, $between, array ops, logical ops |
