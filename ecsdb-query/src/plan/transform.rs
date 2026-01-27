@@ -117,6 +117,10 @@ pub trait PlanTransformer {
                 to,
                 components,
             },
+            PlanSet::Filter { source, condition } => PlanSet::Filter {
+                source: Box::new(self.transform_recursive(*source)?),
+                condition,
+            },
         };
 
         self.transform(transformed_children)

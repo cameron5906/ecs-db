@@ -25,6 +25,7 @@
 
 pub mod ast;
 pub mod error;
+pub mod optimize;
 pub mod parser;
 pub mod plan;
 pub mod validation;
@@ -69,4 +70,8 @@ pub use plan::{
         PlanTranslator, TranslateContext, TranslateError,
         translate, translate_with_context,
     },
+};
+pub use optimize::{
+    OptimizationRule, OptimizeError, Optimizer,
+    PredicatePushdown, is_pushable, collect_components,
 };

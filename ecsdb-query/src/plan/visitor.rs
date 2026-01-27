@@ -5,6 +5,7 @@
 
 use uuid::Uuid;
 
+use super::expression::IrExpression;
 use super::{ComponentRef, GroupByExpr, PlanSet, Predicate, RelationshipDirection, Selection};
 
 /// Visitor trait for traversing plan trees.
@@ -113,6 +114,13 @@ pub trait PlanVisitor {
         to: i64,
         components: Option<&[String]>,
     ) -> Result<Self::Output, Self::Error>;
+
+    /// Visit a Filter node.
+    fn visit_filter(
+        &mut self,
+        source: &PlanSet,
+        condition: &IrExpression,
+    ) -> Result<Self::Output, Self::Error>;
 }
 
 /// Walk a plan tree with a visitor.
@@ -159,6 +167,7 @@ pub fn walk_plan<V: PlanVisitor>(visitor: &mut V, plan: &PlanSet) -> Result<V::O
             to,
             components,
         } => visitor.visit_changed(*from, *to, components.as_deref()),
+        PlanSet::Filter { source, condition } => visitor.visit_filter(source, condition),
     }
 }
 

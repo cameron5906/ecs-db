@@ -139,6 +139,18 @@ pub enum PlanSet {
         /// Optional component types to check for changes.
         components: Option<Vec<String>>,
     },
+
+    /// General expression-based filter.
+    ///
+    /// Filters the input set using an IrExpression condition.
+    /// Used for predicates that span multiple components or
+    /// complex conditions that can't be pushed to ComponentFilter.
+    Filter {
+        /// The source set to filter.
+        source: Box<PlanSet>,
+        /// The filter condition (must evaluate to boolean).
+        condition: expression::IrExpression,
+    },
 }
 
 impl PlanSet {
@@ -246,6 +258,14 @@ impl PlanSet {
         }
     }
 
+    /// Create a general expression filter.
+    pub fn filter(source: PlanSet, condition: expression::IrExpression) -> Self {
+        PlanSet::Filter {
+            source: Box::new(source),
+            condition,
+        }
+    }
+
     /// Check if this is a leaf node (no child plans).
     pub fn is_leaf(&self) -> bool {
         matches!(
@@ -269,6 +289,7 @@ impl PlanSet {
             | PlanSet::OwnedBy { inner, .. }
             | PlanSet::CreatedBy { inner, .. } => vec![inner.as_ref()],
             PlanSet::Aggregate { source, .. } => vec![source.as_ref()],
+            PlanSet::Filter { source, .. } => vec![source.as_ref()],
         }
     }
 
@@ -287,6 +308,7 @@ impl PlanSet {
             | PlanSet::OwnedBy { inner, .. }
             | PlanSet::CreatedBy { inner, .. } => vec![inner.as_mut()],
             PlanSet::Aggregate { source, .. } => vec![source.as_mut()],
+            PlanSet::Filter { source, .. } => vec![source.as_mut()],
         }
     }
 
