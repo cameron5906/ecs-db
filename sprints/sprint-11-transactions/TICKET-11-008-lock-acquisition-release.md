@@ -11,12 +11,12 @@
 Implement lock acquisition and release operations for the lock manager, including blocking waits with timeout, lock upgrade support, and proper wake-up of waiting transactions when locks are released.
 
 ## Acceptance Criteria
-- [ ] Lock acquisition with timeout support
-- [ ] Non-blocking try_lock operation
-- [ ] Lock release with waiter notification
-- [ ] Lock upgrade from S to X
-- [ ] RAII LockGuard for automatic release
-- [ ] Transaction lock tracking for bulk release
+- [x] Lock acquisition with timeout support
+- [x] Non-blocking try_lock operation
+- [x] Lock release with waiter notification
+- [x] Lock upgrade from S to X
+- [x] RAII LockGuard for automatic release
+- [x] Transaction lock tracking for bulk release
 
 ## Technical Details
 
@@ -621,8 +621,8 @@ mod tests {
 - Batch release scans partitions once per transaction
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Lock acquisition/release verified thread-safe
-- [ ] Timeout behavior tested
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Lock acquisition/release verified thread-safe
+- [x] Timeout behavior tested
+- [x] Documentation added for public types
