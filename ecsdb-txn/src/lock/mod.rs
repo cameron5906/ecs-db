@@ -13,6 +13,8 @@
 //! - **IX** (Intent Exclusive): Signals intent to acquire exclusive locks on descendants
 //! - **SIX** (Shared + Intent Exclusive): Shared lock with intent to exclusively lock descendants
 
+pub mod escalation;
+
 use crate::id::TransactionId;
 use hashbrown::HashMap;
 use parking_lot::{Condvar as ParkingCondvar, Mutex as ParkingMutex, RwLock};

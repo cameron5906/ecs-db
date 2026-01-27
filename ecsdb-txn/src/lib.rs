@@ -95,6 +95,12 @@ pub use lock::{
     PartitionStatsSnapshot, TransactionLockTracker, WaitQueue, DEFAULT_LOCK_TIMEOUT_MS,
     NUM_PARTITIONS,
 };
+pub use lock::escalation::{
+    EscalationConfig, EscalationEvent, EscalationLevel, EscalationManager, EscalationObserver,
+    EscalationPlan, EscalationStats, EscalationStatsSnapshot, LoggingEscalationObserver,
+    NoOpEscalationObserver, DEFAULT_COMPONENT_TO_ENTITY_THRESHOLD, DEFAULT_ENTITY_TO_TYPE_THRESHOLD,
+    DEFAULT_ESCALATION_THRESHOLD, DEFAULT_TYPE_TO_TABLE_THRESHOLD,
+};
 pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
 pub use version::{
     Version, VersionChain, VersionChainStats, VersionError, VersionNode, VersionedEntity,
