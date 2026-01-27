@@ -64,6 +64,7 @@ mod manager;
 mod operations;
 mod reverse_index;
 mod store;
+mod traversal;
 mod types;
 
 pub use adjacency_pointer::{
@@ -86,6 +87,10 @@ pub use reverse_index::{
     IncomingEdgeIterator, ReverseAdjacencyIndex, ReverseAdjacencyList, ReverseEdgeEntry,
 };
 pub use store::{EdgeStore, EdgeStoreConfig, EntityValidator};
+pub use traversal::{
+    CollectingVisitor, FilteringVisitor, FindEntityVisitor, GraphTraversal, TraversalConfig,
+    TraversalNode, TraversalResult, TraversalVisitor,
+};
 pub use types::{Edge, EdgeId, EdgeMetadata, EdgeRef, EdgeVersion, RelationshipType};
 
 #[cfg(test)]
