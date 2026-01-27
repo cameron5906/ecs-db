@@ -101,7 +101,11 @@ pub use lock::escalation::{
     NoOpEscalationObserver, DEFAULT_COMPONENT_TO_ENTITY_THRESHOLD, DEFAULT_ENTITY_TO_TYPE_THRESHOLD,
     DEFAULT_ESCALATION_THRESHOLD, DEFAULT_TYPE_TO_TABLE_THRESHOLD,
 };
-pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
+pub use ssi::{
+    hash_predicate, ConflictEdge, ConflictGraph, ConflictType, PredicateLock, SsiAbortReason,
+    SsiConflict, SsiFlags, SsiManager, SsiReadTracker, SsiStats, SsiStatsSnapshot, SsiTracker,
+    SsiTransaction,
+};
 pub use version::{
     Version, VersionChain, VersionChainStats, VersionError, VersionNode, VersionedEntity,
     VersionedValue,
