@@ -60,6 +60,7 @@
 mod adjacency_pointer;
 mod error;
 mod forward_index;
+pub mod locality;
 mod manager;
 mod operations;
 mod reverse_index;
