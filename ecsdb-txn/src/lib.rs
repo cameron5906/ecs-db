@@ -1,0 +1,89 @@
+//! Transaction management and MVCC for ECSdb.
+//!
+//! This crate provides the transaction layer for ECSdb, including:
+//!
+//! - **Transaction lifecycle**: Begin, commit, abort transactions
+//! - **MVCC**: Multi-Version Concurrency Control for isolation
+//! - **Snapshots**: Point-in-time views for consistent reads
+//! - **Locking**: Row-level and predicate locking
+//! - **Deadlock detection**: Wait-for graph based detection
+//! - **SSI**: Serializable Snapshot Isolation support
+//! - **Garbage collection**: Cleanup of old tuple versions
+//!
+//! # Architecture
+//!
+//! The transaction system follows PostgreSQL's MVCC model:
+//!
+//! ```text
+//! ┌─────────────────────────────────────────────────────────────┐
+//! │                  TransactionManager                         │
+//! │  - Begin/Commit/Abort transactions                          │
+//! │  - Coordinate snapshots and visibility                      │
+//! └─────────────────────────────────────────────────────────────┘
+//!                              │
+//!          ┌───────────────────┼───────────────────┐
+//!          ▼                   ▼                   ▼
+//! ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+//! │    Snapshot     │ │   LockTable     │ │  SSI Tracker    │
+//! │  - xmin/xmax    │ │  - Shared/Excl  │ │  - RW conflicts │
+//! │  - Active txns  │ │  - Deadlock det │ │  - WR conflicts │
+//! └─────────────────┘ └─────────────────┘ └─────────────────┘
+//!          │                   │                   │
+//!          └───────────────────┼───────────────────┘
+//!                              ▼
+//! ┌─────────────────────────────────────────────────────────────┐
+//! │                   Visibility Layer                          │
+//! │  - Tuple visibility checks                                  │
+//! │  - Version chain management                                 │
+//! │  - Garbage collection coordination                          │
+//! └─────────────────────────────────────────────────────────────┘
+//! ```
+//!
+//! # Example
+//!
+//! ```rust
+//! use ecsdb_txn::{TransactionManager, IsolationLevel};
+//!
+//! let manager = TransactionManager::new();
+//!
+//! // Begin a transaction
+//! let txn_id = manager.begin().unwrap();
+//!
+//! // Get a snapshot for consistent reads
+//! let snapshot = manager.get_snapshot(txn_id).unwrap();
+//!
+//! // ... perform operations ...
+//!
+//! // Commit the transaction
+//! manager.commit(txn_id).unwrap();
+//! ```
+
+#![warn(missing_docs)]
+#![warn(clippy::all)]
+
+pub mod deadlock;
+pub mod error;
+pub mod gc;
+pub mod id;
+pub mod lock;
+pub mod manager;
+pub mod snapshot;
+pub mod ssi;
+pub mod state;
+pub mod version;
+pub mod visibility;
+
+// Re-export main types for convenience
+pub use error::{TxnError, TxnResult};
+pub use id::{TransactionId, TransactionIdGenerator};
+pub use manager::{TransactionHandle, TransactionManager, TxnManagerConfig};
+pub use snapshot::Snapshot;
+pub use state::{IsolationLevel, Transaction, TransactionState};
+
+// Re-export commonly used types from submodules
+pub use deadlock::{VictimSelection, WaitForGraph};
+pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
+pub use lock::{LockEntry, LockMode, LockRequest, LockTable};
+pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
+pub use version::{Version, VersionChainStats};
+pub use visibility::{check_visibility, HintBits, TupleHeader, Visibility};
