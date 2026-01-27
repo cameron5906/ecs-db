@@ -67,6 +67,7 @@ pub mod gc;
 pub mod id;
 pub mod lock;
 pub mod manager;
+pub mod recovery;
 pub mod snapshot;
 pub mod ssi;
 pub mod state;
@@ -117,4 +118,12 @@ pub use version::{
 pub use visibility::{
     check_visibility, HintBitFlag, HintBits, ReadCommittedChecker, TransactionStatusLookup,
     TupleHeader, Visibility, VisibilityChecker,
+};
+
+// Re-export recovery types
+pub use recovery::{
+    AnalysisResult, CheckpointInfo, LoggingProgressCallback, NoOpProgressCallback,
+    NoOpRecoveryTarget, RecoveryConfig, RecoveryError, RecoveryManager, RecoveryPhase,
+    RecoveryProgress, RecoveryProgressCallback, RecoveryResult, RecoveryStats,
+    RecoveryStatsSnapshot, RecoveryTarget,
 };
