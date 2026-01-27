@@ -93,7 +93,10 @@ pub use deadlock::{
     BackgroundDeadlockDetector, DeadlockCycle, DeadlockDetector, DeadlockStats,
     DeadlockStatsSnapshot, TarjanScc, VictimSelection, WaitForEdge, WaitForGraph,
 };
-pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
+pub use gc::{
+    EpochAdvancer, GarbageCollector, GcConfig, GcHorizon, GcResult, GcStats, GcStatsSnapshot,
+    GcTarget, SafePointCalculator, TransactionCleanupTarget, VersionChainCleaner,
+};
 pub use lock::{
     LockEntry, LockGuard, LockHolder, LockManager, LockMode, LockPartition, LockRequest,
     LockResource, LockResult, LockStats, LockStatsSnapshot, LockTable, LockWaiter, PartitionStats,
