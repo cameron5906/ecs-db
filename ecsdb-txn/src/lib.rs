@@ -77,7 +77,7 @@ pub mod visibility;
 pub use error::{TxnError, TxnResult};
 pub use id::{TransactionId, TransactionIdAllocator, TransactionIdGenerator};
 pub use manager::{TransactionHandle, TransactionManager, TxnManagerConfig};
-pub use snapshot::Snapshot;
+pub use snapshot::{Snapshot, SnapshotBuilder};
 pub use state::{
     AtomicTransactionState, IsolationLevel, PredicateRead, ReadSet, Transaction, TransactionState,
     WriteSet,
