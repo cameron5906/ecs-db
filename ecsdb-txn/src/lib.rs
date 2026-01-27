@@ -84,7 +84,10 @@ pub use state::{
 };
 
 // Re-export commonly used types from submodules
-pub use deadlock::{VictimSelection, WaitForGraph};
+pub use deadlock::{
+    BackgroundDeadlockDetector, DeadlockCycle, DeadlockDetector, DeadlockStats,
+    DeadlockStatsSnapshot, TarjanScc, VictimSelection, WaitForEdge, WaitForGraph,
+};
 pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
 pub use lock::{
     LockEntry, LockGuard, LockHolder, LockManager, LockMode, LockPartition, LockRequest,

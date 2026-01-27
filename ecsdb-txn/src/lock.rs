@@ -829,6 +829,14 @@ impl Default for WaitQueue {
 // ============================================================================
 
 impl LockPartition {
+    /// Execute a function with read access to the locks map.
+    pub fn with_locks<F, R>(&self, f: F) -> R
+    where
+        F: FnOnce(&HashMap<LockResource, LockEntry>) -> R,
+    {
+        f(&self.locks.read())
+    }
+
     /// Execute a function with write access to the locks map.
     pub fn with_locks_mut<F, R>(&self, f: F) -> R
     where
