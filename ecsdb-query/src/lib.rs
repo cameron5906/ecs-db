@@ -59,4 +59,10 @@ pub use plan::{
     Selection as PlanSelection,
     GroupByExpr as PlanGroupByExpr,
     AggregateOp as PlanAggregateOp,
+    expression::{
+        IrExpression, IrLiteral, IrType, PropertyAccess,
+        ComparisonOp, LogicalOp, ArithmeticOp, AggregateFunc,
+        CaseBranch, SubqueryKind,
+        ExpressionVisitor, walk_expression, fold_expression,
+    },
 };

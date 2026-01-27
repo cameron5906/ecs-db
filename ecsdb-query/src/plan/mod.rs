@@ -28,6 +28,7 @@
 //! ]);
 //! ```
 
+pub mod expression;
 mod transform;
 mod visitor;
 
