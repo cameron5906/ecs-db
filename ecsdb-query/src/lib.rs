@@ -10,16 +10,14 @@
 //!
 //! ## Example
 //!
-//! ```rust,ignore
+//! ```rust
 //! use ecsdb_query::{parse, QueryAst};
 //!
-//! let json = r#"{
-//!     "Position": {
-//!         "x": { "$gt": 0 }
-//!     }
-//! }"#;
+//! // Parse a simple component query
+//! let ast = parse(r#"{"Position": {}}"#).unwrap();
 //!
-//! let ast = parse(json)?;
+//! // Parse a query with logical operators
+//! let ast = parse(r#"{"$and": [{"Position": {}}, {"Velocity": {}}]}"#).unwrap();
 //! ```
 
 #![warn(missing_docs)]
