@@ -86,7 +86,11 @@ pub use state::{
 // Re-export commonly used types from submodules
 pub use deadlock::{VictimSelection, WaitForGraph};
 pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
-pub use lock::{LockEntry, LockMode, LockRequest, LockTable};
+pub use lock::{
+    LockEntry, LockHolder, LockManager, LockMode, LockPartition, LockRequest, LockResource,
+    LockStats, LockStatsSnapshot, LockTable, LockWaiter, PartitionStats, PartitionStatsSnapshot,
+    NUM_PARTITIONS,
+};
 pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
 pub use version::{
     Version, VersionChain, VersionChainStats, VersionError, VersionNode, VersionedEntity,
