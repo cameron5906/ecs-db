@@ -13,13 +13,13 @@ Implement the `$changed` temporal query operator that detects entities whose spe
 The architecture plan mentions `$changed` as a core temporal operator alongside `$asOf` and `$during`, but no ticket implements it.
 
 ## Acceptance Criteria
-- [ ] Detect changed entities in time range
-- [ ] Support property-level change detection
-- [ ] Support component-level change detection
-- [ ] Return old and new values optionally
-- [ ] Support filtering by change type (create, update, delete)
-- [ ] Integration with query executor
-- [ ] Efficient change detection using temporal index
+- [x] Detect changed entities in time range
+- [x] Support property-level change detection
+- [x] Support component-level change detection
+- [x] Return old and new values optionally
+- [x] Support filtering by change type (create, update, delete)
+- [x] Integration with query executor
+- [x] Efficient change detection using temporal index
 
 ## Technical Details
 
@@ -619,11 +619,11 @@ mod tests {
 ```
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Property-level change detection working
-- [ ] Component-level change detection working
-- [ ] Change type filtering working
-- [ ] Min delta filtering working
-- [ ] Value inclusion working
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Property-level change detection working
+- [x] Component-level change detection working
+- [x] Change type filtering working
+- [x] Min delta filtering working
+- [x] Value inclusion working
+- [x] Documentation added for public types
