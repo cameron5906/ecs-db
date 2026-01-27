@@ -37,5 +37,9 @@ pub use error::{
     ApiError, Location, ParseError, ParseErrorKind, ToApiError, ValidationError,
     ValidationErrorCode, json_type_name,
 };
-pub use parser::parse;
+pub use parser::{
+    parse, parse_value, parse_with_options, parse_value_with_options,
+    ParseOptions, ParseResult, Parseable, QueryValueExt,
+    get_referenced_components, query_has_temporal_operators, query_has_aggregate_operators,
+};
 pub use validation::validate;
