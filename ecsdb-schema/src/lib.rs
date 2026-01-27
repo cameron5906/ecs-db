@@ -90,6 +90,7 @@
 pub mod cache;
 mod component;
 mod error;
+pub mod manager;
 pub mod migration;
 mod registry;
 mod storage;
@@ -112,4 +113,8 @@ pub use validator::{
 pub use versioning::{
     CompatibilityLevel, CompatibilityReport, JsonSchemaComparator, SchemaChange, SchemaComparator,
     VersionGraph, VersionManager,
+};
+pub use manager::{
+    RegistryConfig, RegistryError, RegistryStats, SchemaEvent, SchemaEventListener,
+    SchemaRegistryManager, SchemaTransaction,
 };
