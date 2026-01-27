@@ -28,7 +28,7 @@
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
-| 08 | Query Parser | 🟡 | 08-001, 08-002, 08-003, 08-004, 08-010 complete; root parser done |
+| 08 | Query Parser | 🟡 | 08-001 through 08-005, 08-010 complete; component parser done |
 | 09 | Query Planner | 🔴 | - |
 | 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
 | 11 | Transactions (MVCC) | 🔴 | - |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | TICKET-08-005 complete - Component Scope Parser with name validation, existence checks, $match/$filter, $and/$or |
 | 2026-01-26 | 08 | TICKET-08-004 complete - Root Scope Parser with ParseContext, $and/$or/$not, $child/$parent, $id/$ownedBy/$createdBy/$mine |
 | 2026-01-26 | 08 | TICKET-08-003 complete - PropertyPredicate Type (completed via TICKET-08-002) |
 | 2026-01-26 | 08 | TICKET-08-010 complete - Parser Error Types with Location, ParseErrorKind (34 variants), ValidationError, ApiError |
