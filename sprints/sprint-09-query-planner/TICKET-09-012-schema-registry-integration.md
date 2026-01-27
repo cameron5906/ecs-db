@@ -12,15 +12,17 @@ Integrate the Schema Registry with the Query Planner to enable component type va
 
 This is a critical integration point between Sprint 07 (Schema Registry) and Sprint 09 (Query Planner) that wasn't explicitly defined in either sprint.
 
+## Status: COMPLETE
+
 ## Acceptance Criteria
-- [ ] Validate component names against registered schemas
-- [ ] Validate property paths against component schemas
-- [ ] Type inference for expressions based on schema
-- [ ] Error messages for unregistered components
-- [ ] Error messages for invalid property references
-- [ ] Schema-based predicate type validation
-- [ ] Support for optional/nullable property handling
-- [ ] Schema version consideration for temporal queries
+- [x] Validate component names against registered schemas
+- [x] Validate property paths against component schemas
+- [x] Type inference for expressions based on schema
+- [x] Error messages for unregistered components
+- [x] Error messages for invalid property references
+- [x] Schema-based predicate type validation
+- [x] Support for optional/nullable property handling
+- [x] Schema version consideration for temporal queries
 
 ## Technical Details
 
@@ -419,9 +421,29 @@ mod tests {
 ```
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Component validation working
-- [ ] Property validation working
-- [ ] Type inference implemented
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Component validation working
+- [x] Property validation working
+- [x] Type inference implemented
+- [x] Documentation added for public types
+
+## Implementation Notes (2026-01-26)
+
+### Files Created/Modified
+- `ecsdb-query/src/plan/schema.rs` - Type mapping between JSON Schema and PropertyType
+- `ecsdb-query/src/plan/validate.rs` - SchemaAwarePlanner, ValidatedPlan, PlanSchemaValidator
+- `ecsdb-query/src/plan/mod.rs` - Module exports
+- `ecsdb-query/src/lib.rs` - Public exports
+- `ecsdb-query/Cargo.toml` - Added async-trait and ecsdb-schema dependencies
+
+### Key Design Decisions
+1. **Worklist pattern for traversal**: Used non-recursive worklist instead of async recursion to avoid `Box::pin` complexity
+2. **Two-phase validation**: First collects all references (sync), then fetches schemas (async), then validates (sync)
+3. **Type mapping layer**: Bridges JSON Schema (complex) with PropertyType (simplified) for query validation
+4. **Configurable behavior**: `reject_deprecated` and `allow_dynamic` flags for flexible validation policies
+
+### Test Coverage
+- 39 tests in `plan::schema` module
+- 19 tests in `plan::validate` module
+- All tests pass, no clippy warnings
