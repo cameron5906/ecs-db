@@ -26,6 +26,7 @@
 pub mod ast;
 pub mod error;
 pub mod parser;
+pub mod plan;
 pub mod validation;
 
 pub use ast::{
@@ -48,4 +49,14 @@ pub use parser::{
 pub use validation::{
     validate, validate_structure, PropertyType, QueryValidator, SchemaValidator, ValidationResult,
     ValidationWarning, WarningCode,
+};
+pub use plan::{
+    PlanSet, ComponentRef, Predicate, PredicateOp, PredicateValue,
+    RelationshipDirection, PlanVisitor, PlanTransformer, walk_plan,
+    NodeCounter, ComponentCollector,
+    IdentityTransformer, SimplifySingleElement, FlattenSetOps, ComposedTransformer,
+    PropertyPath as PlanPropertyPath,
+    Selection as PlanSelection,
+    GroupByExpr as PlanGroupByExpr,
+    AggregateOp as PlanAggregateOp,
 };
