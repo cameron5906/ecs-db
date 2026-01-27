@@ -28,7 +28,7 @@
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
-| 08 | Query Parser | 🟡 | 08-001 through 08-011, 08-013 complete; only TICKET-08-012 remaining |
+| 08 | Query Parser | 🟢 | **COMPLETE**: All 13 tickets done (AST, parser, validation, serialization) |
 | 09 | Query Planner | 🔴 | - |
 | 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
 | 11 | Transactions (MVCC) | 🔴 | - |
@@ -130,6 +130,8 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | **SPRINT 08 COMPLETE** - All 13 tickets done (QueryAst, parsers, validation, serialization, temporal clause) |
+| 2026-01-26 | 08 | TICKET-08-012 complete - Query Serialization with to_json, to_value, pretty/compact output, round-trip support, normalize functions |
 | 2026-01-26 | 08 | TICKET-08-013 complete - Temporal Clause Parser with AS OF, DURING, VERSIONS; nom-based SQL-like syntax; NOW +/- intervals |
 | 2026-01-26 | 08 | TICKET-08-011 complete - Query Validation with SchemaValidator, ValidationResult, PropertyType, QueryValidator trait, type checking, suggestions |
 | 2026-01-26 | 08 | TICKET-08-009 complete - Query Parser Entry Point with ParseOptions, parse/parse_value functions, routing, utility functions, Parseable/QueryValueExt traits |
