@@ -26,7 +26,7 @@ Implement the schema registry that makes ECSdb the source of truth for component
 | TICKET-07-003 | Schema Storage (_schemas table) | P0 | M | 🟢 |
 | TICKET-07-004 | JSON Schema Validation | P0 | L | 🟢 |
 | TICKET-07-005 | Schema Version Management | P1 | M | 🟢 |
-| TICKET-07-006 | Schema Migration Support | P1 | L | 🔴 |
+| TICKET-07-006 | Schema Migration Support | P1 | L | 🟢 |
 | TICKET-07-007 | Schema Cache | P1 | M | 🔴 |
 | TICKET-07-008 | Schema Registry Manager | P0 | M | 🔴 |
 | TICKET-07-009 | Unknown Component Rejection | P0 | S | 🔴 |
