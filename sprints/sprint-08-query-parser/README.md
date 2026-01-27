@@ -20,7 +20,7 @@ Implement the Nebula.Queries JSON query language parser, converting JSON input t
 | ID | Title | Priority | Complexity | Status |
 |----|-------|----------|------------|--------|
 | TICKET-08-001 | ecsdb-query Crate Setup | P0 | S | 🟢 |
-| TICKET-08-002 | QueryAst Type Definition | P0 | L | 🔴 |
+| TICKET-08-002 | QueryAst Type Definition | P0 | L | 🟢 |
 | TICKET-08-003 | PropertyPredicate Type | P0 | M | 🔴 |
 | TICKET-08-004 | Root Scope Parser | P0 | L | 🔴 |
 | TICKET-08-005 | Component Scope Parser | P0 | M | 🔴 |

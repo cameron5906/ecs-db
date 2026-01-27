@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | TICKET-08-002 complete - QueryAst Type Definition with all operators, predicates, aggregates, visitor pattern |
 | 2026-01-26 | 08 | TICKET-08-001 complete - ecsdb-query Crate Setup with AST, parser, error, validation modules |
 | 2026-01-26 | 07 | **SPRINT 07 COMPLETE** - All 11 tickets done (schema registry, validation, versioning, migration, deprecation, tracking) |
 | 2026-01-26 | 07 | TICKET-07-011 complete - Schema Version Tracking with EntitySchemaVersions, EntitySchemaTracker trait, MigrationStats |
