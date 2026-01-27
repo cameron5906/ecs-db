@@ -89,6 +89,7 @@
 
 mod component;
 mod error;
+pub mod migration;
 mod registry;
 mod storage;
 mod validation;
