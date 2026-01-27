@@ -8,6 +8,7 @@
 //! - `root`: Root scope operators (`$and`, `$or`, `$not`, `$id`, etc.)
 //! - `component`: Component-level queries and property access
 //! - `property`: Property-level comparison operators (`$eq`, `$gt`, `$in`, etc.)
+//! - `temporal`: Temporal operators (`$asOf`, `$during`, `$changed`)
 //!
 //! # Example
 //!
@@ -21,9 +22,14 @@
 mod component;
 pub mod property;
 mod root;
+pub mod temporal;
 
 pub use property::{is_property_operator, parse_property_predicate, PROPERTY_OPERATORS};
 pub use root::{parse_root_scope, ParseContext};
+pub use temporal::{
+    has_temporal_operator, is_temporal_operator, parse_temporal_operators, parse_timestamp,
+    TEMPORAL_OPERATORS,
+};
 
 use serde_json::Value;
 
