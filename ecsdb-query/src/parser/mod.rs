@@ -9,6 +9,7 @@
 //! - `component`: Component-level queries and property access
 //! - `property`: Property-level comparison operators (`$eq`, `$gt`, `$in`, etc.)
 //! - `temporal`: Temporal operators (`$asOf`, `$during`, `$changed`)
+//! - `aggregate`: Aggregate operators (`$aggregate`)
 //!
 //! # Example
 //!
@@ -19,11 +20,15 @@
 //! let ast = parse(query).unwrap();
 //! ```
 
+pub mod aggregate;
 mod component;
 pub mod property;
 mod root;
 pub mod temporal;
 
+pub use aggregate::{
+    has_aggregate_operator, is_aggregate_operator, parse_aggregate_operator, AGGREGATE_OPERATORS,
+};
 pub use property::{is_property_operator, parse_property_predicate, PROPERTY_OPERATORS};
 pub use root::{parse_root_scope, ParseContext};
 pub use temporal::{
