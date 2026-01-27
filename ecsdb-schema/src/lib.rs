@@ -96,6 +96,7 @@ pub mod migration;
 pub mod rejection;
 mod registry;
 mod storage;
+pub mod tracking;
 mod validation;
 mod validator;
 pub mod versioning;
@@ -127,4 +128,8 @@ pub use rejection::{
 pub use deprecation::{
     DeprecatedSchemaInfo, DeprecationCheck, DeprecationError, DeprecationExt, DeprecationInfo,
     DeprecationRequest, DeprecationService, SchemaStatus,
+};
+pub use tracking::{
+    EntityMetadata, EntitySchemaKey, EntitySchemaTracker, EntitySchemaVersions, MigrationStats,
+    SchemaVersionQuery, SchemaVersionQueryResult,
 };

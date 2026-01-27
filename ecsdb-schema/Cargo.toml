@@ -27,6 +27,9 @@ jsonschema.workspace = true
 # Error handling
 thiserror.workspace = true
 
+# IDs
+uuid = { workspace = true, features = ["v4", "serde"] }
+
 # Storage
 crc32fast.workspace = true
 ecsdb-storage = { path = "../ecsdb-storage" }
