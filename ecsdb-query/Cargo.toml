@@ -9,3 +9,18 @@ rust-version.workspace = true
 description = "Query parser and executor for ECSdb"
 
 [dependencies]
+# Serialization
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+# Error handling
+thiserror.workspace = true
+
+# IDs
+uuid = { workspace = true, features = ["v4", "serde"] }
+
+# Time handling
+chrono = { workspace = true, features = ["serde"] }
+
+[dev-dependencies]
+pretty_assertions.workspace = true

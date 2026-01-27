@@ -59,3 +59,4 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 criterion = "0.5"
 proptest = "1.4"
 tempfile = "3.9"
+pretty_assertions = "1.4"

@@ -1,3 +1,36 @@
-//! ECSdb Query - Query parser and executor for ECSdb
+//! # ecsdb-query
 //!
-//! This crate provides query parsing and execution for the Nebula.Queries format.
+//! JSON query language parser for ECSdb, implementing the Nebula.Queries
+//! specification. This crate provides:
+//!
+//! - `QueryAst` - Abstract syntax tree representation of queries
+//! - `parse()` - Entry point for parsing JSON queries
+//! - `validate()` - Semantic validation against schema
+//! - Error types with detailed location information
+//!
+//! ## Example
+//!
+//! ```rust,ignore
+//! use ecsdb_query::{parse, QueryAst};
+//!
+//! let json = r#"{
+//!     "Position": {
+//!         "x": { "$gt": 0 }
+//!     }
+//! }"#;
+//!
+//! let ast = parse(json)?;
+//! ```
+
+#![warn(missing_docs)]
+#![forbid(unsafe_code)]
+
+pub mod ast;
+pub mod error;
+pub mod parser;
+pub mod validation;
+
+pub use ast::{AggregateOp, PropertyPredicate, QueryAst};
+pub use error::{ParseError, ParseErrorKind, ValidationError};
+pub use parser::parse;
+pub use validation::validate;
