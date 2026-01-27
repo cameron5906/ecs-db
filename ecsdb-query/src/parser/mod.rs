@@ -7,6 +7,7 @@
 //! The parser is organized into scope-specific modules:
 //! - `root`: Root scope operators (`$and`, `$or`, `$not`, `$id`, etc.)
 //! - `component`: Component-level queries and property access
+//! - `property`: Property-level comparison operators (`$eq`, `$gt`, `$in`, etc.)
 //!
 //! # Example
 //!
@@ -18,9 +19,10 @@
 //! ```
 
 mod component;
-mod property;
+pub mod property;
 mod root;
 
+pub use property::{is_property_operator, parse_property_predicate, PROPERTY_OPERATORS};
 pub use root::{parse_root_scope, ParseContext};
 
 use serde_json::Value;
