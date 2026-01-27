@@ -72,6 +72,7 @@ pub mod ssi;
 pub mod state;
 pub mod version;
 pub mod visibility;
+pub mod wal;
 
 // Re-export main types for convenience
 pub use error::{TxnError, TxnResult};
