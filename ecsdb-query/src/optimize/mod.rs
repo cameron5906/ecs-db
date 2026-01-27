@@ -8,22 +8,31 @@
 //! The following optimizations are implemented:
 //!
 //! - **Predicate Pushdown**: Move filter conditions closer to data sources
-//! - **Filter Merging** (future): Combine adjacent filters
+//! - **Filter Merging**: Combine and simplify predicates on same component
 //! - **Index Selection** (future): Choose optimal indexes for scans
 //!
 //! # Usage
 //!
 //! ```rust
-//! use ecsdb_query::optimize::{PredicatePushdown, OptimizationRule};
+//! use ecsdb_query::optimize::{PredicatePushdown, FilterMerge, OptimizationRule};
 //! use ecsdb_query::plan::PlanSet;
 //!
 //! let plan = PlanSet::base();
-//! let optimizer = PredicatePushdown::new();
-//! let optimized = optimizer.apply(plan).unwrap();
+//!
+//! // Apply individual rules
+//! let pushdown = PredicatePushdown::new();
+//! let merge = FilterMerge::new();
+//!
+//! // Or use the standard optimizer
+//! use ecsdb_query::optimize::Optimizer;
+//! let optimizer = Optimizer::standard();
+//! let optimized = optimizer.optimize(plan).unwrap();
 //! ```
 
+mod merge;
 mod pushdown;
 
+pub use merge::FilterMerge;
 pub use pushdown::{PredicatePushdown, is_pushable, collect_components};
 
 use thiserror::Error;
@@ -76,9 +85,14 @@ impl Optimizer {
     }
 
     /// Create an optimizer with standard optimization rules.
+    ///
+    /// Rules are applied in order:
+    /// 1. Predicate pushdown - move filters closer to data sources
+    /// 2. Filter merging - combine and simplify predicates
     pub fn standard() -> Self {
         Self::new()
             .with_rule(PredicatePushdown::new())
+            .with_rule(FilterMerge::new())
     }
 
     /// Optimize a plan by applying all rules.
@@ -122,7 +136,7 @@ impl Optimizer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::plan::ComponentRef;
+    use crate::plan::{ComponentRef, Predicate};
 
     #[test]
     fn test_optimizer_standard() {
@@ -138,5 +152,36 @@ mod tests {
         let plan = PlanSet::base();
         let result = optimizer.optimize(plan.clone()).unwrap();
         assert_eq!(result, plan);
+    }
+
+    #[test]
+    fn test_optimizer_standard_merges_filters() {
+        let optimizer = Optimizer::standard();
+
+        // Create plan with multiple filters on same component in Intersect
+        let plan = PlanSet::Intersect(vec![
+            Box::new(PlanSet::ComponentFilter {
+                component: ComponentRef::new("Position"),
+                predicates: vec![Predicate::gt("x", 0i64)],
+            }),
+            Box::new(PlanSet::ComponentFilter {
+                component: ComponentRef::new("Position"),
+                predicates: vec![Predicate::gt("y", 0i64)],
+            }),
+        ]);
+
+        let result = optimizer.optimize(plan).unwrap();
+
+        // Should merge into single ComponentFilter
+        match result {
+            PlanSet::ComponentFilter {
+                component,
+                predicates,
+            } => {
+                assert_eq!(component.name, "Position");
+                assert_eq!(predicates.len(), 2);
+            }
+            _ => panic!("Expected merged ComponentFilter"),
+        }
     }
 }
