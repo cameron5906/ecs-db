@@ -11,12 +11,12 @@
 Implement lock escalation that automatically converts many fine-grained locks into a single coarse-grained lock when a transaction exceeds 5000 locks. This prevents memory exhaustion from excessive lock tracking and reduces lock manager overhead for bulk operations.
 
 ## Acceptance Criteria
-- [ ] Lock escalation triggered at 5000 locks threshold
-- [ ] Escalation from row-level to table-level locks
-- [ ] Escalation from component-level to entity-level locks
-- [ ] Configurable escalation thresholds
-- [ ] Escalation statistics tracking
-- [ ] Graceful handling of escalation conflicts
+- [x] Lock escalation triggered at 5000 locks threshold
+- [x] Escalation from row-level to table-level locks
+- [x] Escalation from component-level to entity-level locks
+- [x] Configurable escalation thresholds
+- [x] Escalation statistics tracking
+- [x] Graceful handling of escalation conflicts
 
 ## Technical Details
 
