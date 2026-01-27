@@ -25,7 +25,7 @@ Implement Multi-Version Concurrency Control (MVCC) for non-blocking reads and sn
 | TICKET-11-001 | ecsdb-txn Crate Setup | P0 | S | 🟢 |
 | TICKET-11-002 | Transaction ID Type | P0 | S | 🟢 |
 | TICKET-11-003 | Transaction State | P0 | M | 🟢 |
-| TICKET-11-004 | Snapshot Structure | P0 | M | 🔴 |
+| TICKET-11-004 | Snapshot Structure | P0 | M | 🟢 |
 | TICKET-11-005 | Visibility Rules | P0 | L | 🔴 |
 | TICKET-11-006 | Version Storage | P0 | L | 🔴 |
 | TICKET-11-007 | Lock Manager Structure | P0 | M | 🔴 |

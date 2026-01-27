@@ -11,11 +11,11 @@
 Implement the `Snapshot` structure that captures a consistent point-in-time view of the database for MVCC. The snapshot includes xmin (earliest visible transaction), xmax (first invisible transaction), and an active transactions bitmap used to determine tuple visibility.
 
 ## Acceptance Criteria
-- [ ] Snapshot struct with xmin, xmax, and active_txns bitmap
-- [ ] Efficient bitmap representation for active transactions
-- [ ] Snapshot creation from current transaction state
-- [ ] Snapshot comparison and containment operations
-- [ ] Memory-efficient storage for typical workloads
+- [x] Snapshot struct with xmin, xmax, and active_txns bitmap
+- [x] Efficient bitmap representation for active transactions
+- [x] Snapshot creation from current transaction state
+- [x] Snapshot comparison and containment operations
+- [x] Memory-efficient storage for typical workloads
 
 ## Technical Details
 
@@ -364,8 +364,8 @@ mod tests {
 - Contains check is O(log n) or O(n) depending on active transaction count
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Serialization/deserialization verified
-- [ ] Memory usage benchmarked
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Serialization/deserialization verified
+- [x] Memory usage benchmarked
+- [x] Documentation added for public types
