@@ -59,11 +59,15 @@
 
 mod error;
 mod forward_index;
+mod reverse_index;
 mod types;
 
 pub use error::{EdgeResult, EdgeStorageError};
 pub use forward_index::{
     ForwardAdjacencyIndex, ForwardAdjacencyList, ForwardEdgeEntry, OutgoingEdgeIterator,
+};
+pub use reverse_index::{
+    IncomingEdgeIterator, ReverseAdjacencyIndex, ReverseAdjacencyList, ReverseEdgeEntry,
 };
 pub use types::{Edge, EdgeId, EdgeMetadata, EdgeRef, EdgeVersion, RelationshipType};
 
