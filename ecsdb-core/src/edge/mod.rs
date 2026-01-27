@@ -57,11 +57,16 @@
 //! let restored = Edge::from_bytes(&bytes).unwrap();
 //! ```
 
+mod adjacency_pointer;
 mod error;
 mod forward_index;
 mod reverse_index;
 mod types;
 
+pub use adjacency_pointer::{
+    AdjacencyPointer, AdjacencyPointerManager, AdjacencyPointerUpdates, EdgeAdjacencyChain,
+    EntityAdjacencyHead,
+};
 pub use error::{EdgeResult, EdgeStorageError};
 pub use forward_index::{
     ForwardAdjacencyIndex, ForwardAdjacencyList, ForwardEdgeEntry, OutgoingEdgeIterator,
