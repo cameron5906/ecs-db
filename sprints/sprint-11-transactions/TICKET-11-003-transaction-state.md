@@ -11,12 +11,12 @@
 Implement the `Transaction` struct and `TransactionState` enum that track the lifecycle and metadata of individual transactions. This includes read/write sets, isolation level configuration, and state transitions that form the core of transaction management.
 
 ## Acceptance Criteria
-- [ ] TransactionState enum with Active, Committed, Aborted states
-- [ ] Transaction struct with full metadata
-- [ ] Read set and write set tracking
-- [ ] Isolation level support (ReadCommitted, RepeatableRead, Serializable)
-- [ ] Thread-safe state transitions
-- [ ] Timestamp tracking for visibility
+- [x] TransactionState enum with Active, Committed, Aborted states
+- [x] Transaction struct with full metadata
+- [x] Read set and write set tracking
+- [x] Isolation level support (ReadCommitted, RepeatableRead, Serializable)
+- [x] Thread-safe state transitions
+- [x] Timestamp tracking for visibility
 
 ## Technical Details
 
@@ -397,8 +397,8 @@ mod tests {
 ```
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] State transitions are thread-safe
-- [ ] Documentation added for public types
-- [ ] Code reviewed
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] State transitions are thread-safe
+- [x] Documentation added for public types
+- [x] Code reviewed
