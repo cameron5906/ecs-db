@@ -30,8 +30,9 @@ pub mod validation;
 
 pub use ast::{
     AggregateOp, AggregateSpec, AstVisitor, CompareOp, ComponentPredicate, GroupByExpr,
-    HavingClause, HavingCondition, OrderByExpr, PropertyPath, PropertyPredicate, QueryAst,
-    Selection, SortDirection, ValueType, walk_ast,
+    HavingClause, HavingCondition, OffsetDirection, OrderByExpr, PropertyPath, PropertyPredicate,
+    QueryAst, Selection, SortDirection, TemporalClause, TemporalError, TimeInterval, TimeOffset,
+    TimeUnit, Timestamp, ValueType, walk_ast,
 };
 pub use error::{
     ApiError, Location, ParseError, ParseErrorKind, ToApiError, ValidationError,
@@ -41,6 +42,7 @@ pub use parser::{
     parse, parse_value, parse_with_options, parse_value_with_options,
     ParseOptions, ParseResult, Parseable, QueryValueExt,
     get_referenced_components, query_has_temporal_operators, query_has_aggregate_operators,
+    parse_temporal_clause, parse_temporal_clause_with_error, TemporalParseError,
 };
 pub use validation::{
     validate, validate_structure, PropertyType, QueryValidator, SchemaValidator, ValidationResult,

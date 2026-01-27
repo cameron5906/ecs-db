@@ -22,5 +22,8 @@ uuid = { workspace = true, features = ["v4", "serde"] }
 # Time handling
 chrono = { workspace = true, features = ["serde"] }
 
+# Parser combinators for SQL-like syntax
+nom = "7"
+
 [dev-dependencies]
 pretty_assertions.workspace = true

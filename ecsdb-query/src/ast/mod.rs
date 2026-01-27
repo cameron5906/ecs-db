@@ -8,6 +8,7 @@
 //! - [`query`]: Core QueryAst enum and related types
 //! - [`predicate`]: Property predicates for filtering
 //! - [`aggregate`]: Aggregation operations and specifications
+//! - [`temporal`]: SQL-like temporal clause types
 //!
 //! # Examples
 //!
@@ -31,6 +32,7 @@
 mod aggregate;
 mod predicate;
 mod query;
+pub mod temporal;
 
 pub use aggregate::{
     AggregateOp, AggregateSpec, CompareOp, GroupByExpr, HavingClause, HavingCondition, OrderByExpr,
@@ -38,6 +40,9 @@ pub use aggregate::{
 };
 pub use predicate::{PropertyPredicate, ValueType};
 pub use query::{ComponentPredicate, PropertyPath, QueryAst};
+pub use temporal::{
+    OffsetDirection, TemporalClause, TemporalError, TimeInterval, TimeOffset, TimeUnit, Timestamp,
+};
 
 /// Visitor trait for traversing QueryAst trees.
 ///

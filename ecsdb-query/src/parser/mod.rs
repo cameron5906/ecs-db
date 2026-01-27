@@ -8,7 +8,8 @@
 //! - `root`: Root scope operators (`$and`, `$or`, `$not`, `$id`, etc.)
 //! - `component`: Component-level queries and property access
 //! - `property`: Property-level comparison operators (`$eq`, `$gt`, `$in`, etc.)
-//! - `temporal`: Temporal operators (`$asOf`, `$during`, `$changed`)
+//! - `temporal`: Temporal operators (`$asOf`, `$during`, `$changed`) for JSON queries
+//! - `temporal_clause`: SQL-like temporal clause parser (`AS OF`, `DURING`, `VERSIONS`)
 //! - `aggregate`: Aggregate operators (`$aggregate`)
 //!
 //! # Query Routing
@@ -38,6 +39,7 @@ mod component;
 pub mod property;
 mod root;
 pub mod temporal;
+pub mod temporal_clause;
 
 pub use aggregate::{
     has_aggregate_operator, is_aggregate_operator, parse_aggregate_operator, AGGREGATE_OPERATORS,
@@ -48,6 +50,7 @@ pub use temporal::{
     has_temporal_operator, is_temporal_operator, parse_temporal_operators, parse_timestamp,
     TEMPORAL_OPERATORS,
 };
+pub use temporal_clause::{parse_temporal_clause, parse_temporal_clause_with_error, TemporalParseError};
 
 use serde_json::Value;
 
