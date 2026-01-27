@@ -11,12 +11,12 @@
 Implement deadlock detection using Tarjan's strongly connected components algorithm to find cycles in the wait-for graph. When a deadlock is detected, the system selects a victim transaction to abort based on configurable policies.
 
 ## Acceptance Criteria
-- [ ] Wait-for graph construction from lock state
-- [ ] Tarjan's SCC algorithm for cycle detection
-- [ ] Deadlock victim selection policy (youngest, least work, etc.)
-- [ ] Background deadlock detection thread option
-- [ ] On-demand deadlock check during lock wait
-- [ ] Deadlock statistics tracking
+- [x] Wait-for graph construction from lock state
+- [x] Tarjan's SCC algorithm for cycle detection
+- [x] Deadlock victim selection policy (youngest, least work, etc.)
+- [x] Background deadlock detection thread option
+- [x] On-demand deadlock check during lock wait
+- [x] Deadlock statistics tracking
 
 ## Technical Details
 

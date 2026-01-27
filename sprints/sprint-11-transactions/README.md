@@ -30,7 +30,7 @@ Implement Multi-Version Concurrency Control (MVCC) for non-blocking reads and sn
 | TICKET-11-006 | Version Storage | P0 | L | 🟢 |
 | TICKET-11-007 | Lock Manager Structure | P0 | M | 🟢 |
 | TICKET-11-008 | Lock Acquisition and Release | P0 | M | 🟢 |
-| TICKET-11-009 | Deadlock Detection | P0 | L | 🔴 |
+| TICKET-11-009 | Deadlock Detection | P0 | L | 🟢 |
 | TICKET-11-010 | Lock Escalation | P1 | M | 🔴 |
 | TICKET-11-011 | Serializable Snapshot Isolation (SSI) | P1 | XL | 🔴 |
 | TICKET-11-012 | Transaction Manager | P0 | L | 🔴 |
