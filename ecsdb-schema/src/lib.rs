@@ -92,6 +92,7 @@ mod component;
 mod error;
 pub mod manager;
 pub mod migration;
+pub mod rejection;
 mod registry;
 mod storage;
 mod validation;
@@ -117,4 +118,8 @@ pub use versioning::{
 pub use manager::{
     RegistryConfig, RegistryError, RegistryStats, SchemaEvent, SchemaEventListener,
     SchemaRegistryManager, SchemaTransaction,
+};
+pub use rejection::{
+    ComponentValidationConfig, ComponentValidationResult, ComponentValidator,
+    UnknownComponentError, ValidatesComponents,
 };
