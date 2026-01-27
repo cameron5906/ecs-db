@@ -1,80 +1,129 @@
-//! Abstract Syntax Tree (AST) types for queries.
+//! Abstract Syntax Tree (AST) types for Nebula.Queries.
 //!
-//! This module defines the complete AST representation of Nebula.Queries,
-//! including all query operators and predicates.
+//! This module defines the complete AST representation of queries,
+//! including all query operators, property predicates, and aggregate types.
+//!
+//! # Module Structure
+//!
+//! - [`query`]: Core QueryAst enum and related types
+//! - [`predicate`]: Property predicates for filtering
+//! - [`aggregate`]: Aggregation operations and specifications
+//!
+//! # Examples
+//!
+//! ```rust
+//! use ecsdb_query::ast::{QueryAst, ComponentPredicate, PropertyPath, PropertyPredicate};
+//!
+//! // Simple component query
+//! let query = QueryAst::component("Position");
+//!
+//! // Complex query with predicates
+//! let predicate = ComponentPredicate::simple("x", PropertyPredicate::GreaterThan(serde_json::json!(0)));
+//! let query = QueryAst::component_with_predicates("Position", vec![predicate]);
+//!
+//! // Logical combinations
+//! let combined = QueryAst::and(vec![
+//!     QueryAst::component("Position"),
+//!     QueryAst::negate(QueryAst::component("Dead")),
+//! ]);
+//! ```
 
-use serde::{Deserialize, Serialize};
+mod aggregate;
+mod predicate;
+mod query;
 
-/// The top-level query AST node.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub struct QueryAst {
-    /// Query operations
-    pub root: RootScope,
+pub use aggregate::{
+    AggregateOp, AggregateSpec, CompareOp, GroupByExpr, HavingClause, HavingCondition, OrderByExpr,
+    Selection, SortDirection,
+};
+pub use predicate::{PropertyPredicate, ValueType};
+pub use query::{ComponentPredicate, PropertyPath, QueryAst};
+
+/// Visitor trait for traversing QueryAst trees.
+///
+/// Implement this trait to perform operations on the AST, such as
+/// query optimization, validation, or execution planning.
+///
+/// # Example
+///
+/// ```rust,ignore
+/// use ecsdb_query::ast::{AstVisitor, QueryAst, ComponentPredicate};
+///
+/// struct NodeCounter {
+///     count: usize,
+/// }
+///
+/// impl AstVisitor for NodeCounter {
+///     type Output = usize;
+///     type Error = std::convert::Infallible;
+///
+///     fn visit(&mut self, _node: &QueryAst) -> Result<Self::Output, Self::Error> {
+///         self.count += 1;
+///         Ok(self.count)
+///     }
+///
+///     // ... implement other methods
+/// }
+/// ```
+pub trait AstVisitor {
+    /// The output type produced by visiting a node.
+    type Output;
+    /// The error type that can occur during visitation.
+    type Error;
+
+    /// Visit a generic QueryAst node.
+    fn visit(&mut self, node: &QueryAst) -> Result<Self::Output, Self::Error>;
+
+    /// Visit an AND node.
+    fn visit_and(&mut self, children: &[QueryAst]) -> Result<Self::Output, Self::Error>;
+
+    /// Visit an OR node.
+    fn visit_or(&mut self, children: &[QueryAst]) -> Result<Self::Output, Self::Error>;
+
+    /// Visit a NOT node.
+    fn visit_not(&mut self, inner: &QueryAst) -> Result<Self::Output, Self::Error>;
+
+    /// Visit a Component node.
+    fn visit_component(
+        &mut self,
+        name: &str,
+        predicates: &[ComponentPredicate],
+    ) -> Result<Self::Output, Self::Error>;
 }
 
-/// Root scope operations ($and, $or, $not, etc.)
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RootScope {
-    /// Logical AND of conditions
-    And(Vec<RootScope>),
-    /// Logical OR of conditions
-    Or(Vec<RootScope>),
-    /// Logical NOT of condition
-    Not(Box<RootScope>),
-    /// Component scope query
-    Component(String, ComponentScope),
+/// Walk an AST tree with a visitor.
+///
+/// This function dispatches to the appropriate visitor method based on
+/// the AST node type.
+pub fn walk_ast<V: AstVisitor>(visitor: &mut V, ast: &QueryAst) -> Result<V::Output, V::Error> {
+    match ast {
+        QueryAst::And(children) => visitor.visit_and(children),
+        QueryAst::Or(children) => visitor.visit_or(children),
+        QueryAst::Not(inner) => visitor.visit_not(inner),
+        QueryAst::Component { name, predicates } => visitor.visit_component(name, predicates),
+        _ => visitor.visit(ast),
+    }
 }
 
-/// Component scope operations (property access, $match, $filter, etc.)
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ComponentScope {
-    /// Property predicate
-    Property(PropertyPredicate),
-    /// Match operation
-    Match(PropertyPredicate),
-    /// Filter operation
-    Filter(PropertyPredicate),
-}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
 
-/// Property predicates ($eq, $gt, $in, etc.)
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PropertyPredicate {
-    /// Equality operator
-    Equal(serde_json::Value),
-    /// Not equal operator
-    NotEqual(serde_json::Value),
-    /// Greater than operator
-    GreaterThan(serde_json::Value),
-    /// Greater than or equal operator
-    GreaterThanOrEqual(serde_json::Value),
-    /// Less than operator
-    LessThan(serde_json::Value),
-    /// Less than or equal operator
-    LessThanOrEqual(serde_json::Value),
-    /// In operator (value in set)
-    In(Vec<serde_json::Value>),
-    /// Not in operator
-    NotIn(Vec<serde_json::Value>),
-    /// Case-insensitive like operator
-    ILike(String),
-}
-
-/// Aggregate operations
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum AggregateOp {
-    /// Sum aggregation
-    Sum,
-    /// Average aggregation
-    Avg,
-    /// Count aggregation
-    Count,
-    /// Minimum aggregation
-    Min,
-    /// Maximum aggregation
-    Max,
+    #[test]
+    fn test_reexports() {
+        // Verify all types are accessible
+        let _query = QueryAst::all();
+        let _pred = PropertyPredicate::eq(json!(1));
+        let _path = PropertyPath::single("x");
+        let _comp_pred = ComponentPredicate::simple("x", PropertyPredicate::gt(json!(0)));
+        let _agg_op = AggregateOp::Sum;
+        let _sel = Selection::count("Player");
+        let _group = GroupByExpr::new("Player", "team");
+        let _spec = AggregateSpec::default();
+        let _cmp = CompareOp::Eq;
+        let _ord = OrderByExpr::asc("col");
+        let _sort = SortDirection::Desc;
+        let _vt = ValueType::String;
+    }
 }

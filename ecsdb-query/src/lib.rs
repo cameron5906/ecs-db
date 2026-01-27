@@ -30,7 +30,11 @@ pub mod error;
 pub mod parser;
 pub mod validation;
 
-pub use ast::{AggregateOp, PropertyPredicate, QueryAst};
+pub use ast::{
+    AggregateOp, AggregateSpec, AstVisitor, CompareOp, ComponentPredicate, GroupByExpr,
+    HavingClause, HavingCondition, OrderByExpr, PropertyPath, PropertyPredicate, QueryAst,
+    Selection, SortDirection, ValueType, walk_ast,
+};
 pub use error::{ParseError, ParseErrorKind, ValidationError};
 pub use parser::parse;
 pub use validation::validate;
