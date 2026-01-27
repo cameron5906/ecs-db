@@ -31,7 +31,7 @@ Implement the Nebula.Queries JSON query language parser, converting JSON input t
 | TICKET-08-010 | Parser Error Types | P0 | S | 🟢 |
 | TICKET-08-011 | Query Validation | P1 | M | 🟢 |
 | TICKET-08-012 | Query Serialization | P2 | S | 🔴 |
-| TICKET-08-013 | Temporal Clause Parser | P0 | M | 🔴 |
+| TICKET-08-013 | Temporal Clause Parser | P0 | M | 🟢 |
 
 ## Acceptance Criteria
 - [ ] All Nebula.Queries operators parse correctly
