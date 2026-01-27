@@ -87,8 +87,9 @@ pub use state::{
 pub use deadlock::{VictimSelection, WaitForGraph};
 pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
 pub use lock::{
-    LockEntry, LockHolder, LockManager, LockMode, LockPartition, LockRequest, LockResource,
-    LockStats, LockStatsSnapshot, LockTable, LockWaiter, PartitionStats, PartitionStatsSnapshot,
+    LockEntry, LockGuard, LockHolder, LockManager, LockMode, LockPartition, LockRequest,
+    LockResource, LockResult, LockStats, LockStatsSnapshot, LockTable, LockWaiter, PartitionStats,
+    PartitionStatsSnapshot, TransactionLockTracker, WaitQueue, DEFAULT_LOCK_TIMEOUT_MS,
     NUM_PARTITIONS,
 };
 pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
