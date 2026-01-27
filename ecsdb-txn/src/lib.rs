@@ -89,4 +89,7 @@ pub use gc::{GarbageCollector, GcConfig, GcHorizon, GcStats};
 pub use lock::{LockEntry, LockMode, LockRequest, LockTable};
 pub use ssi::{ConflictEdge, ConflictGraph, ConflictType, SsiFlags, SsiTracker};
 pub use version::{Version, VersionChainStats};
-pub use visibility::{check_visibility, HintBits, TupleHeader, Visibility};
+pub use visibility::{
+    check_visibility, HintBitFlag, HintBits, ReadCommittedChecker, TransactionStatusLookup,
+    TupleHeader, Visibility, VisibilityChecker,
+};
