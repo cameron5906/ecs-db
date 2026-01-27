@@ -11,12 +11,12 @@
 Implement the `TransactionId` type using a 64-bit format that encodes both an epoch timestamp and a sequence number. This design ensures globally unique, monotonically increasing transaction identifiers that also encode temporal information for debugging and garbage collection.
 
 ## Acceptance Criteria
-- [ ] TransactionId uses 64-bit representation with [epoch:8][sequence:56] layout
-- [ ] AtomicU64 allocator generates unique IDs without locks
-- [ ] Epoch extracted for timestamp-based operations
-- [ ] IDs are strictly monotonically increasing
-- [ ] Thread-safe allocation with minimal contention
-- [ ] Special values defined (INVALID, MIN, MAX)
+- [x] TransactionId uses 64-bit representation with [epoch:8][sequence:56] layout
+- [x] AtomicU64 allocator generates unique IDs without locks
+- [x] Epoch extracted for timestamp-based operations
+- [x] IDs are strictly monotonically increasing
+- [x] Thread-safe allocation with minimal contention
+- [x] Special values defined (INVALID, MIN, MAX)
 
 ## Technical Details
 
@@ -325,8 +325,8 @@ mod tests {
 - Epoch computation uses simple integer division (no syscalls in hot path)
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Concurrent allocation verified
-- [ ] Performance benchmarks documented
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Concurrent allocation verified
+- [x] Performance benchmarks documented
+- [x] Documentation added for public types
