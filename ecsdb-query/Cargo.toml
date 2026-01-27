@@ -34,6 +34,9 @@ ecsdb-schema = { path = "../ecsdb-schema" }
 # Temporal query support
 ecsdb-temporal = { path = "../ecsdb-temporal" }
 
+# Core types (for relationship operators)
+ecsdb-core = { path = "../ecsdb-core" }
+
 [dev-dependencies]
 pretty_assertions.workspace = true
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

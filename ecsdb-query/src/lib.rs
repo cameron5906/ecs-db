@@ -26,6 +26,7 @@
 pub mod ast;
 pub mod error;
 pub mod executor;
+pub mod operators;
 pub mod optimize;
 pub mod parser;
 pub mod plan;
@@ -96,4 +97,9 @@ pub use stats::{
 pub use executor::{
     ExecutorError, ExecutorResult,
     TemporalExecutor, TemporalExecutionResult, TemporalQueryType,
+};
+pub use operators::{
+    AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
+    NotOperator, OrOperator, PathExists, ReachableFrom, RelationshipCount, RelationshipOperator,
+    RelationshipQueryBuilder,
 };
