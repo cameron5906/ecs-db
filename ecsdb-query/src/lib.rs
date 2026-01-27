@@ -65,4 +65,8 @@ pub use plan::{
         CaseBranch, SubqueryKind,
         ExpressionVisitor, walk_expression, fold_expression,
     },
+    translate::{
+        PlanTranslator, TranslateContext, TranslateError,
+        translate, translate_with_context,
+    },
 };

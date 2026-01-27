@@ -29,6 +29,7 @@
 //! ```
 
 pub mod expression;
+pub mod translate;
 mod transform;
 mod visitor;
 
