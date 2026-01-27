@@ -31,6 +31,9 @@ async-trait = "0.1"
 # Schema registry integration
 ecsdb-schema = { path = "../ecsdb-schema" }
 
+# Temporal query support
+ecsdb-temporal = { path = "../ecsdb-temporal" }
+
 [dev-dependencies]
 pretty_assertions.workspace = true
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

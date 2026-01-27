@@ -25,6 +25,7 @@
 
 pub mod ast;
 pub mod error;
+pub mod executor;
 pub mod optimize;
 pub mod parser;
 pub mod plan;
@@ -91,4 +92,8 @@ pub use optimize::{
 pub use stats::{
     TableStats, ColumnStats, IndexStats, StatValue, Histogram,
     MostCommonValues, CollectorConfig, StatisticsCollector, StatisticsStore,
+};
+pub use executor::{
+    ExecutorError, ExecutorResult,
+    TemporalExecutor, TemporalExecutionResult, TemporalQueryType,
 };
