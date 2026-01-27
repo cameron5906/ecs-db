@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 07 | TICKET-07-007 complete - Schema Cache with LRU eviction, TTL support, CacheStats, CachedLoader |
 | 2026-01-26 | 07 | TICKET-07-006 complete - Schema Migration Support with Migration, MigrationRegistry, MigrationExecutor, BFS path-finding |
 | 2026-01-26 | 07 | TICKET-07-005 complete - Schema Version Management with CompatibilityLevel, SchemaChange, VersionGraph, VersionManager, JsonSchemaComparator |
 | 2026-01-26 | 07 | TICKET-07-003 complete - Schema Storage with SchemaKey, SchemaRecord, LatestVersionIndex, LsmSchemaStorage |
