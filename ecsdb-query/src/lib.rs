@@ -35,6 +35,9 @@ pub use ast::{
     HavingClause, HavingCondition, OrderByExpr, PropertyPath, PropertyPredicate, QueryAst,
     Selection, SortDirection, ValueType, walk_ast,
 };
-pub use error::{ParseError, ParseErrorKind, ValidationError};
+pub use error::{
+    ApiError, Location, ParseError, ParseErrorKind, ToApiError, ValidationError,
+    ValidationErrorCode, json_type_name,
+};
 pub use parser::parse;
 pub use validation::validate;
