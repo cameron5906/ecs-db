@@ -5,6 +5,8 @@
 ## Component: Query Optimizer
 ## Dependencies: TICKET-09-001, TICKET-09-002, TICKET-09-004
 
+## Status: COMPLETE
+
 ## Description
 
 Implement filter merging optimization that combines multiple predicates on the same component into efficient compound expressions. This includes simplifying AND/OR expressions, removing redundant predicates, and combining range conditions where possible.
@@ -674,3 +676,45 @@ mod tests {
 - Applied after predicate pushdown (TICKET-09-004)
 - Prepares predicates for index selection (TICKET-09-006)
 - Combined predicates enable better selectivity estimation
+
+## Implementation Notes (2026-01-26)
+
+### Files Created/Modified
+- `ecsdb-query/src/optimize/merge.rs` - Created ~640 lines + ~540 lines of tests (31 tests)
+- `ecsdb-query/src/optimize/mod.rs` - Added merge module export and updated Optimizer::standard()
+
+### Key Design Decisions
+
+1. **PropertyPath-based merging**: Uses `PropertyPath::to_dotted()` for grouping predicates by property, which is simpler than expression tree comparison.
+
+2. **Equality supersedes ranges**: When both equality (x=5) and range (x>=0, x<=10) predicates exist on same property, equality wins.
+
+3. **No BETWEEN conversion**: Range predicates are kept separate rather than converting to BETWEEN, as this allows better flexibility for future optimizations.
+
+4. **Recursive plan traversal**: Handles all PlanSet variants including Filter, OwnedBy, CreatedBy, etc.
+
+5. **Expression simplification**: Comprehensive simplification including:
+   - Constant folding for integer, float, string, boolean comparisons
+   - AND/OR flattening and deduplication
+   - NOT NOT elimination
+   - IN list optimization (single element → equality, empty list → false)
+   - Identity elimination (true from AND, false from OR)
+
+6. **Integration with Optimizer**: FilterMerge is applied after PredicatePushdown in `Optimizer::standard()`.
+
+### Test Coverage
+- 31 tests covering:
+  - Range predicate handling
+  - Equality superseding ranges
+  - Constant folding (true/false results)
+  - AND/OR simplification
+  - NOT elimination
+  - Flattening nested logical expressions
+  - Deduplication
+  - IN list simplification
+  - Component filter combination
+  - Integration with OptimizationRule trait
+
+### Deviations from Ticket
+- `IrExpression::not()` method doesn't exist - used manual `IrExpression::Logical { op: LogicalOp::Not, ... }` instead
+- Range merging to BETWEEN not implemented at Predicate level (only through IrExpression)
