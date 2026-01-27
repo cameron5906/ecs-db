@@ -121,6 +121,7 @@ impl CheckpointStorage for InMemoryCheckpointStorage {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::checkpoint::EntitySnapshot;
     use crate::error::CheckpointId;
 
     #[test]
@@ -130,7 +131,7 @@ mod tests {
             CheckpointId::new(1),
             Uuid::nil(),
             Timestamp::from_millis(1000),
-            vec![1, 2, 3],
+            EntitySnapshot::new(),
         );
 
         storage.store_checkpoint(&checkpoint).unwrap();
@@ -150,7 +151,7 @@ mod tests {
                 CheckpointId::new(1),
                 entity_id,
                 Timestamp::from_millis(1000),
-                vec![1],
+                EntitySnapshot::new(),
             ))
             .unwrap();
 
@@ -159,7 +160,7 @@ mod tests {
                 CheckpointId::new(2),
                 entity_id,
                 Timestamp::from_millis(2000),
-                vec![2],
+                EntitySnapshot::new(),
             ))
             .unwrap();
 
@@ -184,7 +185,7 @@ mod tests {
                 CheckpointId::new(1),
                 entity_id,
                 Timestamp::from_millis(1000),
-                vec![1],
+                EntitySnapshot::new(),
             ))
             .unwrap();
 
@@ -193,7 +194,7 @@ mod tests {
                 CheckpointId::new(2),
                 entity_id,
                 Timestamp::from_millis(2000),
-                vec![2],
+                EntitySnapshot::new(),
             ))
             .unwrap();
 
