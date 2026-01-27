@@ -12,6 +12,7 @@ description = "Schema registry for ECSdb - component schema definitions and vali
 # Serialization
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
+bincode.workspace = true
 
 # Time handling
 chrono = { workspace = true, features = ["serde"] }
@@ -25,5 +26,10 @@ jsonschema.workspace = true
 # Error handling
 thiserror.workspace = true
 
+# Storage
+crc32fast.workspace = true
+ecsdb-storage = { path = "../ecsdb-storage" }
+
 [dev-dependencies]
 proptest.workspace = true
+tokio = { workspace = true, features = ["rt", "macros"] }
