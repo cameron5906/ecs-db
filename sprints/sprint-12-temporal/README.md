@@ -28,7 +28,7 @@ Implement temporal queries ($asOf, $during, $changed) with checkpoint-based hist
 | TICKET-12-006 | $asOf Implementation | P0 | L | 🟢 |
 | TICKET-12-007 | $during Implementation | P0 | L | 🟢 |
 | TICKET-12-008 | $changed Detection | P0 | M | 🟢 |
-| TICKET-12-009 | Temporal Index | P0 | M | 🔴 |
+| TICKET-12-009 | Temporal Index | P0 | M | 🟢 |
 | TICKET-12-010 | Temporal Query Integration | P0 | M | 🔴 |
 | TICKET-12-011 | Temporal Query Executor Integration | P0 | L | 🔴 |
 | TICKET-12-012 | $changed Detection Implementation | P0 | L | 🔴 |
