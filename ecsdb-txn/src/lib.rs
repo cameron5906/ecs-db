@@ -76,7 +76,10 @@ pub mod visibility;
 // Re-export main types for convenience
 pub use error::{TxnError, TxnResult};
 pub use id::{TransactionId, TransactionIdAllocator, TransactionIdGenerator};
-pub use manager::{TransactionHandle, TransactionManager, TxnManagerConfig};
+pub use manager::{
+    NoOpWalWriter, TransactionHandle, TransactionManager, TransactionOptions, TransactionStats,
+    TransactionStatsSnapshot, TxnManagerConfig, WalWriter,
+};
 pub use snapshot::{Snapshot, SnapshotBuilder};
 pub use state::{
     AtomicTransactionState, IsolationLevel, PredicateRead, ReadSet, Transaction, TransactionState,
