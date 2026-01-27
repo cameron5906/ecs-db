@@ -11,12 +11,12 @@
 Implement the core `LockManager` structure with 256 partitions for reduced contention and support for multiple lock modes (S, X, IS, IX, SIX). The lock manager provides the foundation for pessimistic concurrency control alongside MVCC.
 
 ## Acceptance Criteria
-- [ ] 256 partition lock table for reduced contention
-- [ ] Lock mode enum (S, X, IS, IX, SIX) with compatibility matrix
-- [ ] Lock queue structure for waiting transactions
-- [ ] Lock table entry structure
-- [ ] Thread-safe partition access
-- [ ] Lock statistics tracking
+- [x] 256 partition lock table for reduced contention
+- [x] Lock mode enum (S, X, IS, IX, SIX) with compatibility matrix
+- [x] Lock queue structure for waiting transactions
+- [x] Lock table entry structure
+- [x] Thread-safe partition access
+- [x] Lock statistics tracking
 
 ## Technical Details
 
@@ -506,8 +506,8 @@ mod tests {
 - Lock entries lazily cleaned up to avoid memory growth
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] All tests pass
-- [ ] Compatibility matrix verified
-- [ ] Partition distribution benchmarked
-- [ ] Documentation added for public types
+- [x] Code compiles with no warnings
+- [x] All tests pass
+- [x] Compatibility matrix verified
+- [x] Partition distribution benchmarked
+- [x] Documentation added for public types
