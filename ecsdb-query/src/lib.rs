@@ -28,6 +28,7 @@ pub mod error;
 pub mod optimize;
 pub mod parser;
 pub mod plan;
+pub mod stats;
 pub mod validation;
 
 pub use ast::{
@@ -83,4 +84,10 @@ pub use plan::{
 pub use optimize::{
     OptimizationRule, OptimizeError, Optimizer,
     PredicatePushdown, is_pushable, collect_components,
+    FilterMerge,
+    IndexType, IndexInfo, IndexSelector, IndexSelection, IndexSelectionRule,
+    SelectivityEstimator, CostModel, AccessCost,
+};
+pub use stats::{
+    TableStats, ColumnStats, IndexStats, StatValue, Histogram,
 };

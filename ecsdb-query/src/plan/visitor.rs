@@ -121,6 +121,16 @@ pub trait PlanVisitor {
         source: &PlanSet,
         condition: &IrExpression,
     ) -> Result<Self::Output, Self::Error>;
+
+    /// Visit an IndexScan node.
+    fn visit_index_scan(
+        &mut self,
+        component: &ComponentRef,
+        index: Option<&str>,
+        index_predicates: &[Predicate],
+        residual_predicates: &[Predicate],
+        estimated_cost: f64,
+    ) -> Result<Self::Output, Self::Error>;
 }
 
 /// Walk a plan tree with a visitor.
@@ -168,6 +178,19 @@ pub fn walk_plan<V: PlanVisitor>(visitor: &mut V, plan: &PlanSet) -> Result<V::O
             components,
         } => visitor.visit_changed(*from, *to, components.as_deref()),
         PlanSet::Filter { source, condition } => visitor.visit_filter(source, condition),
+        PlanSet::IndexScan {
+            component,
+            index,
+            index_predicates,
+            residual_predicates,
+            estimated_cost,
+        } => visitor.visit_index_scan(
+            component,
+            index.as_deref(),
+            index_predicates,
+            residual_predicates,
+            *estimated_cost,
+        ),
     }
 }
 
@@ -235,10 +258,13 @@ impl ComponentCollector {
     }
 
     fn collect_recursive(&mut self, plan: &PlanSet) {
-        if let PlanSet::ComponentFilter { component, .. } = plan {
-            if !self.components.contains(&component.name) {
-                self.components.push(component.name.clone());
+        match plan {
+            PlanSet::ComponentFilter { component, .. } | PlanSet::IndexScan { component, .. } => {
+                if !self.components.contains(&component.name) {
+                    self.components.push(component.name.clone());
+                }
             }
+            _ => {}
         }
         for child in plan.children() {
             self.collect_recursive(child);

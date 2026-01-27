@@ -258,6 +258,24 @@ impl PredicatePushdown {
                 };
                 self.wrap_with_filters(changed, pending)
             }
+
+            // IndexScan - already optimized, wrap with remaining predicates
+            PlanSet::IndexScan {
+                component,
+                index,
+                index_predicates,
+                residual_predicates,
+                estimated_cost,
+            } => {
+                let index_scan = PlanSet::IndexScan {
+                    component,
+                    index,
+                    index_predicates,
+                    residual_predicates,
+                    estimated_cost,
+                };
+                self.wrap_with_filters(index_scan, pending)
+            }
         }
     }
 
@@ -518,6 +536,7 @@ pub fn is_pushable(expr: &IrExpression, through: &PlanSet) -> bool {
         PlanSet::Base
         | PlanSet::IdScan(_)
         | PlanSet::ComponentFilter { .. }
+        | PlanSet::IndexScan { .. }
         | PlanSet::Changed { .. } => true,
 
         // Filter - can always push through another filter

@@ -9,7 +9,7 @@
 //!
 //! - **Predicate Pushdown**: Move filter conditions closer to data sources
 //! - **Filter Merging**: Combine and simplify predicates on same component
-//! - **Index Selection** (future): Choose optimal indexes for scans
+//! - **Index Selection**: Choose optimal indexes for scans based on cost
 //!
 //! # Usage
 //!
@@ -29,9 +29,14 @@
 //! let optimized = optimizer.optimize(plan).unwrap();
 //! ```
 
+pub mod index_select;
 mod merge;
 mod pushdown;
 
+pub use index_select::{
+    AccessCost, CostModel, IndexInfo, IndexSelection, IndexSelectionRule, IndexSelector,
+    IndexType, SelectivityEstimator,
+};
 pub use merge::FilterMerge;
 pub use pushdown::{PredicatePushdown, is_pushable, collect_components};
 

@@ -121,6 +121,19 @@ pub trait PlanTransformer {
                 source: Box::new(self.transform_recursive(*source)?),
                 condition,
             },
+            PlanSet::IndexScan {
+                component,
+                index,
+                index_predicates,
+                residual_predicates,
+                estimated_cost,
+            } => PlanSet::IndexScan {
+                component,
+                index,
+                index_predicates,
+                residual_predicates,
+                estimated_cost,
+            },
         };
 
         self.transform(transformed_children)

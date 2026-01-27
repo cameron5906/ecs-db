@@ -406,6 +406,25 @@ impl ReferenceCollector {
                     worklist.push(source);
                     self.collect_from_expression(condition);
                 }
+
+                PlanSet::IndexScan {
+                    component,
+                    index_predicates,
+                    residual_predicates,
+                    ..
+                } => {
+                    self.components.insert(component.name.clone());
+                    for pred in index_predicates {
+                        let property_path = pred.path.to_dotted();
+                        self.properties
+                            .insert((component.name.clone(), property_path));
+                    }
+                    for pred in residual_predicates {
+                        let property_path = pred.path.to_dotted();
+                        self.properties
+                            .insert((component.name.clone(), property_path));
+                    }
+                }
             }
         }
     }

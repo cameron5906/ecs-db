@@ -153,6 +153,24 @@ pub enum PlanSet {
         /// The filter condition (must evaluate to boolean).
         condition: expression::IrExpression,
     },
+
+    /// Index scan with explicit index selection.
+    ///
+    /// This variant is produced by the index selection optimization rule.
+    /// It contains the selected index and separates predicates into
+    /// those that can be pushed to the index vs residual predicates.
+    IndexScan {
+        /// Component type to scan.
+        component: ComponentRef,
+        /// Selected index name (None = table scan).
+        index: Option<String>,
+        /// Predicates that can be evaluated using the index.
+        index_predicates: Vec<Predicate>,
+        /// Predicates that must be evaluated after index lookup.
+        residual_predicates: Vec<Predicate>,
+        /// Estimated cost for this access path.
+        estimated_cost: f64,
+    },
 }
 
 impl PlanSet {
@@ -268,11 +286,28 @@ impl PlanSet {
         }
     }
 
+    /// Create an index scan.
+    pub fn index_scan(
+        component: ComponentRef,
+        index: Option<String>,
+        index_predicates: Vec<Predicate>,
+        residual_predicates: Vec<Predicate>,
+        estimated_cost: f64,
+    ) -> Self {
+        PlanSet::IndexScan {
+            component,
+            index,
+            index_predicates,
+            residual_predicates,
+            estimated_cost,
+        }
+    }
+
     /// Check if this is a leaf node (no child plans).
     pub fn is_leaf(&self) -> bool {
         matches!(
             self,
-            PlanSet::Base | PlanSet::IdScan(_) | PlanSet::Changed { .. }
+            PlanSet::Base | PlanSet::IdScan(_) | PlanSet::Changed { .. } | PlanSet::IndexScan { .. }
         )
     }
 
@@ -280,7 +315,7 @@ impl PlanSet {
     pub fn children(&self) -> Vec<&PlanSet> {
         match self {
             PlanSet::Base | PlanSet::IdScan(_) | PlanSet::Changed { .. } => vec![],
-            PlanSet::ComponentFilter { .. } => vec![],
+            PlanSet::ComponentFilter { .. } | PlanSet::IndexScan { .. } => vec![],
             PlanSet::Union(sets) | PlanSet::Intersect(sets) => {
                 sets.iter().map(|s| s.as_ref()).collect()
             }
@@ -299,7 +334,7 @@ impl PlanSet {
     pub fn children_mut(&mut self) -> Vec<&mut PlanSet> {
         match self {
             PlanSet::Base | PlanSet::IdScan(_) | PlanSet::Changed { .. } => vec![],
-            PlanSet::ComponentFilter { .. } => vec![],
+            PlanSet::ComponentFilter { .. } | PlanSet::IndexScan { .. } => vec![],
             PlanSet::Union(sets) | PlanSet::Intersect(sets) => {
                 sets.iter_mut().map(|s| s.as_mut()).collect()
             }
