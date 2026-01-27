@@ -19,6 +19,7 @@ chrono = { workspace = true, features = ["serde"] }
 
 # Async
 async-trait.workspace = true
+tokio = { workspace = true, features = ["time"] }
 
 # Validation
 jsonschema.workspace = true

@@ -87,6 +87,7 @@
 #![warn(missing_docs)]
 #![forbid(unsafe_code)]
 
+pub mod cache;
 mod component;
 mod error;
 pub mod migration;
