@@ -11,11 +11,11 @@
 Create the `ecsdb-txn` crate that will house all transaction management and MVCC functionality. This crate provides the foundational infrastructure for multi-version concurrency control, transaction isolation, and lock management in the ECS database.
 
 ## Acceptance Criteria
-- [ ] Crate created with proper Cargo.toml configuration
-- [ ] Module structure defined for all transaction subsystems
-- [ ] Error types defined for transaction operations
-- [ ] Re-exports configured in lib.rs
-- [ ] Integration with workspace Cargo.toml
+- [x] Crate created with proper Cargo.toml configuration
+- [x] Module structure defined for all transaction subsystems
+- [x] Error types defined for transaction operations
+- [x] Re-exports configured in lib.rs
+- [x] Integration with workspace Cargo.toml
 
 ## Technical Details
 
@@ -159,12 +159,19 @@ pub const GC_EPOCH_INTERVAL_MS: u64 = 10;
 | `Cargo.toml` (workspace) | Modify | Add ecsdb-txn to members |
 
 ## Testing Requirements
-- [ ] Crate compiles with no warnings
-- [ ] All module stubs resolve correctly
-- [ ] Error types can be constructed and displayed
+- [x] Crate compiles with no warnings
+- [x] All module stubs resolve correctly
+- [x] Error types can be constructed and displayed
 
 ## Definition of Done
-- [ ] Code compiles with no warnings
-- [ ] Module structure in place
-- [ ] Error types documented
-- [ ] Workspace integration complete
+- [x] Code compiles with no warnings
+- [x] Module structure in place
+- [x] Error types documented
+- [x] Workspace integration complete
+
+## Implementation Notes
+- Omitted `ecsdb-wal` dependency as Sprint 03 delegated WAL to fjall
+- Created 10 modules with full implementations and 127 unit tests
+- Includes types beyond stubs: TransactionId, TransactionState, Transaction,
+  Snapshot, Version, Visibility, LockTable, WaitForGraph, ConflictGraph,
+  TransactionManager, GarbageCollector
