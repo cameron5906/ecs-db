@@ -24,7 +24,7 @@ Implement the Nebula.Queries JSON query language parser, converting JSON input t
 | TICKET-08-003 | PropertyPredicate Type | P0 | M | 🟢 |
 | TICKET-08-004 | Root Scope Parser | P0 | L | 🟢 |
 | TICKET-08-005 | Component Scope Parser | P0 | M | 🟢 |
-| TICKET-08-006 | Property Scope Parser | P0 | M | 🔴 |
+| TICKET-08-006 | Property Scope Parser | P0 | M | 🟢 |
 | TICKET-08-007 | Temporal Operators Parser | P0 | M | 🔴 |
 | TICKET-08-008 | Aggregate Operators Parser | P1 | M | 🔴 |
 | TICKET-08-009 | Query Parser Entry Point | P0 | M | 🔴 |
