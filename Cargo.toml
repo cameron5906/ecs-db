@@ -9,6 +9,7 @@ members = [
     "ecsdb-schema",
     "ecsdb-server",
     "ecsdb-storage",
+    "ecsdb-temporal",
     "ecsdb-txn",
 ]
 
