@@ -27,8 +27,8 @@
 | 04 | MemTable & SSTable | 🟢 📝 | **SIMPLIFIED**: Delegated to fjall; config ticket complete |
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
-| 07 | Schema Registry | 🟡 | ComponentSchema type complete |
-| 08 | Query Parser | 🔴 | - |
+| 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
+| 08 | Query Parser | 🟡 | TICKET-08-001 complete; AST and parser foundation initialized |
 | 09 | Query Planner | 🔴 | - |
 | 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
 | 11 | Transactions (MVCC) | 🔴 | - |
@@ -130,6 +130,9 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | TICKET-08-001 complete - ecsdb-query Crate Setup with AST, parser, error, validation modules |
+| 2026-01-26 | 07 | **SPRINT 07 COMPLETE** - All 11 tickets done (schema registry, validation, versioning, migration, deprecation, tracking) |
+| 2026-01-26 | 07 | TICKET-07-011 complete - Schema Version Tracking with EntitySchemaVersions, EntitySchemaTracker trait, MigrationStats |
 | 2026-01-26 | 07 | TICKET-07-010 complete - Schema Deprecation with DeprecationService, SchemaStatus, DeprecationInfo, read/write checks |
 | 2026-01-26 | 07 | TICKET-07-009 complete - Unknown Component Rejection with ComponentValidator, strict/lenient modes, fail-fast |
 | 2026-01-26 | 07 | TICKET-07-008 complete - Schema Registry Manager with RegistryConfig, SchemaTransaction, events, RegistryStats |

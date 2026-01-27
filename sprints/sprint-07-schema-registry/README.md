@@ -31,7 +31,7 @@ Implement the schema registry that makes ECSdb the source of truth for component
 | TICKET-07-008 | Schema Registry Manager | P0 | M | 🟢 |
 | TICKET-07-009 | Unknown Component Rejection | P0 | S | 🟢 |
 | TICKET-07-010 | Schema Deprecation | P1 | S | 🟢 |
-| TICKET-07-011 | Schema Version Tracking Per Entity | P1 | M | 🔴 |
+| TICKET-07-011 | Schema Version Tracking Per Entity | P1 | M | 🟢 |
 
 ## Acceptance Criteria
 - [ ] Schemas register and persist correctly
