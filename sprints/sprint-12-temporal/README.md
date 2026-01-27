@@ -21,7 +21,7 @@ Implement temporal queries ($asOf, $during, $changed) with checkpoint-based hist
 | ID | Title | Priority | Complexity | Status |
 |----|-------|----------|------------|--------|
 | TICKET-12-001 | ecsdb-temporal Crate Setup | P0 | S | 🟢 |
-| TICKET-12-002 | Checkpoint Structure | P0 | M | 🔴 |
+| TICKET-12-002 | Checkpoint Structure | P0 | M | 🟢 |
 | TICKET-12-003 | Checkpoint Storage | P0 | L | 🔴 |
 | TICKET-12-004 | Checkpoint Creation | P0 | M | 🔴 |
 | TICKET-12-005 | JSONB Merge-Patch Deltas | P0 | M | 🔴 |
