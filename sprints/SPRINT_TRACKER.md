@@ -28,7 +28,7 @@
 | 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
-| 08 | Query Parser | 🟡 | 08-001 through 08-007, 08-010 complete; temporal operators done |
+| 08 | Query Parser | 🟡 | 08-001 through 08-008, 08-010 complete; aggregate operators done |
 | 09 | Query Planner | 🔴 | - |
 | 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
 | 11 | Transactions (MVCC) | 🔴 | - |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-26 | 08 | TICKET-08-008 complete - Aggregate Operators Parser with $count, $sum, $avg, $min, $max; groupBy, aliased selections |
 | 2026-01-26 | 08 | TICKET-08-007 complete - Temporal Operators Parser with $asOf, $during, $changed; ISO 8601, Unix millis, date-only timestamps |
 | 2026-01-26 | 08 | TICKET-08-006 complete - Property Scope Parser with $eq/$neq/$gt/$gte/$lt/$lte, $in/$nin, $ilike/$regex, $exists/$type, $between, array ops, logical ops |
 | 2026-01-26 | 08 | TICKET-08-005 complete - Component Scope Parser with name validation, existence checks, $match/$filter, $and/$or |
