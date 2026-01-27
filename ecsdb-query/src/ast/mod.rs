@@ -32,6 +32,7 @@
 mod aggregate;
 mod predicate;
 mod query;
+pub mod serialize;
 pub mod temporal;
 
 pub use aggregate::{

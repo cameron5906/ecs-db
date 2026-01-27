@@ -33,6 +33,7 @@ pub use ast::{
     HavingClause, HavingCondition, OffsetDirection, OrderByExpr, PropertyPath, PropertyPredicate,
     QueryAst, Selection, SortDirection, TemporalClause, TemporalError, TimeInterval, TimeOffset,
     TimeUnit, Timestamp, ValueType, walk_ast,
+    serialize::{SerializeOptions, ToQueryJson, normalize, normalize_pretty},
 };
 pub use error::{
     ApiError, Location, ParseError, ParseErrorKind, ToApiError, ValidationError,
