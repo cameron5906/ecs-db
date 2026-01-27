@@ -42,4 +42,7 @@ pub use parser::{
     ParseOptions, ParseResult, Parseable, QueryValueExt,
     get_referenced_components, query_has_temporal_operators, query_has_aggregate_operators,
 };
-pub use validation::validate;
+pub use validation::{
+    validate, validate_structure, PropertyType, QueryValidator, SchemaValidator, ValidationResult,
+    ValidationWarning, WarningCode,
+};
