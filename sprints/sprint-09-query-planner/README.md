@@ -25,7 +25,7 @@ Translate parsed AST into optimized execution plans, selecting indexes and reord
 | TICKET-09-003 | AST to Logical Plan Translation | P0 | L | 🟢 |
 | TICKET-09-004 | Predicate Pushdown Optimization | P0 | M | 🟢 |
 | TICKET-09-005 | Component Filter Merging | P1 | M | 🟢 |
-| TICKET-09-006 | Index Selection | P0 | L | 🔴 |
+| TICKET-09-006 | Index Selection | P0 | L | 🟢 |
 | TICKET-09-007 | Intersection Reordering | P1 | M | 🔴 |
 | TICKET-09-008 | Relationship Join Strategy | P1 | M | 🔴 |
 | TICKET-09-009 | Query Optimizer Pipeline | P0 | M | 🔴 |

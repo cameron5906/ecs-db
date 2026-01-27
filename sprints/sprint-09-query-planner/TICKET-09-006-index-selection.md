@@ -5,6 +5,8 @@
 ## Component: Query Optimizer
 ## Dependencies: TICKET-09-001, TICKET-09-002, TICKET-09-004, TICKET-09-005
 
+## Status: COMPLETE
+
 ## Description
 
 Implement cost-based index selection that chooses the optimal index for each predicate based on selectivity estimation, index type (bitmap vs B-tree), and query characteristics. The selector should evaluate available indexes and estimate costs for each access path.
@@ -729,3 +731,45 @@ mod tests {
 - Works after filter merging (TICKET-09-005)
 - Feeds into intersection reordering (TICKET-09-007)
 - Statistics improve over time with query feedback
+
+## Implementation Notes (2026-01-27)
+
+### Files Created
+- `ecsdb-query/src/stats/mod.rs` - ~380 lines with TableStats, ColumnStats, IndexStats, Histogram types
+- `ecsdb-query/src/optimize/index_select.rs` - ~1200 lines with index selection logic and 21 tests
+
+### Files Modified
+- `ecsdb-query/src/plan/mod.rs` - Added IndexScan variant to PlanSet enum
+- `ecsdb-query/src/plan/visitor.rs` - Added visit_index_scan method
+- `ecsdb-query/src/plan/transform.rs` - Handle IndexScan in transforms
+- `ecsdb-query/src/plan/validate.rs` - Handle IndexScan in validation
+- `ecsdb-query/src/optimize/pushdown.rs` - Handle IndexScan in pushdown
+- `ecsdb-query/src/optimize/mod.rs` - Export index_select module
+- `ecsdb-query/src/lib.rs` - Export stats module and index selection types
+
+### Key Design Decisions
+
+1. **Cost model**: Configurable costs for page reads, tuple reads, CPU ops, random vs sequential I/O. Default favors disk access patterns, with SSD and in-memory presets.
+
+2. **Selectivity estimation**: Based on column statistics (distinct values) and default estimates. Equality: 1/distinct_values. Range: 0.33 default. AND/OR: probabilistic combination.
+
+3. **Index type support**: BTree (range+equality+prefix), Bitmap (equality, low-cardinality), Hash (equality only), TableScan (fallback).
+
+4. **Predicate partitioning**: Separates predicates into index_predicates (can use index) and residual_predicates (evaluated after lookup).
+
+5. **IndexScan variant**: Added to PlanSet to annotate plans with selected index, predicates, and estimated cost.
+
+6. **Cost comparison**: Index is only selected if cheaper than table scan based on estimated selectivity and access costs.
+
+### Test Coverage
+- 21 tests in optimize::index_select module
+- Tests cover: index types, cost model, access costs, selectivity estimation, index selection, predicate partitioning, optimization rule application
+
+### Acceptance Criteria
+- [x] Selectivity estimation for all predicate types
+- [x] Cost model for B-tree, bitmap, hash, and table scan
+- [x] Index selection chooses lowest-cost option
+- [x] Predicates partitioned into index vs residual
+- [x] Handles composite predicates (AND/OR)
+- [x] Respects index type capabilities (range vs equality)
+- [x] Falls back to table scan when no index helps
