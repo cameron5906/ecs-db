@@ -32,6 +32,7 @@
 pub mod index_select;
 mod merge;
 mod pushdown;
+pub mod reorder;
 
 pub use index_select::{
     AccessCost, CostModel, IndexInfo, IndexSelection, IndexSelectionRule, IndexSelector,
@@ -39,6 +40,10 @@ pub use index_select::{
 };
 pub use merge::FilterMerge;
 pub use pushdown::{PredicatePushdown, is_pushable, collect_components};
+pub use reorder::{
+    IntersectionReorder, OrderingStrategy, PlanEstimate, PlanEstimator, ReorderConfig,
+    reorder_intersections,
+};
 
 use thiserror::Error;
 
