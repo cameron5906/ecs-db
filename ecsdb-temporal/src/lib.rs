@@ -76,6 +76,14 @@ pub use storage::{
     CheckpointLocation, CheckpointStorageTrait, FileCheckpointStorage, InMemoryCheckpointStorage,
     StorageConfig, StorageStats, TemporalKey,
 };
+pub use query::{
+    AsOfExecutor, AsOfQuery, AsOfQueryBuilder, AsOfResult, ChangedExecutor, ChangedQuery,
+    ChangedQueryBuilder, ChangedResult, ChangeSummary, ChangeType, ChangeTypeFilter,
+    CheckpointEntry, DuringExecutor, DuringQuery, DuringQueryBuilder, DuringResult,
+    EntityProvider, EntitySource, EntityTimeline, HistoricalSnapshot, PropertyChange, QueryOrder,
+    TemporalJoinType, TemporalPlanNode, TemporalQuery, TemporalQueryExecutor, TemporalQueryHook,
+    TemporalQueryPlanner, TemporalQueryResult, TemporalQueryStats, TimelineEvent, TimelineEventType,
+};
 
 /// Default checkpoint creation interval in milliseconds.
 pub const DEFAULT_CHECKPOINT_INTERVAL_MS: u64 = 1000;
