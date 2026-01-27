@@ -93,6 +93,7 @@ mod registry;
 mod storage;
 mod validation;
 mod validator;
+pub mod versioning;
 
 pub use component::{ComponentSchema, SchemaId, SchemaVersion, VersionBump};
 pub use error::SchemaError;
@@ -105,4 +106,8 @@ pub use validation::{ValidationError, ValidationResult};
 pub use validator::{
     CompiledSchema, CustomValidator, EntityValidationResult, EntityValidator, SchemaValidator,
     ValidationPipeline,
+};
+pub use versioning::{
+    CompatibilityLevel, CompatibilityReport, JsonSchemaComparator, SchemaChange, SchemaComparator,
+    VersionGraph, VersionManager,
 };
