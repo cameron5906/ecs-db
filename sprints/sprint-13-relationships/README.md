@@ -26,7 +26,7 @@ Implement edge storage and relationship queries ($child, $parent) with index-fre
 | TICKET-13-004 | Index-Free Adjacency Pointers | P0 | L | 🟢 |
 | TICKET-13-005 | Edge CRUD Operations | P0 | M | 🟢 |
 | TICKET-13-006 | RelationshipManager Trait | P0 | M | 🟢 |
-| TICKET-13-007 | Relationship Traversal | P0 | L | 🔴 |
+| TICKET-13-007 | Relationship Traversal | P0 | L | 🟢 |
 | TICKET-13-008 | Relationship Query Operators | P0 | M | 🔴 |
 | TICKET-13-009 | Locality-Aware Edge Creation | P0 | M | 🔴 |
 | TICKET-13-010 | Adjacency Cache | P1 | M | 🔴 |
