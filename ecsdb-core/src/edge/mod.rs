@@ -58,6 +58,7 @@
 //! ```
 
 mod adjacency_pointer;
+pub mod cache;
 mod error;
 mod forward_index;
 pub mod locality;
@@ -94,6 +95,10 @@ pub use traversal::{
     TraversalNode, TraversalResult, TraversalVisitor,
 };
 pub use types::{Edge, EdgeId, EdgeMetadata, EdgeRef, EdgeVersion, RelationshipType};
+pub use cache::{
+    AdjacencyCache, CachedAdjacency, CachedAdjacencyLookup, CacheConfig, CacheStats,
+    CacheStatsSnapshot,
+};
 
 #[cfg(test)]
 mod tests {
