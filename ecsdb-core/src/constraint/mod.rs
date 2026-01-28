@@ -74,6 +74,7 @@ mod extract;
 mod index;
 mod manager;
 mod types;
+mod validate;
 
 pub use check_insert::{
     BatchInsertError, BatchInsertValidator, BatchValidationResult, EntityValidationResult,
@@ -98,6 +99,11 @@ pub use manager::{
 pub use types::{
     ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
     UniqueConstraintBuilder, UniqueFields,
+};
+pub use validate::{
+    ConstraintCreationValidator, ConstraintLookup, ConstraintValidationOptions,
+    ConstraintValidationReport, DataScanner, DataViolation, FieldValidationResult,
+    SchemaValidator, ValidationMode,
 };
 
 #[cfg(test)]
@@ -151,5 +157,12 @@ mod tests {
             UpdateRequest::new(uuid::Uuid::new_v4(), "Test", None, vec![1, 2], 1);
         let _update_validation = UpdateValidation::success(Vec::new());
         let _key_change = KeyChange::unchanged(ConstraintId::new(), ExtractedKey::empty());
+
+        // Validation types
+        let _mode = ValidationMode::Full;
+        let _options = ConstraintValidationOptions::default();
+        let _field_result = FieldValidationResult::valid(FieldPath::new("email"), "string".to_string());
+        let _data_violation = DataViolation::new(vec![uuid::Uuid::new_v4()], vec![1, 2, 3]);
+        let _report = ConstraintValidationReport::new("test".to_string());
     }
 }
