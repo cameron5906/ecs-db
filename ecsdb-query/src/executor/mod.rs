@@ -10,6 +10,7 @@
 //! - [`RelationshipExecutor`]: Executes relationship traversal queries
 //! - [`ComponentFilterExecutor`]: Filters entities based on component predicates
 //! - [`UnionExecutor`]: Merges results from multiple executors with deduplication
+//! - [`IntersectExecutor`]: Computes intersection of multiple executors
 //!
 //! # Streaming Results
 //!
@@ -28,6 +29,7 @@
 
 pub mod component_filter;
 pub mod idscan;
+pub mod intersect;
 pub mod lazy;
 pub mod plan_executor;
 pub mod query;
@@ -112,4 +114,8 @@ pub use component_filter::{
 pub use union::{
     DeduplicationStrategy, DisjointUnionExecutor, SortedMergeUnionExecutor,
     UnionBuilder, UnionExecutor, UnionStats,
+};
+pub use intersect::{
+    IntersectBuilder, IntersectExecutor, IntersectStats, IntersectionStrategy,
+    MultiWayIntersectExecutor, SortedMergeIntersectExecutor,
 };
