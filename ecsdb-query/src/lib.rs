@@ -91,6 +91,8 @@ pub use optimize::{
     IndexType, IndexInfo, IndexSelector, IndexSelection, IndexSelectionRule,
     SelectivityEstimator, CostModel, AccessCost,
     ConstraintIndexLookup, UniqueConstraintOptimizer,
+    JoinStrategy, JoinCost, JoinCostModel, JoinPlan, JoinSide, JoinStrategySelector,
+    RelationshipCardinality,
 };
 pub use stats::{
     TableStats, ColumnStats, IndexStats, StatValue, Histogram,

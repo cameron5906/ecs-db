@@ -31,6 +31,7 @@
 
 pub mod constraint;
 pub mod index_select;
+pub mod join;
 mod merge;
 mod pushdown;
 pub mod reorder;
@@ -39,6 +40,10 @@ pub use constraint::{ConstraintIndexLookup, UniqueConstraintOptimizer};
 pub use index_select::{
     AccessCost, CostModel, IndexInfo, IndexSelection, IndexSelectionRule, IndexSelector,
     IndexType, SelectivityEstimator,
+};
+pub use join::{
+    JoinCost, JoinCostModel, JoinPlan, JoinSide, JoinStrategy, JoinStrategySelector,
+    RelationshipCardinality,
 };
 pub use merge::FilterMerge;
 pub use pushdown::{PredicatePushdown, is_pushable, collect_components};
