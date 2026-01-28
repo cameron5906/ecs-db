@@ -95,7 +95,12 @@ pub use stream::{
     collect_stream, count_stream, stream_exists, EmptyResultStream, LimitOffsetStream,
     ResultStream, TimeoutStream, VecResultStream,
 };
-pub use temporal::{TemporalExecutionResult, TemporalExecutor, TemporalQueryType};
+pub use temporal::{
+    TemporalAsOfExecutor, TemporalDiffPlanExecutor, TemporalDuringExecutor,
+    TemporalExecutionResult, TemporalExecutor, TemporalPlanBuilder, TemporalPlanQuery,
+    TemporalPlanStats, TemporalPoint, TemporalQueryType, VersionEntry, VersionHistoryPlanExecutor,
+    VersionIndex, VersionOperation, VersionedEntity,
+};
 pub use plan_executor::{
     BatchComponents, ChainExecutor, ComponentColumn, EmptyExecutor, EntityBatch, FilterExecutor,
     PlanExecutor, PlanExecutorExt, SkipExecutor, TakeExecutor, VecExecutor,
