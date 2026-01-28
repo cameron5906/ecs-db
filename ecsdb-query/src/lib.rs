@@ -90,6 +90,7 @@ pub use optimize::{
     FilterMerge,
     IndexType, IndexInfo, IndexSelector, IndexSelection, IndexSelectionRule,
     SelectivityEstimator, CostModel, AccessCost,
+    ConstraintIndexLookup, UniqueConstraintOptimizer,
 };
 pub use stats::{
     TableStats, ColumnStats, IndexStats, StatValue, Histogram,

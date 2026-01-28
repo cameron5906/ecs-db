@@ -29,11 +29,13 @@
 //! let optimized = optimizer.optimize(plan).unwrap();
 //! ```
 
+pub mod constraint;
 pub mod index_select;
 mod merge;
 mod pushdown;
 pub mod reorder;
 
+pub use constraint::{ConstraintIndexLookup, UniqueConstraintOptimizer};
 pub use index_select::{
     AccessCost, CostModel, IndexInfo, IndexSelection, IndexSelectionRule, IndexSelector,
     IndexType, SelectivityEstimator,

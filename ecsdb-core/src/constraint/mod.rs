@@ -69,6 +69,7 @@
 
 mod check_insert;
 mod check_update;
+mod enforce;
 mod error;
 mod extract;
 mod index;
@@ -76,6 +77,7 @@ mod manager;
 mod manager_impl;
 mod transaction;
 mod types;
+mod updater;
 mod validate;
 
 pub use check_insert::{
@@ -102,6 +104,8 @@ pub use manager::{
     NoOpConstraintObserver, ValidationResult,
 };
 pub use manager_impl::{ConstraintManagerConfig, ConstraintMetrics, DefaultConstraintManager};
+pub use enforce::{ConstraintEnforcer, ConstraintEnforcementError, PendingConstraintCheck};
+pub use updater::ConstraintIndexUpdater;
 pub use types::{
     ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
     UniqueConstraintBuilder, UniqueFields,
