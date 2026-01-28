@@ -93,6 +93,8 @@ pub use optimize::{
     ConstraintIndexLookup, UniqueConstraintOptimizer,
     JoinStrategy, JoinCost, JoinCostModel, JoinPlan, JoinSide, JoinStrategySelector,
     RelationshipCardinality,
+    QueryOptimizer, OptimizerBuilder, OptimizerConfig, OptimizationPass, OptimizationResult,
+    optimize, optimize_with_stats,
 };
 pub use stats::{
     TableStats, ColumnStats, IndexStats, StatValue, Histogram,
