@@ -5,10 +5,28 @@
 //!
 //! # Available Executors
 //!
+//! - [`QueryExecutor`]: Core trait for executing queries
 //! - [`TemporalExecutor`]: Executes temporal queries (AS OF, DURING, CHANGED)
 //! - [`RelationshipExecutor`]: Executes relationship traversal queries
+//!
+//! # Streaming Results
+//!
+//! Query results can be consumed as streams for efficient memory usage:
+//!
+//! ```rust,ignore
+//! use ecsdb_query::executor::{QueryExecutor, QueryOptions};
+//!
+//! let mut stream = executor.execute_streaming(&plan, &options)?;
+//! while let Some(batch) = stream.next_batch()? {
+//!     for entity in batch {
+//!         println!("Entity: {:?}", entity.entity_id);
+//!     }
+//! }
+//! ```
 
+pub mod query;
 pub mod relationship;
+pub mod stream;
 pub mod temporal;
 
 use thiserror::Error;
@@ -52,5 +70,14 @@ pub enum ExecutorError {
 /// Result type for executor operations.
 pub type ExecutorResult<T> = Result<T, ExecutorError>;
 
+pub use query::{
+    CacheStats, ConsistencyLevel, EntityMetadata, EntityQueryResult, ExecutionStats,
+    NodeExecutionStats, QueryError, QueryExecutionResult, QueryExecutor, QueryOptions,
+    QueryResult,
+};
 pub use relationship::{RelationshipConfig, RelationshipExecutor, RelationshipQueryResult};
+pub use stream::{
+    collect_stream, count_stream, stream_exists, EmptyResultStream, LimitOffsetStream,
+    ResultStream, TimeoutStream, VecResultStream,
+};
 pub use temporal::{TemporalExecutionResult, TemporalExecutor, TemporalQueryType};

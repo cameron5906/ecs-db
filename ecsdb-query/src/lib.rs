@@ -104,6 +104,11 @@ pub use executor::{
     ExecutorError, ExecutorResult,
     TemporalExecutor, TemporalExecutionResult, TemporalQueryType,
     RelationshipExecutor, RelationshipConfig, RelationshipQueryResult,
+    QueryExecutor, QueryOptions, QueryExecutionResult, QueryError, QueryResult,
+    ConsistencyLevel, ExecutionStats, CacheStats, NodeExecutionStats,
+    EntityQueryResult, EntityMetadata,
+    ResultStream, VecResultStream, EmptyResultStream, TimeoutStream, LimitOffsetStream,
+    collect_stream, count_stream, stream_exists,
 };
 pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
