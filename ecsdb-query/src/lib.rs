@@ -24,6 +24,7 @@
 #![forbid(unsafe_code)]
 
 pub mod ast;
+pub mod constraint_integration;
 pub mod error;
 pub mod executor;
 pub mod operators;
@@ -103,4 +104,9 @@ pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
     NotOperator, OrOperator, PathExists, ReachableFrom, RelationshipCount, RelationshipOperator,
     RelationshipQueryBuilder,
+};
+pub use constraint_integration::{
+    ConstraintAwareContext, ConstraintAwareQueryBuilder, ConstraintAwareQueryResult,
+    ConstraintCheckMode, ConstraintQueryError, DeferredCheck, DeferredOperation,
+    DeleteConstraintHook, InsertConstraintHook, UpdateConstraintHook,
 };
