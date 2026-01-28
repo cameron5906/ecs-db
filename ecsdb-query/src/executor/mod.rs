@@ -24,6 +24,7 @@
 //! }
 //! ```
 
+pub mod idscan;
 pub mod lazy;
 pub mod plan_executor;
 pub mod query;
@@ -94,4 +95,8 @@ pub use vectorized::{
     FilterStage, Float32Column, Float64Column, Int32Column, Int64Column,
     NullableColumn, ProjectStage, SelectionVector, StringColumn, TypedColumn,
     VectorizedPredicateEvaluator, DEFAULT_BATCH_SIZE,
+};
+pub use idscan::{
+    AcceptAllValidator, EntityValidator, IdScanBuilder, IdScanExecutor,
+    IdScanStats, SetValidator, SingleIdExecutor, SortedIdScanExecutor,
 };

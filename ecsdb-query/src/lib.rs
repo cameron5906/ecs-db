@@ -116,6 +116,8 @@ pub use executor::{
     Float32Column, Float64Column, StringColumn, BinaryColumn, NullableColumn,
     ColumnPredicate, VectorizedPredicateEvaluator,
     BatchPipeline, BatchStage, FilterStage, ProjectStage, DEFAULT_BATCH_SIZE,
+    EntityValidator, AcceptAllValidator, SetValidator, IdScanExecutor,
+    SortedIdScanExecutor, SingleIdExecutor, IdScanBuilder, IdScanStats,
 };
 pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
