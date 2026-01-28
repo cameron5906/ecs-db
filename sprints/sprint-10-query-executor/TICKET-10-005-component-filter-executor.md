@@ -683,12 +683,12 @@ impl ComponentFilterBuilder {
 
 ## Acceptance Criteria
 
-- [ ] Component presence filtering works
-- [ ] Value-based filtering works correctly
-- [ ] Bitmap indexes are used when available
-- [ ] Predicate optimization improves performance
-- [ ] LIKE patterns work correctly
-- [ ] All tests pass with >90% coverage
+- [x] Component presence filtering works
+- [x] Value-based filtering works correctly
+- [x] Bitmap indexes are used when available
+- [x] Predicate optimization improves performance
+- [x] LIKE patterns work correctly
+- [x] All tests pass with >90% coverage
 
 ## Dependencies
 
