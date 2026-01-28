@@ -30,6 +30,7 @@ pub mod query;
 pub mod relationship;
 pub mod stream;
 pub mod temporal;
+pub mod vectorized;
 
 use thiserror::Error;
 
@@ -88,3 +89,9 @@ pub use plan_executor::{
     PlanExecutor, PlanExecutorExt, SkipExecutor, TakeExecutor, VecExecutor,
 };
 pub use lazy::{BatchIterator, BufferedResultIterator, LazyExecutionEngine, LazyResultIterator};
+pub use vectorized::{
+    BatchPipeline, BatchStage, BinaryColumn, BoolColumn, ColumnBatch, ColumnPredicate,
+    FilterStage, Float32Column, Float64Column, Int32Column, Int64Column,
+    NullableColumn, ProjectStage, SelectionVector, StringColumn, TypedColumn,
+    VectorizedPredicateEvaluator, DEFAULT_BATCH_SIZE,
+};

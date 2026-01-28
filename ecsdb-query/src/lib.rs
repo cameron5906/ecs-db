@@ -112,6 +112,10 @@ pub use executor::{
     PlanExecutor, PlanExecutorExt, EntityBatch, BatchComponents, ComponentColumn,
     TakeExecutor, SkipExecutor, FilterExecutor, ChainExecutor, VecExecutor, EmptyExecutor,
     LazyExecutionEngine, LazyResultIterator, BufferedResultIterator, BatchIterator,
+    ColumnBatch, SelectionVector, TypedColumn, BoolColumn, Int32Column, Int64Column,
+    Float32Column, Float64Column, StringColumn, BinaryColumn, NullableColumn,
+    ColumnPredicate, VectorizedPredicateEvaluator,
+    BatchPipeline, BatchStage, FilterStage, ProjectStage, DEFAULT_BATCH_SIZE,
 };
 pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
