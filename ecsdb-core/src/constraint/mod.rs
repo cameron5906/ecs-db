@@ -68,9 +68,15 @@
 //! ```
 
 mod error;
+mod manager;
 mod types;
 
 pub use error::{ConstraintError, ConstraintResult};
+pub use manager::{
+    ConstraintFilter, ConstraintManager, ConstraintManagerExt, ConstraintObserver,
+    ConstraintStats, ConstraintUpdates, ConstraintViolation, CreateConstraintRequest,
+    NoOpConstraintObserver, ValidationResult,
+};
 pub use types::{
     ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
     UniqueConstraintBuilder, UniqueFields,
@@ -91,5 +97,13 @@ mod tests {
         let _constraint = UniqueConstraint::on_field("User", "email");
         let _builder = UniqueConstraintBuilder::new("Test");
         let _err: ConstraintError = ConstraintError::EmptyFields;
+
+        // Manager types
+        let _filter = ConstraintFilter::new();
+        let _stats = ConstraintStats::new();
+        let _request = CreateConstraintRequest::new(UniqueConstraint::on_field("Test", "f"));
+        let _result = ValidationResult::success();
+        let _updates = ConstraintUpdates::new();
+        let _observer = NoOpConstraintObserver;
     }
 }
