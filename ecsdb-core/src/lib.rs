@@ -7,6 +7,7 @@
 //!
 //! - [`component`] - ComponentData for per-component storage in column families
 //! - [`config`] - Configuration types for database and server settings
+//! - [`constraint`] - Uniqueness constraint types
 //! - [`edge`] - Edge type for entity relationships
 //! - [`entity`] - Entity type for the ECS data model
 //! - [`entity_id`] - EntityId type using UUIDv7
@@ -19,6 +20,7 @@
 
 pub mod component;
 pub mod config;
+pub mod constraint;
 pub mod edge;
 pub mod entity;
 pub mod entity_id;

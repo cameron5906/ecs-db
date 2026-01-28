@@ -1,0 +1,95 @@
+//! Uniqueness constraints for ECSdb.
+//!
+//! This module provides types for defining and managing uniqueness constraints
+//! on component fields. Constraints ensure that no two entities can have the
+//! same values for specified fields.
+//!
+//! # Overview
+//!
+//! A uniqueness constraint is defined on one or more fields within a component.
+//! When enforced, it prevents duplicate values from being stored.
+//!
+//! ## Single-Field Constraints
+//!
+//! The simplest constraint ensures a single field is unique:
+//!
+//! ```
+//! use ecsdb_core::constraint::UniqueConstraint;
+//!
+//! // Ensure email is unique across all User entities
+//! let constraint = UniqueConstraint::on_field("User", "email");
+//! ```
+//!
+//! ## Compound Constraints
+//!
+//! Compound constraints ensure uniqueness across multiple fields:
+//!
+//! ```
+//! use ecsdb_core::constraint::UniqueConstraint;
+//!
+//! // Ensure (customer_id, order_number) is unique
+//! let constraint = UniqueConstraint::on_fields("Order", vec!["customer_id", "order_number"]);
+//! ```
+//!
+//! ## Builder Pattern
+//!
+//! For complex constraints, use the builder:
+//!
+//! ```
+//! use ecsdb_core::constraint::{UniqueConstraintBuilder, ConstraintScope};
+//!
+//! let constraint = UniqueConstraintBuilder::new("Product")
+//!     .field("sku")
+//!     .field("variant")
+//!     .name("unique_product_variant")
+//!     .within_component("Store")
+//!     .description("Each product variant must have a unique SKU within a store")
+//!     .build()
+//!     .unwrap();
+//! ```
+//!
+//! ## Constraint Scope
+//!
+//! Constraints can be scoped:
+//!
+//! - `Global` - Applies to all entities (default)
+//! - `WithinComponent` - Applies only to entities with a specific component
+//! - `WithinArchetype` - Applies only to entities matching an archetype pattern
+//!
+//! ## Nested Fields
+//!
+//! Field paths support dot notation for nested fields:
+//!
+//! ```
+//! use ecsdb_core::constraint::UniqueConstraint;
+//!
+//! // Constraint on a nested field
+//! let constraint = UniqueConstraint::on_field("Profile", "address.zipcode");
+//! ```
+
+mod error;
+mod types;
+
+pub use error::{ConstraintError, ConstraintResult};
+pub use types::{
+    ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
+    UniqueConstraintBuilder, UniqueFields,
+};
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_module_exports() {
+        // Verify all types are accessible
+        let _id = ConstraintId::new();
+        let _scope = ConstraintScope::Global;
+        let _status = ConstraintStatus::Active;
+        let _path = FieldPath::new("test");
+        let _fields = UniqueFields::single("email");
+        let _constraint = UniqueConstraint::on_field("User", "email");
+        let _builder = UniqueConstraintBuilder::new("Test");
+        let _err: ConstraintError = ConstraintError::EmptyFields;
+    }
+}
