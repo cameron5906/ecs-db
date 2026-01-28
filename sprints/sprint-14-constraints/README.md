@@ -24,7 +24,7 @@ Implement compound uniqueness constraints that enforce de-duplication based on c
 | TICKET-14-002 | ConstraintManager Trait | P0 | M | 🟢 |
 | TICKET-14-003 | Constraint Storage | P0 | M | 🟢 |
 | TICKET-14-004 | Compound Key Extraction | P0 | M | 🟢 |
-| TICKET-14-005 | Constraint Index Structure | P0 | L | 🔴 |
+| TICKET-14-005 | Constraint Index Structure | P0 | L | 🟢 |
 | TICKET-14-006 | Constraint Checking on Insert | P0 | M | 🔴 |
 | TICKET-14-007 | Constraint Checking on Update | P0 | M | 🔴 |
 | TICKET-14-008 | Constraint Creation Validation | P0 | M | 🔴 |
