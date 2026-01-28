@@ -22,7 +22,7 @@ Execute optimized query plans using a hybrid iterator/vectorized model, streamin
 | TICKET-10-001 | QueryExecutor Trait | P0 | M | 🟢 |
 | TICKET-10-002 | Iterator-Based Execution Model | P0 | M | 🟢 |
 | TICKET-10-003 | Vectorized Batch Processing | P0 | L | 🟢 |
-| TICKET-10-004 | IdScan Executor | P0 | M | 🔴 |
+| TICKET-10-004 | IdScan Executor | P0 | M | 🟢 |
 | TICKET-10-005 | ComponentFilter Executor | P0 | L | 🔴 |
 | TICKET-10-006 | Union Executor | P0 | M | 🔴 |
 | TICKET-10-007 | Intersect Executor | P0 | M | 🔴 |
