@@ -67,12 +67,17 @@
 //! let constraint = UniqueConstraint::on_field("Profile", "address.zipcode");
 //! ```
 
+mod check_insert;
 mod error;
 mod extract;
 mod index;
 mod manager;
 mod types;
 
+pub use check_insert::{
+    BatchInsertError, BatchInsertValidator, BatchValidationResult, EntityValidationResult,
+    InsertConstraintChecker, InsertRequest, InsertValidation,
+};
 pub use error::{ConstraintError, ConstraintResult};
 pub use extract::{
     key_utils, BatchKeyExtractor, ExtractedKey, KeyExtractor, NullHandling, TypeTag,
@@ -128,5 +133,12 @@ mod tests {
         let _index_manager = ConstraintIndexManager::new();
         let _index_stats = IndexStats::new();
         let _entry = IndexEntry::new(uuid::Uuid::new_v4(), 1);
+
+        // Check insert types
+        let _insert_request = InsertRequest::new(uuid::Uuid::new_v4(), "Test", vec![1, 2], 1);
+        let _insert_validation = InsertValidation::success(std::collections::HashMap::new());
+        let _batch_result = BatchValidationResult {
+            results: Vec::new(),
+        };
     }
 }
