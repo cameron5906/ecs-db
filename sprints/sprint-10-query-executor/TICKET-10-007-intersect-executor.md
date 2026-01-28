@@ -763,12 +763,12 @@ impl IntersectBuilder {
 
 ## Acceptance Criteria
 
-- [ ] Intersection correctly produces common entities
-- [ ] Early termination works when input is exhausted
-- [ ] Hash probe optimizes for cardinality difference
-- [ ] Sorted merge works with sorted inputs
-- [ ] Multi-way intersection handles many inputs efficiently
-- [ ] All tests pass with >90% coverage
+- [x] Intersection correctly produces common entities
+- [x] Early termination works when input is exhausted
+- [x] Hash probe optimizes for cardinality difference
+- [x] Sorted merge works with sorted inputs
+- [x] Multi-way intersection handles many inputs efficiently
+- [x] All tests pass with >90% coverage
 
 ## Dependencies
 
