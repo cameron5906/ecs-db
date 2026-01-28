@@ -73,6 +73,7 @@ mod error;
 mod extract;
 mod index;
 mod manager;
+mod transaction;
 mod types;
 mod validate;
 
@@ -102,6 +103,10 @@ pub use manager::{
 pub use types::{
     ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
     UniqueConstraintBuilder, UniqueFields,
+};
+pub use transaction::{
+    ConstraintTxnContext, IndexOperation, TransactionalConstraintManager, TxnConstraintChecker,
+    TxnId, TxnState,
 };
 pub use validate::{
     ConstraintCreationValidator, ConstraintLookup, ConstraintValidationOptions,
@@ -180,5 +185,16 @@ mod tests {
         let _error_context = ErrorContext::new();
         let _op_error = ConstraintOperationError::already_exists("test");
         let _op_result: ConstraintOpResult<()> = Ok(());
+
+        // Transaction types (TICKET-14-010)
+        let _txn_id = TxnId::new(1);
+        let _txn_state = TxnState::Active;
+        let _txn_manager = TransactionalConstraintManager::new();
+        let _txn_ctx = ConstraintTxnContext::new(TxnId::new(1), 100, 200);
+        let _index_op = IndexOperation::Insert {
+            constraint_id: ConstraintId::new(),
+            key: ExtractedKey::empty(),
+            entity_id: uuid::Uuid::new_v4(),
+        };
     }
 }
