@@ -68,10 +68,14 @@
 //! ```
 
 mod error;
+mod extract;
 mod manager;
 mod types;
 
 pub use error::{ConstraintError, ConstraintResult};
+pub use extract::{
+    key_utils, BatchKeyExtractor, ExtractedKey, KeyExtractor, NullHandling, TypeTag,
+};
 pub use manager::{
     ConstraintFilter, ConstraintManager, ConstraintManagerExt, ConstraintObserver,
     ConstraintStats, ConstraintUpdates, ConstraintViolation, CreateConstraintRequest,
@@ -105,5 +109,14 @@ mod tests {
         let _result = ValidationResult::success();
         let _updates = ConstraintUpdates::new();
         let _observer = NoOpConstraintObserver;
+
+        // Extract types
+        let _key = ExtractedKey::empty();
+        let _null_handling = NullHandling::NullsDistinct;
+        let _tag = TypeTag::String;
+        let constraint = UniqueConstraint::on_field("User", "email");
+        let _extractor = KeyExtractor::new(&constraint);
+        let _batch = BatchKeyExtractor::new(KeyExtractor::new(&constraint));
+        let _util_key = key_utils::null_key();
     }
 }

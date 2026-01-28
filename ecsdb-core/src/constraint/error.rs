@@ -51,6 +51,10 @@ pub enum ConstraintError {
     /// Storage operation failed.
     #[error("Storage error: {0}")]
     StorageError(String),
+
+    /// Null value not allowed for field.
+    #[error("Null value not allowed for field: {0}")]
+    NullNotAllowed(String),
 }
 
 /// Result type for constraint operations.
