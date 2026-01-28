@@ -8,6 +8,7 @@
 //! - [`QueryExecutor`]: Core trait for executing queries
 //! - [`TemporalExecutor`]: Executes temporal queries (AS OF, DURING, CHANGED)
 //! - [`RelationshipExecutor`]: Executes relationship traversal queries
+//! - [`ComponentFilterExecutor`]: Filters entities based on component predicates
 //!
 //! # Streaming Results
 //!
@@ -24,6 +25,7 @@
 //! }
 //! ```
 
+pub mod component_filter;
 pub mod idscan;
 pub mod lazy;
 pub mod plan_executor;
@@ -99,4 +101,9 @@ pub use vectorized::{
 pub use idscan::{
     AcceptAllValidator, EntityValidator, IdScanBuilder, IdScanExecutor,
     IdScanStats, SetValidator, SingleIdExecutor, SortedIdScanExecutor,
+};
+pub use component_filter::{
+    ComponentDataProvider, ComponentFilterBuilder, ComponentFilterExecutor,
+    ComponentPredicate, ComponentTypeId, FieldPath, FilterStats,
+    MockComponentProvider, PredicateOptimizer, Value, ValueCondition,
 };

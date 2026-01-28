@@ -28,6 +28,12 @@ nom = "7"
 # Async support
 async-trait = "0.1"
 
+# Pattern matching for LIKE queries
+regex = "1"
+
+# Bitmap operations
+roaring = "0.10"
+
 # Schema registry integration
 ecsdb-schema = { path = "../ecsdb-schema" }
 
@@ -36,6 +42,9 @@ ecsdb-temporal = { path = "../ecsdb-temporal" }
 
 # Core types (for relationship operators)
 ecsdb-core = { path = "../ecsdb-core" }
+
+# Index types for bitmap filtering
+ecsdb-index = { path = "../ecsdb-index" }
 
 [dev-dependencies]
 pretty_assertions.workspace = true
