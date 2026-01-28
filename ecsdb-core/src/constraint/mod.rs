@@ -68,6 +68,7 @@
 //! ```
 
 mod check_insert;
+mod check_update;
 mod error;
 mod extract;
 mod index;
@@ -77,6 +78,10 @@ mod types;
 pub use check_insert::{
     BatchInsertError, BatchInsertValidator, BatchValidationResult, EntityValidationResult,
     InsertConstraintChecker, InsertRequest, InsertValidation,
+};
+pub use check_update::{
+    BatchUpdateError, BatchUpdateValidator, KeyChange, UpdateConstraintChecker, UpdateRequest,
+    UpdateValidation,
 };
 pub use error::{ConstraintError, ConstraintResult};
 pub use extract::{
@@ -140,5 +145,11 @@ mod tests {
         let _batch_result = BatchValidationResult {
             results: Vec::new(),
         };
+
+        // Check update types
+        let _update_request =
+            UpdateRequest::new(uuid::Uuid::new_v4(), "Test", None, vec![1, 2], 1);
+        let _update_validation = UpdateValidation::success(Vec::new());
+        let _key_change = KeyChange::unchanged(ConstraintId::new(), ExtractedKey::empty());
     }
 }
