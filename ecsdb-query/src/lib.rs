@@ -109,6 +109,9 @@ pub use executor::{
     EntityQueryResult, EntityMetadata,
     ResultStream, VecResultStream, EmptyResultStream, TimeoutStream, LimitOffsetStream,
     collect_stream, count_stream, stream_exists,
+    PlanExecutor, PlanExecutorExt, EntityBatch, BatchComponents, ComponentColumn,
+    TakeExecutor, SkipExecutor, FilterExecutor, ChainExecutor, VecExecutor, EmptyExecutor,
+    LazyExecutionEngine, LazyResultIterator, BufferedResultIterator, BatchIterator,
 };
 pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,

@@ -24,6 +24,8 @@
 //! }
 //! ```
 
+pub mod lazy;
+pub mod plan_executor;
 pub mod query;
 pub mod relationship;
 pub mod stream;
@@ -81,3 +83,8 @@ pub use stream::{
     ResultStream, TimeoutStream, VecResultStream,
 };
 pub use temporal::{TemporalExecutionResult, TemporalExecutor, TemporalQueryType};
+pub use plan_executor::{
+    BatchComponents, ChainExecutor, ComponentColumn, EmptyExecutor, EntityBatch, FilterExecutor,
+    PlanExecutor, PlanExecutorExt, SkipExecutor, TakeExecutor, VecExecutor,
+};
+pub use lazy::{BatchIterator, BufferedResultIterator, LazyExecutionEngine, LazyResultIterator};
