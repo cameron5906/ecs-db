@@ -45,7 +45,7 @@ bytes = "1.5"
 parking_lot = "0.12"
 
 # Validation
-jsonschema = "0.18"
+jsonschema = "0.40"
 
 # Storage
 memmap2 = "0.9"
