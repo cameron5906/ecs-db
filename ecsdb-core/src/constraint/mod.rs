@@ -69,12 +69,16 @@
 
 mod error;
 mod extract;
+mod index;
 mod manager;
 mod types;
 
 pub use error::{ConstraintError, ConstraintResult};
 pub use extract::{
     key_utils, BatchKeyExtractor, ExtractedKey, KeyExtractor, NullHandling, TypeTag,
+};
+pub use index::{
+    ConstraintIndex, ConstraintIndexManager, IndexEntry, IndexPersistence, IndexStats,
 };
 pub use manager::{
     ConstraintFilter, ConstraintManager, ConstraintManagerExt, ConstraintObserver,
@@ -118,5 +122,11 @@ mod tests {
         let _extractor = KeyExtractor::new(&constraint);
         let _batch = BatchKeyExtractor::new(KeyExtractor::new(&constraint));
         let _util_key = key_utils::null_key();
+
+        // Index types
+        let _index = ConstraintIndex::new(ConstraintId::new());
+        let _index_manager = ConstraintIndexManager::new();
+        let _index_stats = IndexStats::new();
+        let _entry = IndexEntry::new(uuid::Uuid::new_v4(), 1);
     }
 }
