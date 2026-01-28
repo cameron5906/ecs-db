@@ -73,6 +73,7 @@ mod error;
 mod extract;
 mod index;
 mod manager;
+mod manager_impl;
 mod transaction;
 mod types;
 mod validate;
@@ -100,6 +101,7 @@ pub use manager::{
     ConstraintStats, ConstraintUpdates, ConstraintViolation, CreateConstraintRequest,
     NoOpConstraintObserver, ValidationResult,
 };
+pub use manager_impl::{ConstraintManagerConfig, ConstraintMetrics, DefaultConstraintManager};
 pub use types::{
     ConstraintId, ConstraintScope, ConstraintStatus, FieldPath, UniqueConstraint,
     UniqueConstraintBuilder, UniqueFields,
@@ -196,5 +198,10 @@ mod tests {
             key: ExtractedKey::empty(),
             entity_id: uuid::Uuid::new_v4(),
         };
+
+        // Manager implementation types (TICKET-14-011)
+        let _config = ConstraintManagerConfig::default();
+        let _metrics = ConstraintMetrics::new();
+        let _manager = DefaultConstraintManager::default();
     }
 }
