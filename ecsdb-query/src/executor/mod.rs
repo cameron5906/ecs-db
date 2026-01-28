@@ -85,7 +85,12 @@ pub use query::{
     NodeExecutionStats, QueryError, QueryExecutionResult, QueryExecutor, QueryOptions,
     QueryResult,
 };
-pub use relationship::{RelationshipConfig, RelationshipExecutor, RelationshipQueryResult};
+pub use relationship::{
+    AdjacencyIndex, HasRelationshipExecutor, HasRelationshipStats, MultiHopStats,
+    MultiHopTraversalExecutor, RelationshipConfig, RelationshipExecutor, RelationshipQueryResult,
+    RelationshipTraversalExecutor, TraversalBuilder, TraversalConfig, TraversalDirection,
+    TraversalRelType, TraversalStats,
+};
 pub use stream::{
     collect_stream, count_stream, stream_exists, EmptyResultStream, LimitOffsetStream,
     ResultStream, TimeoutStream, VecResultStream,
