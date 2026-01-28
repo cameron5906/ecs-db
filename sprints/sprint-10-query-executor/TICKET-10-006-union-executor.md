@@ -644,12 +644,12 @@ impl UnionBuilder {
 
 ## Acceptance Criteria
 
-- [ ] Union correctly merges multiple inputs
-- [ ] HashSet deduplication removes all duplicates
-- [ ] Sorted merge works with pre-sorted inputs
-- [ ] Bloom filter provides memory-efficient dedup
-- [ ] Disjoint union is optimized (no dedup overhead)
-- [ ] All tests pass with >90% coverage
+- [x] Union correctly merges multiple inputs
+- [x] HashSet deduplication removes all duplicates
+- [x] Sorted merge works with pre-sorted inputs
+- [ ] Bloom filter provides memory-efficient dedup (deferred - requires external crate)
+- [x] Disjoint union is optimized (no dedup overhead)
+- [x] All tests pass with >90% coverage
 
 ## Dependencies
 
