@@ -29,7 +29,7 @@ Implement compound uniqueness constraints that enforce de-duplication based on c
 | TICKET-14-007 | Constraint Checking on Update | P0 | M | 🟢 |
 | TICKET-14-008 | Constraint Creation Validation | P0 | M | 🟢 |
 | TICKET-14-009 | Constraint Error Types | P0 | S | 🟢 |
-| TICKET-14-010 | Transactional Constraint Operations | P0 | M | 🔴 |
+| TICKET-14-010 | Transactional Constraint Operations | P0 | M | 🟢 |
 | TICKET-14-011 | Constraint Manager Implementation | P0 | L | 🔴 |
 | TICKET-14-012 | Constraint Query Integration | P0 | M | 🔴 |
 | TICKET-14-013 | Constraint-Query Integration | P1 | M | 🔴 |
