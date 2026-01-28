@@ -84,7 +84,10 @@ pub use check_update::{
     BatchUpdateError, BatchUpdateValidator, KeyChange, UpdateConstraintChecker, UpdateRequest,
     UpdateValidation,
 };
-pub use error::{ConstraintError, ConstraintResult};
+pub use error::{
+    ConstraintError, ConstraintErrorCode, ConstraintOpResult, ConstraintOperationError,
+    ConstraintResult, ErrorContext, ViolationDetails,
+};
 pub use extract::{
     key_utils, BatchKeyExtractor, ExtractedKey, KeyExtractor, NullHandling, TypeTag,
 };
@@ -164,5 +167,18 @@ mod tests {
         let _field_result = FieldValidationResult::valid(FieldPath::new("email"), "string".to_string());
         let _data_violation = DataViolation::new(vec![uuid::Uuid::new_v4()], vec![1, 2, 3]);
         let _report = ConstraintValidationReport::new("test".to_string());
+
+        // Error types (TICKET-14-009)
+        let _error_code = ConstraintErrorCode::UniqueViolation;
+        let _violation_details = ViolationDetails::new(
+            ConstraintId::new(),
+            "test".to_string(),
+            "User".to_string(),
+            vec!["email".to_string()],
+            uuid::Uuid::new_v4(),
+        );
+        let _error_context = ErrorContext::new();
+        let _op_error = ConstraintOperationError::already_exists("test");
+        let _op_result: ConstraintOpResult<()> = Ok(());
     }
 }
