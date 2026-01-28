@@ -62,6 +62,7 @@ mod error;
 mod forward_index;
 pub mod locality;
 mod manager;
+pub mod mvcc;
 mod operations;
 mod reverse_index;
 mod store;

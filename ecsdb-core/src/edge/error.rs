@@ -34,6 +34,14 @@ pub enum EdgeStorageError {
     /// Storage I/O error.
     #[error("Storage I/O error: {0}")]
     IoError(String),
+
+    /// Invalid transaction state.
+    #[error("Invalid state: {0}")]
+    InvalidState(String),
+
+    /// Write conflict detected (MVCC).
+    #[error("Write conflict on edge: {0}")]
+    WriteConflict(EdgeId),
 }
 
 /// Result type for edge storage operations.
@@ -67,5 +75,11 @@ mod tests {
 
         let err = EdgeStorageError::IoError("disk full".to_string());
         assert!(err.to_string().contains("I/O error"));
+
+        let err = EdgeStorageError::InvalidState("transaction not active".to_string());
+        assert!(err.to_string().contains("Invalid state"));
+
+        let err = EdgeStorageError::WriteConflict(edge_id);
+        assert!(err.to_string().contains("Write conflict"));
     }
 }
