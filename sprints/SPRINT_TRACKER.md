@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-28 | 10 | TICKET-10-009 complete - Temporal Query Executor with VersionIndex trait, TemporalAsOfExecutor, TemporalDuringExecutor, VersionHistoryPlanExecutor, TemporalDiffPlanExecutor, TemporalPlanBuilder |
 | 2026-01-28 | 10 | TICKET-10-008 complete - Relationship Traversal Executor with AdjacencyIndex trait, single-hop and multi-hop BFS traversal, HasRelationshipExecutor, TraversalBuilder |
 | 2026-01-26 | 09 | TICKET-09-004 complete - Predicate Pushdown Optimization with OptimizationRule trait, PredicatePushdown, Filter node, 13 tests |
 | 2026-01-26 | 09 | TICKET-09-003 complete - AST to Logical Plan Translation with PlanTranslator, all query constructs, predicate translation, 35 tests |
