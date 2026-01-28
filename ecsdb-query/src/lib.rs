@@ -97,6 +97,7 @@ pub use stats::{
 pub use executor::{
     ExecutorError, ExecutorResult,
     TemporalExecutor, TemporalExecutionResult, TemporalQueryType,
+    RelationshipExecutor, RelationshipConfig, RelationshipQueryResult,
 };
 pub use operators::{
     AndOperator, ComparisonOp as RelComparisonOp, HasRelationship, HasRelationshipTo,
