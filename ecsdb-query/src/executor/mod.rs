@@ -9,6 +9,7 @@
 //! - [`TemporalExecutor`]: Executes temporal queries (AS OF, DURING, CHANGED)
 //! - [`RelationshipExecutor`]: Executes relationship traversal queries
 //! - [`ComponentFilterExecutor`]: Filters entities based on component predicates
+//! - [`UnionExecutor`]: Merges results from multiple executors with deduplication
 //!
 //! # Streaming Results
 //!
@@ -33,6 +34,7 @@ pub mod query;
 pub mod relationship;
 pub mod stream;
 pub mod temporal;
+pub mod union;
 pub mod vectorized;
 
 use thiserror::Error;
@@ -106,4 +108,8 @@ pub use component_filter::{
     ComponentDataProvider, ComponentFilterBuilder, ComponentFilterExecutor,
     ComponentPredicate, ComponentTypeId, FieldPath, FilterStats,
     MockComponentProvider, PredicateOptimizer, Value, ValueCondition,
+};
+pub use union::{
+    DeduplicationStrategy, DisjointUnionExecutor, SortedMergeUnionExecutor,
+    UnionBuilder, UnionExecutor, UnionStats,
 };
