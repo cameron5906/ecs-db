@@ -34,7 +34,7 @@ uuid = { workspace = true }
 
 # Storage
 crc32fast = { workspace = true }
-fjall = "2"
+fjall = "3"
 
 # Tracing
 tracing = { workspace = true }
