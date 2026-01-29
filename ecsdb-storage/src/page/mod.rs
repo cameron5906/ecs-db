@@ -38,6 +38,8 @@
 //!
 //! Implementation: TICKET-02-007
 
+pub mod slotted;
+
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
