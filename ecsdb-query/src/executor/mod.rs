@@ -11,6 +11,7 @@
 //! - [`ComponentFilterExecutor`]: Filters entities based on component predicates
 //! - [`UnionExecutor`]: Merges results from multiple executors with deduplication
 //! - [`IntersectExecutor`]: Computes intersection of multiple executors
+//! - [`TransactionalQueryExecutor`]: MVCC-aware query execution with transaction support
 //!
 //! # Streaming Results
 //!
@@ -37,6 +38,7 @@ pub mod query;
 pub mod relationship;
 pub mod stream;
 pub mod temporal;
+pub mod txn;
 pub mod union;
 pub mod vectorized;
 
@@ -136,4 +138,8 @@ pub use manager::{
     ExecutionContext, ExecutionId, ExecutionLimits, ExecutionPlan, ExecutionStatus,
     ExecutionStatsCollector, ExecutorFactory, MockSnapshotManager, QueryExecutionManager,
     SnapshotHandle, SnapshotManager, TransactionId,
+};
+pub use txn::{
+    TransactionalQueryBuilder, TransactionalQueryContext, TransactionalQueryExecutor,
+    TransactionalQueryOptions, TransactionQueryExt, TxnExecutionPlan, TxnQueryResult,
 };

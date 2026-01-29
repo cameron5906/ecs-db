@@ -46,6 +46,9 @@ ecsdb-core = { path = "../ecsdb-core" }
 # Index types for bitmap filtering
 ecsdb-index = { path = "../ecsdb-index" }
 
+# Transaction support for MVCC queries
+ecsdb-txn = { path = "../ecsdb-txn" }
+
 [dev-dependencies]
 pretty_assertions.workspace = true
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
