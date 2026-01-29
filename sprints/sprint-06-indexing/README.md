@@ -32,7 +32,7 @@ Implement all index structures: B-Tree for primary/property lookups, RoaringBitm
 | TICKET-06-007 | Component Bitmap Index | P0 | M | 🟢 |
 | TICKET-06-008 | Bitmap Index Operations | P0 | M | 🟢 |
 | TICKET-06-009 | Bitmap Index Persistence | P1 | M | 🔴 |
-| TICKET-06-010 | GIN-Style Property Index Structure | P0 | L | 🔴 |
+| TICKET-06-010 | GIN-Style Property Index Structure | P0 | L | 🟢 |
 | TICKET-06-011 | GIN Index Operations | P0 | M | 🔴 |
 | TICKET-06-012 | GIN Index Persistence | P1 | M | 🔴 |
 | TICKET-06-013 | Primary Entity Index | P0 | M | 🔴 |

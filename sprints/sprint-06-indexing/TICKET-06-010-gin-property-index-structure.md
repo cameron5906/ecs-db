@@ -643,26 +643,26 @@ impl Default for JsonExtractor {
 ## Acceptance Criteria
 
 1. **Key Structure**
-   - [ ] PropertyPath encodes component + path
-   - [ ] PropertyValue handles all JSON types
-   - [ ] GinKey combines path and value
-   - [ ] Serialization/deserialization works
+   - [x] PropertyPath encodes component + path
+   - [x] PropertyValue handles all JSON types
+   - [x] GinKey combines path and value
+   - [x] Serialization/deserialization works
 
 2. **PostingList**
-   - [ ] Efficient entity ID storage
-   - [ ] Add/remove operations
-   - [ ] Bitmap-based for fast operations
+   - [x] Efficient entity ID storage
+   - [x] Add/remove operations
+   - [x] Bitmap-based for fast operations
 
 3. **GinIndex**
-   - [ ] Insert/remove entries
-   - [ ] Lookup by path+value
-   - [ ] Get all entities with path
-   - [ ] Get distinct values
+   - [x] Insert/remove entries
+   - [x] Lookup by path+value
+   - [x] Get all entities with path
+   - [x] Get distinct values
 
 4. **JsonExtractor**
-   - [ ] Extracts all paths from JSON
-   - [ ] Handles nested objects
-   - [ ] Handles arrays
+   - [x] Extracts all paths from JSON
+   - [x] Handles nested objects
+   - [x] Handles arrays
 
 ## Testing Requirements
 
