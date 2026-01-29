@@ -7,6 +7,7 @@
 //! # Components
 //!
 //! - [`node`] - B-Tree node structures (leaf and internal nodes)
+//! - [`insert`] - Insert operation with node splitting
 //!
 //! # Implementation
 //!
@@ -17,10 +18,12 @@
 //! [Header 32 bytes] | [Slot Array] | [Free Space] | [Key/Value Data]
 //! ```
 //!
-//! # TICKET-06-002
+//! # TICKET-06-002, TICKET-06-003
 
+pub mod insert;
 pub mod node;
 
+pub use insert::{BTreeInserter, InsertResult};
 pub use node::{
     BTreeNode, EntryFlags, InternalCell, LeafCell, LeafValue, NodeHeader, NodeKeyIterator,
     NodeType, SlotEntry, MAX_INLINE_VALUE_SIZE, MAX_KEY_SIZE, MIN_ORDER, NODE_HEADER_SIZE,
