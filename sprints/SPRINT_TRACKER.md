@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 10 | TICKET-10-012 complete - Query Execution Manager with ExecutionId, TransactionId, ExecutionStatsCollector, ExecutionContext, SnapshotManager trait, SnapshotHandle, ExecutionLimits, ExecutionStatus, ExecutionPlan, ExecutorFactory, QueryExecutionManager, MockSnapshotManager |
 | 2026-01-29 | 10 | TICKET-10-011 complete - Streaming Result Assembly with StreamConfig, Projection, ProjectedField, ProjectedEntity, BackpressureState, StreamStats, ComponentDataSource trait, ProjectionResultStream, ResultStreamBuilder |
 | 2026-01-28 | 10 | TICKET-10-009 complete - Temporal Query Executor with VersionIndex trait, TemporalAsOfExecutor, TemporalDuringExecutor, VersionHistoryPlanExecutor, TemporalDiffPlanExecutor, TemporalPlanBuilder |
 | 2026-01-28 | 10 | TICKET-10-008 complete - Relationship Traversal Executor with AdjacencyIndex trait, single-hop and multi-hop BFS traversal, HasRelationshipExecutor, TraversalBuilder |
