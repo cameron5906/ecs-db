@@ -19,7 +19,7 @@ thiserror.workspace = true
 serde = { workspace = true, features = ["derive"] }
 
 # Bitmap indexes
-roaring = "0.10"
+roaring = "0.11"
 
 # Concurrency
 parking_lot.workspace = true
