@@ -37,6 +37,7 @@
 pub mod bitmap;
 pub mod btree;
 pub mod gin;
+pub mod manager;
 pub mod primary;
 pub mod traits;
 

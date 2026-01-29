@@ -31,5 +31,5 @@
 mod entity;
 
 pub use entity::{
-    EntityLocation, PrimaryEntityIndex, PrimaryIndexStats, VersionedPrimaryIndex,
+    EntityId, EntityLocation, PageId, PrimaryEntityIndex, PrimaryIndexStats, VersionedPrimaryIndex,
 };
