@@ -522,32 +522,32 @@ impl BulkIndexOps for IndexManager {
 ## Acceptance Criteria
 
 1. **Lifecycle**
-   - [ ] Create new manager
-   - [ ] Open from disk
-   - [ ] Close with flush
-   - [ ] Checkpoint on interval
+   - [x] Create new manager
+   - [x] Open from disk
+   - [x] Close with flush
+   - [x] Checkpoint on interval
 
 2. **Primary Index**
-   - [ ] Register entities
-   - [ ] Get locations
-   - [ ] Remove entities
-   - [ ] Update locations
+   - [x] Register entities
+   - [x] Get locations
+   - [x] Remove entities
+   - [x] Update locations
 
 3. **Component Index**
-   - [ ] Add/remove components
-   - [ ] Query by components
-   - [ ] Check membership
+   - [x] Add/remove components
+   - [x] Query by components
+   - [x] Check membership
 
 4. **User Indexes**
-   - [ ] Create B-Tree indexes
-   - [ ] Create GIN indexes
-   - [ ] Drop indexes
-   - [ ] Get by name
+   - [x] Create B-Tree indexes
+   - [x] Create GIN indexes
+   - [x] Drop indexes
+   - [x] Get by name
 
 5. **Statistics**
-   - [ ] Entity count
-   - [ ] Index counts
-   - [ ] Entry counts
+   - [x] Entity count
+   - [x] Index counts
+   - [x] Entry counts
 
 ## Testing Requirements
 
