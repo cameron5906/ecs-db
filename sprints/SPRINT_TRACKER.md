@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 05 | TICKET-05-004 complete - BufferPoolManager with EvictionPolicy trait, FifoEviction/NoOpEviction, BufferPoolConfig (size, frames, buckets), PageTable (chained hashing), fetch_page/new_page/delete_page/flush operations, BufferPoolStats (hit/miss/eviction), 62 tests |
 | 2026-01-29 | 05 | TICKET-05-006 complete - DiskManager for page I/O with FileHeader (magic, version, page count), allocate/deallocate with free list, read/write single and multi-page, DiskStats, 23 tests |
 | 2026-01-29 | 05 | TICKET-05-003 complete - BufferFrame for page caching with FrameState, FrameId, FrameHeader (atomic metadata), BufferFrame (RwLock data), Guards, PinnedPage (RAII), FrameStats, 35 tests |
 | 2026-01-29 | 05 | TICKET-05-002 complete - Page Operations with fragmented_space(), needs_compaction(), PageStats (utilization, fill_ratio, fragmentation_ratio), PageBuilder for bulk insertions, 20 new tests |

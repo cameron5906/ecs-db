@@ -22,7 +22,7 @@ Implement the buffer pool for caching pages in memory, with clock-sweep eviction
 | TICKET-05-001 | Page Structure | P0 | M | 🟢 |
 | TICKET-05-002 | Page Operations | P0 | M | 🟢 |
 | TICKET-05-003 | Buffer Pool Frame | P0 | M | 🟢 |
-| TICKET-05-004 | Buffer Pool Manager | P0 | L | 🔴 |
+| TICKET-05-004 | Buffer Pool Manager | P0 | L | 🟢 |
 | TICKET-05-005 | Clock-Sweep Eviction | P0 | M | 🔴 |
 | TICKET-05-006 | Disk Manager | P0 | M | 🟢 |
 | TICKET-05-007 | Memory-Mapped File Support | P1 | M | 🔴 |
