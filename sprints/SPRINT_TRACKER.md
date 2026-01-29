@@ -29,7 +29,7 @@
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
 | 08 | Query Parser | 🟢 | **COMPLETE**: All 13 tickets done (AST, parser, validation, serialization) |
-| 09 | Query Planner | 🟡 | TICKET-09-001 complete; starting plan types |
+| 09 | Query Planner | 🟢 | **COMPLETE**: All 12 tickets done (PlanSet, IrExpression, translation, optimization, EXPLAIN) |
 | 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
 | 11 | Transactions (MVCC) | 🔴 | - |
 | 12 | Temporal Features | 🔴 📝 | Per-component version history |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 09 | **SPRINT 09 COMPLETE** - TICKET-09-011 done: Explain Plan Output with ExplainFormat (Text/Tree/Json/Verbose), ExplainOptions builder, ExplainNode tree, ExplainPlan generator for all PlanSet variants, 30 tests |
 | 2026-01-29 | 10 | TICKET-10-014 complete - Transaction Integration with TransactionalQueryContext, TransactionalQueryOptions, TransactionalQueryExecutor, TxnExecutionPlan, TxnQueryResult, TransactionalQueryBuilder, TransactionQueryExt trait, MVCC visibility integration |
 | 2026-01-29 | 10 | TICKET-10-012 complete - Query Execution Manager with ExecutionId, TransactionId, ExecutionStatsCollector, ExecutionContext, SnapshotManager trait, SnapshotHandle, ExecutionLimits, ExecutionStatus, ExecutionPlan, ExecutorFactory, QueryExecutionManager, MockSnapshotManager |
 | 2026-01-29 | 10 | TICKET-10-011 complete - Streaming Result Assembly with StreamConfig, Projection, ProjectedField, ProjectedEntity, BackpressureState, StreamStats, ComponentDataSource trait, ProjectionResultStream, ResultStreamBuilder |

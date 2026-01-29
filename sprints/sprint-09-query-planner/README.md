@@ -30,7 +30,7 @@ Translate parsed AST into optimized execution plans, selecting indexes and reord
 | TICKET-09-008 | Relationship Join Strategy | P1 | M | 🟢 |
 | TICKET-09-009 | Query Optimizer Pipeline | P0 | M | 🟢 |
 | TICKET-09-010 | Query Statistics | P1 | M | 🟢 |
-| TICKET-09-011 | Explain Plan Output | P2 | S | 🔴 |
+| TICKET-09-011 | Explain Plan Output | P2 | S | 🟢 |
 | TICKET-09-012 | Schema Registry Integration | P0 | M | 🟢 |
 
 ## Acceptance Criteria
@@ -38,7 +38,7 @@ Translate parsed AST into optimized execution plans, selecting indexes and reord
 - [ ] Predicate pushdown reduces work
 - [ ] Index selection chooses best index
 - [ ] Intersection reordering improves performance
-- [ ] Explain shows readable plan
+- [x] Explain shows readable plan
 
 ## Optimization Rules (in order)
 1. Predicate pushdown
