@@ -635,24 +635,24 @@ impl<'a> BTreeDeleter<'a> {
 ## Acceptance Criteria
 
 1. **Basic Delete**
-   - [ ] Delete existing key returns value
-   - [ ] Delete non-existent key returns None
-   - [ ] Maintains sorted order after delete
+   - [x] Delete existing key returns value
+   - [x] Delete non-existent key returns None
+   - [x] Maintains sorted order after delete
 
 2. **Redistribution**
-   - [ ] Borrows from left sibling when possible
-   - [ ] Borrows from right sibling when possible
-   - [ ] Updates parent separator correctly
+   - [x] Borrows from left sibling when possible
+   - [x] Borrows from right sibling when possible
+   - [x] Updates parent separator correctly
 
 3. **Merging**
-   - [ ] Merges with left sibling when needed
-   - [ ] Merges with right sibling when needed
-   - [ ] Frees merged page
+   - [x] Merges with left sibling when needed
+   - [x] Merges with right sibling when needed
+   - [x] Frees merged page
 
 4. **Root Handling**
-   - [ ] Empty tree after last delete
-   - [ ] Root demotion when root has one child
-   - [ ] Tree height decreases appropriately
+   - [x] Empty tree after last delete
+   - [x] Root demotion when root has one child
+   - [x] Tree height decreases appropriately
 
 ## Testing Requirements
 
