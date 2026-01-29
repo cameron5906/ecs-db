@@ -92,8 +92,10 @@ pub use relationship::{
     TraversalRelType, TraversalStats,
 };
 pub use stream::{
-    collect_stream, count_stream, stream_exists, EmptyResultStream, LimitOffsetStream,
-    ResultStream, TimeoutStream, VecResultStream,
+    collect_stream, count_stream, stream_exists, BackpressureState, ComponentDataSource,
+    EmptyResultStream, LimitOffsetStream, MockComponentSource, ProjectedEntity, ProjectedField,
+    Projection, ProjectionResultStream, ResultStream, ResultStreamBuilder, StreamConfig,
+    StreamState, StreamStats, TimeoutStream, VecResultStream,
 };
 pub use temporal::{
     TemporalAsOfExecutor, TemporalDiffPlanExecutor, TemporalDuringExecutor,
