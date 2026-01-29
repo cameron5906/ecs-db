@@ -63,6 +63,10 @@ pub enum QueryError {
     /// Internal execution error.
     #[error("internal error: {0}")]
     Internal(String),
+
+    /// Resource limit exceeded.
+    #[error("resource exhausted: {0}")]
+    ResourceExhausted(String),
 }
 
 /// Result type for query operations.

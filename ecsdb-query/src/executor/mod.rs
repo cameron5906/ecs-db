@@ -31,6 +31,7 @@ pub mod component_filter;
 pub mod idscan;
 pub mod intersect;
 pub mod lazy;
+pub mod manager;
 pub mod plan_executor;
 pub mod query;
 pub mod relationship;
@@ -130,4 +131,9 @@ pub use union::{
 pub use intersect::{
     IntersectBuilder, IntersectExecutor, IntersectStats, IntersectionStrategy,
     MultiWayIntersectExecutor, SortedMergeIntersectExecutor,
+};
+pub use manager::{
+    ExecutionContext, ExecutionId, ExecutionLimits, ExecutionPlan, ExecutionStatus,
+    ExecutionStatsCollector, ExecutorFactory, MockSnapshotManager, QueryExecutionManager,
+    SnapshotHandle, SnapshotManager, TransactionId,
 };
