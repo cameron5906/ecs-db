@@ -25,12 +25,12 @@
 | 02 | Storage Core Types | 🟢 📝 | **REVISED**: All 12 tickets complete |
 | 03 | Write-Ahead Log (WAL) | 🔴 📝 | **SIMPLIFIED**: Most tickets delegated to fjall |
 | 04 | MemTable & SSTable | 🟢 📝 | **SIMPLIFIED**: Delegated to fjall; config ticket complete |
-| 05 | Buffer Pool & Pages | 🔴 📝 | **SIMPLIFIED**: fjall handles caching |
+| 05 | Buffer Pool & Pages | 🟡 📝 | **SIMPLIFIED**: fjall handles caching; SlottedPage complete |
 | 06 | Indexing | 🟡 📝 | GIN index updated for column families; bitmap ops complete |
 | 07 | Schema Registry | 🟢 | **COMPLETE**: All 11 tickets done |
 | 08 | Query Parser | 🟢 | **COMPLETE**: All 13 tickets done (AST, parser, validation, serialization) |
 | 09 | Query Planner | 🟢 | **COMPLETE**: All 12 tickets done (PlanSet, IrExpression, translation, optimization, EXPLAIN) |
-| 10 | Query Executor | 🔴 📝 | Component filter loads from column families |
+| 10 | Query Executor | 🟡 📝 | 13/14 complete; only P2 caching ticket remaining |
 | 11 | Transactions (MVCC) | 🔴 | - |
 | 12 | Temporal Features | 🔴 📝 | Per-component version history |
 | 13 | Relationships & Edges | 🔴 | - |
@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 05 | TICKET-05-001 complete - SlottedPage for variable-size tuples with 32-byte header, slot array, insert/delete/update/compact operations, CRC32 checksums, TupleId, 37 tests |
 | 2026-01-29 | 10 | TICKET-10-010 complete - Aggregate Executor with Accumulator trait (Count, Sum, Min, Max, Avg, CountDistinct, First, Last, Collect), AggregateExecutor with hash-based grouping, HAVING/ORDER BY/LIMIT, CountExecutor, AggregateBuilder, 56 tests |
 | 2026-01-29 | 09 | **SPRINT 09 COMPLETE** - TICKET-09-011 done: Explain Plan Output with ExplainFormat (Text/Tree/Json/Verbose), ExplainOptions builder, ExplainNode tree, ExplainPlan generator for all PlanSet variants, 30 tests |
 | 2026-01-29 | 10 | TICKET-10-014 complete - Transaction Integration with TransactionalQueryContext, TransactionalQueryOptions, TransactionalQueryExecutor, TxnExecutionPlan, TxnQueryResult, TransactionalQueryBuilder, TransactionQueryExt trait, MVCC visibility integration |
