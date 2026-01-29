@@ -27,6 +27,7 @@ pub mod ast;
 pub mod constraint_integration;
 pub mod error;
 pub mod executor;
+pub mod explain;
 pub mod operators;
 pub mod optimize;
 pub mod parser;
@@ -128,4 +129,8 @@ pub use constraint_integration::{
     ConstraintAwareContext, ConstraintAwareQueryBuilder, ConstraintAwareQueryResult,
     ConstraintCheckMode, ConstraintQueryError, DeferredCheck, DeferredOperation,
     DeleteConstraintHook, InsertConstraintHook, UpdateConstraintHook,
+};
+pub use explain::{
+    explain, explain_json, explain_text, explain_verbose,
+    ExplainFormat, ExplainNode, ExplainOptions, ExplainPlan,
 };
