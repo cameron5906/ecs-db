@@ -592,26 +592,26 @@ impl BTreeNode {
 ## Acceptance Criteria
 
 1. **NodeHeader**
-   - [ ] Supports leaf and internal node types
-   - [ ] Serialization fits in 32 bytes
-   - [ ] Parent/sibling links for tree maintenance
-   - [ ] Free space tracking
+   - [x] Supports leaf and internal node types
+   - [x] Serialization fits in 32 bytes
+   - [x] Parent/sibling links for tree maintenance
+   - [x] Free space tracking
 
 2. **SlotEntry**
-   - [ ] Fixed 8-byte slot entries
-   - [ ] Offset, length, and flags
-   - [ ] Proper serialization
+   - [x] Fixed 8-byte slot entries
+   - [x] Offset, length, and flags
+   - [x] Proper serialization
 
 3. **Cell Types**
-   - [ ] InternalCell for branch nodes
-   - [ ] LeafCell for leaf nodes
-   - [ ] Overflow value support
+   - [x] InternalCell for branch nodes
+   - [x] LeafCell for leaf nodes
+   - [x] Overflow value support
 
 4. **BTreeNode**
-   - [ ] Binary search for keys
-   - [ ] Key/value access methods
-   - [ ] Split/merge decision helpers
-   - [ ] Proper page layout
+   - [x] Binary search for keys
+   - [x] Key/value access methods
+   - [x] Split/merge decision helpers
+   - [x] Proper page layout
 
 ## Testing Requirements
 
