@@ -35,6 +35,7 @@
 #![forbid(unsafe_code)]
 
 pub mod bitmap;
+pub mod btree;
 pub mod traits;
 
 // Re-export main types at crate root

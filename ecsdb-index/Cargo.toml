@@ -9,6 +9,9 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+# Storage types (PageId, PAGE_SIZE)
+ecsdb-storage = { path = "../ecsdb-storage" }
+
 # Error handling
 thiserror.workspace = true
 

@@ -1,0 +1,28 @@
+//! B-Tree index implementation.
+//!
+//! This module provides a B-Tree index for ordered data and range queries.
+//! The B-Tree is the primary index structure in ECSdb, providing O(log n)
+//! lookups, inserts, and deletes.
+//!
+//! # Components
+//!
+//! - [`node`] - B-Tree node structures (leaf and internal nodes)
+//!
+//! # Implementation
+//!
+//! The B-Tree uses 16KB pages matching the buffer pool page size. Each node
+//! is stored in a single page with a slotted page layout:
+//!
+//! ```text
+//! [Header 32 bytes] | [Slot Array] | [Free Space] | [Key/Value Data]
+//! ```
+//!
+//! # TICKET-06-002
+
+pub mod node;
+
+pub use node::{
+    BTreeNode, EntryFlags, InternalCell, LeafCell, LeafValue, NodeHeader, NodeKeyIterator,
+    NodeType, SlotEntry, MAX_INLINE_VALUE_SIZE, MAX_KEY_SIZE, MIN_ORDER, NODE_HEADER_SIZE,
+    SLOT_ENTRY_SIZE,
+};
