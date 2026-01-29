@@ -544,25 +544,25 @@ impl Default for VersionedPrimaryIndex {
 ## Acceptance Criteria
 
 1. **Basic Operations**
-   - [ ] Insert entity with location
-   - [ ] Get entity location
-   - [ ] Remove entity
-   - [ ] Contains check
+   - [x] Insert entity with location
+   - [x] Get entity location
+   - [x] Remove entity
+   - [x] Contains check
 
 2. **Storage Strategy**
-   - [ ] Segments for dense ID ranges
-   - [ ] Sparse map for scattered IDs
-   - [ ] Automatic migration between
+   - [x] Segments for dense ID ranges
+   - [x] Sparse map for scattered IDs
+   - [x] Automatic migration between
 
 3. **Iteration**
-   - [ ] Get all entity IDs
-   - [ ] Iterate with locations
-   - [ ] Sorted order
+   - [x] Get all entity IDs
+   - [x] Iterate with locations
+   - [x] Sorted order
 
 4. **Persistence**
-   - [ ] Serialize to bytes
-   - [ ] Deserialize correctly
-   - [ ] Handle tombstones
+   - [x] Serialize to bytes
+   - [x] Deserialize correctly
+   - [x] Handle tombstones
 
 ## Testing Requirements
 
