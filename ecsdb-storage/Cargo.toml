@@ -29,7 +29,7 @@ chrono = { workspace = true }
 bytes = { workspace = true }
 parking_lot = { workspace = true }
 hex = "0.4"
-rand = "0.8"
+rand = "0.9"
 uuid = { workspace = true }
 
 # Storage
