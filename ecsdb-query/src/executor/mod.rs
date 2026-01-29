@@ -28,6 +28,7 @@
 //! }
 //! ```
 
+pub mod aggregate;
 pub mod component_filter;
 pub mod idscan;
 pub mod intersect;
@@ -142,4 +143,12 @@ pub use manager::{
 pub use txn::{
     TransactionalQueryBuilder, TransactionalQueryContext, TransactionalQueryExecutor,
     TransactionalQueryOptions, TransactionQueryExt, TxnExecutionPlan, TxnQueryResult,
+};
+pub use aggregate::{
+    Accumulator, AggregateBuilder, AggregateExecutor, AggregateFunction, AggregateOrdering,
+    AggregateResult, AggregateSpec, AggregateStats, AvgAccumulator, CollectAccumulator,
+    ComparisonOp as AggregateComparisonOp, CountAccumulator, CountDistinctAccumulator,
+    CountExecutor, FirstAccumulator, GroupKey, HavingPredicate, LastAccumulator, MaxAccumulator,
+    MinAccumulator, MockValueExtractor, NamedAggregate, SumAccumulator, ValueExtractor,
+    create_accumulator,
 };
