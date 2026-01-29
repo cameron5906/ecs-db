@@ -555,27 +555,27 @@ impl<'a> GinBulkUpdater<'a> {
 ## Acceptance Criteria
 
 1. **Operators**
-   - [ ] Equality (=)
-   - [ ] Inequality (<>)
-   - [ ] Comparisons (<, <=, >, >=)
-   - [ ] Between
-   - [ ] IN / NOT IN
-   - [ ] IS NULL / IS NOT NULL
+   - [x] Equality (=)
+   - [x] Inequality (<>)
+   - [x] Comparisons (<, <=, >, >=)
+   - [x] Between
+   - [x] IN / NOT IN
+   - [x] IS NULL / IS NOT NULL
 
 2. **String Operations**
-   - [ ] Prefix match (STARTS WITH)
-   - [ ] Contains match
+   - [x] Prefix match (STARTS WITH)
+   - [x] Contains match
 
 3. **Query Builder**
-   - [ ] Fluent API
-   - [ ] AND/OR combination
-   - [ ] Returns bitmap result
+   - [x] Fluent API
+   - [x] AND/OR combination
+   - [x] Returns bitmap result
 
 4. **Aggregations**
-   - [ ] Count
-   - [ ] Distinct count
-   - [ ] Value distribution
-   - [ ] Min/Max
+   - [x] Count
+   - [x] Distinct count
+   - [x] Value distribution
+   - [x] Min/Max
 
 ## Testing Requirements
 
