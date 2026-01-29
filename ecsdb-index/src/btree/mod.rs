@@ -9,6 +9,7 @@
 //! - [`node`] - B-Tree node structures (leaf and internal nodes)
 //! - [`insert`] - Insert operation with node splitting
 //! - [`delete`] - Delete operation with node merging/redistribution
+//! - [`search`] - Search and range scan operations
 //!
 //! # Implementation
 //!
@@ -19,11 +20,12 @@
 //! [Header 32 bytes] | [Slot Array] | [Free Space] | [Key/Value Data]
 //! ```
 //!
-//! # TICKET-06-002, TICKET-06-003, TICKET-06-004
+//! # TICKET-06-002, TICKET-06-003, TICKET-06-004, TICKET-06-005
 
 pub mod delete;
 pub mod insert;
 pub mod node;
+pub mod search;
 
 pub use delete::{BTreeDeleter, DeleteResult, RebalanceResult};
 pub use insert::{BTreeInserter, InsertResult};
@@ -32,3 +34,4 @@ pub use node::{
     NodeType, SlotEntry, MAX_INLINE_VALUE_SIZE, MAX_KEY_SIZE, MIN_ORDER, NODE_HEADER_SIZE,
     SLOT_ENTRY_SIZE,
 };
+pub use search::{BTreeRangeIterator, BTreeSearcher, LookupResult, RangeBound};
