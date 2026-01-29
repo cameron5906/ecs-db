@@ -24,8 +24,10 @@ roaring = "0.10"
 # Concurrency
 parking_lot.workspace = true
 
+# JSON handling (for GIN index)
+serde_json.workspace = true
+
 [dev-dependencies]
 # Testing
 tempfile.workspace = true
 proptest.workspace = true
-serde_json.workspace = true
