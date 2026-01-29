@@ -10,6 +10,7 @@
 //! - [`insert`] - Insert operation with node splitting
 //! - [`delete`] - Delete operation with node merging/redistribution
 //! - [`search`] - Search and range scan operations
+//! - [`manager`] - High-level B-Tree index manager implementing Index trait
 //!
 //! # Implementation
 //!
@@ -20,15 +21,17 @@
 //! [Header 32 bytes] | [Slot Array] | [Free Space] | [Key/Value Data]
 //! ```
 //!
-//! # TICKET-06-002, TICKET-06-003, TICKET-06-004, TICKET-06-005
+//! # TICKET-06-002, TICKET-06-003, TICKET-06-004, TICKET-06-005, TICKET-06-006
 
 pub mod delete;
 pub mod insert;
+pub mod manager;
 pub mod node;
 pub mod search;
 
 pub use delete::{BTreeDeleter, DeleteResult, RebalanceResult};
 pub use insert::{BTreeInserter, InsertResult};
+pub use manager::{BTreeConfig, BTreeIndex, BTreeIterator, BTreeMetadata, TreeStats};
 pub use node::{
     BTreeNode, EntryFlags, InternalCell, LeafCell, LeafValue, NodeHeader, NodeKeyIterator,
     NodeType, SlotEntry, MAX_INLINE_VALUE_SIZE, MAX_KEY_SIZE, MIN_ORDER, NODE_HEADER_SIZE,
