@@ -546,28 +546,28 @@ impl<'a> BTreeInserter<'a> {
 ## Acceptance Criteria
 
 1. **Basic Insert**
-   - [ ] Insert into empty tree creates root
-   - [ ] Insert into leaf maintains sorted order
-   - [ ] Binary search finds correct position
+   - [x] Insert into empty tree creates root
+   - [x] Insert into leaf maintains sorted order
+   - [x] Binary search finds correct position
 
 2. **Node Splitting**
-   - [ ] Leaf split distributes entries evenly
-   - [ ] Internal split promotes median key
-   - [ ] Sibling links updated correctly
+   - [x] Leaf split distributes entries evenly
+   - [x] Internal split promotes median key
+   - [x] Sibling links updated correctly
 
 3. **Root Split**
-   - [ ] New root created with correct level
-   - [ ] Both children linked to new root
-   - [ ] Tree height increases
+   - [x] New root created with correct level
+   - [x] Both children linked to new root
+   - [x] Tree height increases
 
 4. **Duplicate Handling**
-   - [ ] Unique index rejects duplicates
-   - [ ] Non-unique index allows duplicates
+   - [x] Unique index rejects duplicates
+   - [x] Non-unique index allows duplicates
 
 5. **Edge Cases**
-   - [ ] Very large keys handled
-   - [ ] Split at every position works
-   - [ ] Deep tree traversal works
+   - [x] Very large keys handled
+   - [x] Split at every position works
+   - [x] Deep tree traversal works
 
 ## Testing Requirements
 
