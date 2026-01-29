@@ -44,6 +44,7 @@ pub mod checksum;
 pub mod component;
 pub mod config;
 pub mod constraint;
+pub mod disk;
 pub mod edge;
 pub mod encoding;
 pub mod engine;
