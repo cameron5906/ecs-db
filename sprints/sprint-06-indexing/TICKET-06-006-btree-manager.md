@@ -518,27 +518,27 @@ impl PersistentIndex for BTreeIndex {
 ## Acceptance Criteria
 
 1. **Index Trait Implementation**
-   - [ ] insert() adds entries
-   - [ ] delete() removes entries
-   - [ ] get() finds entries
-   - [ ] range() scans ranges
-   - [ ] len() returns count
+   - [x] insert() adds entries
+   - [x] delete() removes entries
+   - [x] get() finds entries
+   - [x] range() scans ranges
+   - [x] len() returns count
 
 2. **Metadata Management**
-   - [ ] Tracks root page ID
-   - [ ] Tracks entry count
-   - [ ] Serialization/deserialization
-   - [ ] Dirty tracking
+   - [x] Tracks root page ID
+   - [x] Tracks entry count
+   - [x] Serialization/deserialization
+   - [x] Dirty tracking
 
 3. **Configuration**
-   - [ ] Unique/non-unique option
-   - [ ] Key/value size limits
-   - [ ] Named indexes
+   - [x] Unique/non-unique option
+   - [x] Key/value size limits
+   - [x] Named indexes
 
 4. **Statistics**
-   - [ ] Entry count accurate
-   - [ ] Node counts available
-   - [ ] Tree height tracked
+   - [x] Entry count accurate
+   - [x] Node counts available
+   - [x] Tree height tracked
 
 ## Testing Requirements
 
