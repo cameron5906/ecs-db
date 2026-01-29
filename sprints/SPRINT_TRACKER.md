@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 05 | TICKET-05-002 complete - Page Operations with fragmented_space(), needs_compaction(), PageStats (utilization, fill_ratio, fragmentation_ratio), PageBuilder for bulk insertions, 20 new tests |
 | 2026-01-29 | 05 | TICKET-05-001 complete - SlottedPage for variable-size tuples with 32-byte header, slot array, insert/delete/update/compact operations, CRC32 checksums, TupleId, 37 tests |
 | 2026-01-29 | 10 | TICKET-10-010 complete - Aggregate Executor with Accumulator trait (Count, Sum, Min, Max, Avg, CountDistinct, First, Last, Collect), AggregateExecutor with hash-based grouping, HAVING/ORDER BY/LIMIT, CountExecutor, AggregateBuilder, 56 tests |
 | 2026-01-29 | 09 | **SPRINT 09 COMPLETE** - TICKET-09-011 done: Explain Plan Output with ExplainFormat (Text/Tree/Json/Verbose), ExplainOptions builder, ExplainNode tree, ExplainPlan generator for all PlanSet variants, 30 tests |
