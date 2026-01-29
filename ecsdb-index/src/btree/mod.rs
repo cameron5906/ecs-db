@@ -8,6 +8,7 @@
 //!
 //! - [`node`] - B-Tree node structures (leaf and internal nodes)
 //! - [`insert`] - Insert operation with node splitting
+//! - [`delete`] - Delete operation with node merging/redistribution
 //!
 //! # Implementation
 //!
@@ -18,11 +19,13 @@
 //! [Header 32 bytes] | [Slot Array] | [Free Space] | [Key/Value Data]
 //! ```
 //!
-//! # TICKET-06-002, TICKET-06-003
+//! # TICKET-06-002, TICKET-06-003, TICKET-06-004
 
+pub mod delete;
 pub mod insert;
 pub mod node;
 
+pub use delete::{BTreeDeleter, DeleteResult, RebalanceResult};
 pub use insert::{BTreeInserter, InsertResult};
 pub use node::{
     BTreeNode, EntryFlags, InternalCell, LeafCell, LeafValue, NodeHeader, NodeKeyIterator,
