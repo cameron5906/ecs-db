@@ -505,29 +505,18 @@ impl BufferPoolManager {
 
     /// Evict a frame to make room for a new page.
     fn evict_frame(&self) -> Result<FrameId, BufferPoolError> {
-        // Try multiple times to find an evictable frame
-        for _ in 0..self.config.num_frames() {
-            if let Some(victim_id) = self.eviction.evict() {
+        // The eviction policy now handles pinned/loaded checks
+        // Try a few times in case of concurrent state changes
+        for _ in 0..3 {
+            if let Some(victim_id) = self.eviction.evict(&self.frames) {
                 let frame = &self.frames[victim_id.as_usize()];
-
-                // Skip if pinned
-                if frame.header.is_pinned() {
-                    // Re-insert for later consideration
-                    self.eviction.insert(victim_id);
-                    continue;
-                }
-
-                // Skip if not in loaded state
-                if frame.header.state() != FrameState::Loaded {
-                    continue;
-                }
 
                 // Try to transition to evicting
                 if !frame
                     .header
                     .try_set_state(FrameState::Loaded, FrameState::Evicting)
                 {
-                    // State changed, skip
+                    // State changed concurrently, retry
                     self.eviction.insert(victim_id);
                     continue;
                 }
@@ -555,7 +544,7 @@ impl BufferPoolManager {
                 self.stats.record_eviction();
                 return Ok(victim_id);
             } else {
-                // No frames in eviction policy - all must be pinned
+                // No frames available - all must be pinned
                 break;
             }
         }

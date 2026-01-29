@@ -16,7 +16,10 @@ pub mod eviction;
 pub mod frame;
 pub mod pool;
 
-pub use eviction::{EvictionPolicy, FifoEviction, NoOpEviction};
+pub use eviction::{
+    ClockSweep, EvictionPolicy, EvictionStats, FifoEviction, InstrumentedClockSweep,
+    MultiHandClockSweep, NoOpEviction,
+};
 pub use frame::{
     BufferFrame, FrameHeader, FrameId, FrameReadGuard, FrameState, FrameStats, FrameWriteGuard,
     PinnedPage,
