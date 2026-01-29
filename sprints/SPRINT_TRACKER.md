@@ -130,6 +130,7 @@ The following tickets are **deferred** because fjall handles the functionality:
 
 | Date | Sprint | Update |
 |------|--------|--------|
+| 2026-01-29 | 10 | TICKET-10-010 complete - Aggregate Executor with Accumulator trait (Count, Sum, Min, Max, Avg, CountDistinct, First, Last, Collect), AggregateExecutor with hash-based grouping, HAVING/ORDER BY/LIMIT, CountExecutor, AggregateBuilder, 56 tests |
 | 2026-01-29 | 09 | **SPRINT 09 COMPLETE** - TICKET-09-011 done: Explain Plan Output with ExplainFormat (Text/Tree/Json/Verbose), ExplainOptions builder, ExplainNode tree, ExplainPlan generator for all PlanSet variants, 30 tests |
 | 2026-01-29 | 10 | TICKET-10-014 complete - Transaction Integration with TransactionalQueryContext, TransactionalQueryOptions, TransactionalQueryExecutor, TxnExecutionPlan, TxnQueryResult, TransactionalQueryBuilder, TransactionQueryExt trait, MVCC visibility integration |
 | 2026-01-29 | 10 | TICKET-10-012 complete - Query Execution Manager with ExecutionId, TransactionId, ExecutionStatsCollector, ExecutionContext, SnapshotManager trait, SnapshotHandle, ExecutionLimits, ExecutionStatus, ExecutionPlan, ExecutorFactory, QueryExecutionManager, MockSnapshotManager |
