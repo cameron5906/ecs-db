@@ -23,7 +23,7 @@ uuid = { workspace = true, features = ["v4", "serde"] }
 chrono = { workspace = true, features = ["serde"] }
 
 # Parser combinators for SQL-like syntax
-nom = "7"
+nom = "8"
 
 # Async support
 async-trait = "0.1"
