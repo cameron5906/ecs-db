@@ -456,6 +456,26 @@ impl SlottedPage {
         self.contiguous_free_space() as usize >= needed
     }
 
+    /// Calculate fragmented space (total free - contiguous free).
+    ///
+    /// Fragmented space is free space that exists within the tuple data area
+    /// due to deleted tuples that haven't been compacted yet.
+    pub fn fragmented_space(&self) -> u16 {
+        self.free_space().saturating_sub(self.contiguous_free_space())
+    }
+
+    /// Check if compaction would be beneficial.
+    ///
+    /// Returns true if:
+    /// - Fragmented space is more than 25% of total free space, AND
+    /// - Fragmented space is at least 1KB
+    pub fn needs_compaction(&self) -> bool {
+        let fragmented = self.fragmented_space();
+        let free = self.free_space();
+        // Compact if more than 25% of free space is fragmented and at least 1KB
+        fragmented >= 1024 && free > 0 && fragmented > free / 4
+    }
+
     /// Get a slot entry by index.
     pub fn get_slot(&self, slot_num: u16) -> Result<SlotEntry, SlottedPageError> {
         if slot_num >= self.slot_count() {
@@ -726,6 +746,33 @@ impl SlottedPage {
             })
             .count()
     }
+
+    /// Get statistics about the page.
+    pub fn stats(&self) -> PageStats {
+        let slot_count = self.slot_count();
+        let mut tuple_count = 0u16;
+        let mut tuple_bytes = 0usize;
+
+        for i in 0..slot_count {
+            if let Ok(slot) = self.get_slot(i) {
+                if !slot.is_empty() {
+                    tuple_count += 1;
+                    tuple_bytes += slot.length as usize;
+                }
+            }
+        }
+
+        PageStats {
+            page_id: self.page_id(),
+            page_type: self.page_type(),
+            slot_count,
+            tuple_count,
+            tuple_bytes,
+            free_space: self.free_space() as usize,
+            contiguous_free: self.contiguous_free_space() as usize,
+            fragmented_space: self.fragmented_space() as usize,
+        }
+    }
 }
 
 impl Clone for SlottedPage {
@@ -745,6 +792,122 @@ impl fmt::Debug for SlottedPage {
             .field("free_space", &self.free_space())
             .field("contiguous_free", &self.contiguous_free_space())
             .finish()
+    }
+}
+
+/// Statistics about a slotted page.
+#[derive(Debug, Clone)]
+pub struct PageStats {
+    /// Page identifier.
+    pub page_id: PageId,
+    /// Type of page.
+    pub page_type: SlottedPageType,
+    /// Number of slots (including empty).
+    pub slot_count: u16,
+    /// Number of valid tuples.
+    pub tuple_count: u16,
+    /// Total bytes used by tuple data.
+    pub tuple_bytes: usize,
+    /// Total free space (including fragmented).
+    pub free_space: usize,
+    /// Contiguous free space available.
+    pub contiguous_free: usize,
+    /// Fragmented (non-contiguous) free space.
+    pub fragmented_space: usize,
+}
+
+impl PageStats {
+    /// Calculate page utilization (0.0 - 1.0).
+    ///
+    /// This measures how much of the page is used by actual tuple data
+    /// and metadata (header + slots).
+    pub fn utilization(&self) -> f64 {
+        let used = self.tuple_bytes + (self.slot_count as usize * SLOT_SIZE) + SLOTTED_HEADER_SIZE;
+        used as f64 / PAGE_SIZE as f64
+    }
+
+    /// Calculate fill ratio (0.0 - 1.0).
+    ///
+    /// This measures what fraction of available space is used.
+    pub fn fill_ratio(&self) -> f64 {
+        let available = PAGE_SIZE - SLOTTED_HEADER_SIZE;
+        let used = self.tuple_bytes + (self.slot_count as usize * SLOT_SIZE);
+        used as f64 / available as f64
+    }
+
+    /// Calculate fragmentation ratio (0.0 - 1.0).
+    ///
+    /// Returns the fraction of free space that is fragmented.
+    pub fn fragmentation_ratio(&self) -> f64 {
+        if self.free_space == 0 {
+            0.0
+        } else {
+            self.fragmented_space as f64 / self.free_space as f64
+        }
+    }
+}
+
+/// Builder for efficiently inserting multiple tuples into a page.
+///
+/// This provides a convenient interface for bulk loading data into a page,
+/// automatically handling page full conditions.
+pub struct PageBuilder {
+    page: SlottedPage,
+}
+
+impl PageBuilder {
+    /// Create a new PageBuilder for a data page.
+    pub fn new(page_id: PageId) -> Self {
+        Self {
+            page: SlottedPage::new(page_id, SlottedPageType::Data),
+        }
+    }
+
+    /// Create a PageBuilder with a specific page type.
+    pub fn with_type(page_id: PageId, page_type: SlottedPageType) -> Self {
+        Self {
+            page: SlottedPage::new(page_id, page_type),
+        }
+    }
+
+    /// Try to insert a tuple into the page.
+    ///
+    /// Returns true if the tuple was inserted, false if the page is full.
+    pub fn try_insert(&mut self, tuple: &[u8]) -> bool {
+        self.page.insert(tuple).is_ok()
+    }
+
+    /// Insert a tuple, returning the slot number.
+    ///
+    /// Returns None if the page is full.
+    pub fn insert(&mut self, tuple: &[u8]) -> Option<u16> {
+        self.page.insert(tuple).ok()
+    }
+
+    /// Get the remaining contiguous space in the page.
+    pub fn remaining_space(&self) -> usize {
+        self.page.contiguous_free_space() as usize
+    }
+
+    /// Check if the page can fit a tuple of the given size.
+    pub fn can_fit(&self, tuple_len: usize) -> bool {
+        self.page.can_fit(tuple_len)
+    }
+
+    /// Get the current number of tuples in the page.
+    pub fn tuple_count(&self) -> usize {
+        self.page.tuple_count()
+    }
+
+    /// Build the final page, updating the checksum.
+    pub fn build(mut self) -> SlottedPage {
+        self.page.update_checksum();
+        self.page
+    }
+
+    /// Build the page without updating the checksum.
+    pub fn build_unchecked(self) -> SlottedPage {
+        self.page
     }
 }
 
@@ -1290,5 +1453,293 @@ mod tests {
         let cloned = page.clone();
         assert_eq!(cloned.page_id(), page.page_id());
         assert_eq!(cloned.get_tuple(0).unwrap(), page.get_tuple(0).unwrap());
+    }
+
+    // =========================================================================
+    // Fragmented space tests
+    // =========================================================================
+
+    #[test]
+    fn test_fragmented_space_empty_page() {
+        let page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+        assert_eq!(page.fragmented_space(), 0);
+    }
+
+    #[test]
+    fn test_fragmented_space_after_delete() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        page.insert(b"First tuple").unwrap();
+        let slot1 = page.insert(b"Second tuple to delete").unwrap();
+        page.insert(b"Third tuple").unwrap();
+
+        // Before delete: no fragmentation
+        assert_eq!(page.fragmented_space(), 0);
+
+        // Delete middle tuple
+        page.delete(slot1).unwrap();
+
+        // After delete: fragmented space should equal deleted tuple length
+        assert!(page.fragmented_space() > 0);
+    }
+
+    #[test]
+    fn test_fragmented_space_after_compact() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        page.insert(b"First").unwrap();
+        let slot1 = page.insert(b"Second").unwrap();
+        page.insert(b"Third").unwrap();
+
+        page.delete(slot1).unwrap();
+        assert!(page.fragmented_space() > 0);
+
+        page.compact().unwrap();
+        assert_eq!(page.fragmented_space(), 0);
+    }
+
+    // =========================================================================
+    // Needs compaction tests
+    // =========================================================================
+
+    #[test]
+    fn test_needs_compaction_empty_page() {
+        let page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+        assert!(!page.needs_compaction());
+    }
+
+    #[test]
+    fn test_needs_compaction_small_fragmentation() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        // Insert small tuples and delete one
+        page.insert(b"Small").unwrap();
+        let slot1 = page.insert(b"Delete").unwrap();
+        page.insert(b"Keep").unwrap();
+
+        page.delete(slot1).unwrap();
+
+        // Small fragmentation (< 1KB) should not trigger compaction
+        assert!(!page.needs_compaction());
+    }
+
+    #[test]
+    fn test_needs_compaction_large_fragmentation() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        // Fill most of the page so that fragmented space becomes > 25% of free space
+        let large_data = vec![0u8; 3000];
+        page.insert(&large_data).unwrap();
+        let slot1 = page.insert(&large_data).unwrap();
+        let slot2 = page.insert(&large_data).unwrap();
+        page.insert(&large_data).unwrap();
+
+        // Delete two tuples to create significant fragmentation (6KB)
+        page.delete(slot1).unwrap();
+        page.delete(slot2).unwrap();
+
+        // Fragmented space is now ~6KB
+        // Free space is ~6KB + some contiguous space
+        // 6KB fragmented / ~8KB total free > 25%, so compaction should be needed
+        let fragmented = page.fragmented_space();
+        let free = page.free_space();
+
+        // Verify our test setup: fragmented >= 1024 and fragmented > free/4
+        assert!(fragmented >= 1024, "fragmented={} should be >= 1024", fragmented);
+        assert!(page.needs_compaction(), "fragmented={}, free={}, need fragmented > {}", fragmented, free, free/4);
+    }
+
+    // =========================================================================
+    // PageStats tests
+    // =========================================================================
+
+    #[test]
+    fn test_page_stats_empty() {
+        let page = SlottedPage::new(PageId::new(0, 42), SlottedPageType::Data);
+        let stats = page.stats();
+
+        assert_eq!(stats.page_id, PageId::new(0, 42));
+        assert_eq!(stats.page_type, SlottedPageType::Data);
+        assert_eq!(stats.slot_count, 0);
+        assert_eq!(stats.tuple_count, 0);
+        assert_eq!(stats.tuple_bytes, 0);
+        assert!(stats.free_space > 0);
+        assert_eq!(stats.fragmented_space, 0);
+    }
+
+    #[test]
+    fn test_page_stats_with_tuples() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        page.insert(b"tuple one").unwrap();  // 9 bytes
+        page.insert(b"tuple two").unwrap();  // 9 bytes
+        page.insert(b"tuple three").unwrap(); // 11 bytes
+
+        let stats = page.stats();
+
+        assert_eq!(stats.slot_count, 3);
+        assert_eq!(stats.tuple_count, 3);
+        assert_eq!(stats.tuple_bytes, 9 + 9 + 11);
+    }
+
+    #[test]
+    fn test_page_stats_utilization() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        // Insert some data
+        let data = vec![0u8; 1000];
+        page.insert(&data).unwrap();
+
+        let stats = page.stats();
+        let utilization = stats.utilization();
+
+        // Utilization should be between 0 and 1
+        assert!(utilization > 0.0);
+        assert!(utilization < 1.0);
+
+        // Should account for header + slot + data
+        let expected_used = SLOTTED_HEADER_SIZE + SLOT_SIZE + 1000;
+        let expected_util = expected_used as f64 / PAGE_SIZE as f64;
+        assert!((utilization - expected_util).abs() < 0.001);
+    }
+
+    #[test]
+    fn test_page_stats_fill_ratio() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        let data = vec![0u8; 1000];
+        page.insert(&data).unwrap();
+
+        let stats = page.stats();
+        let fill = stats.fill_ratio();
+
+        assert!(fill > 0.0);
+        assert!(fill < 1.0);
+    }
+
+    #[test]
+    fn test_page_stats_fragmentation_ratio() {
+        let mut page = SlottedPage::new(PageId::new(0, 0), SlottedPageType::Data);
+
+        page.insert(b"First").unwrap();
+        let slot1 = page.insert(b"Second").unwrap();
+        page.insert(b"Third").unwrap();
+
+        // No fragmentation initially
+        let stats = page.stats();
+        assert_eq!(stats.fragmentation_ratio(), 0.0);
+
+        // Delete to create fragmentation
+        page.delete(slot1).unwrap();
+
+        let stats = page.stats();
+        assert!(stats.fragmentation_ratio() > 0.0);
+        assert!(stats.fragmentation_ratio() <= 1.0);
+    }
+
+    // =========================================================================
+    // PageBuilder tests
+    // =========================================================================
+
+    #[test]
+    fn test_page_builder_new() {
+        let builder = PageBuilder::new(PageId::new(0, 42));
+        assert!(builder.remaining_space() > 0);
+        assert_eq!(builder.tuple_count(), 0);
+    }
+
+    #[test]
+    fn test_page_builder_with_type() {
+        let builder = PageBuilder::with_type(PageId::new(0, 0), SlottedPageType::BTreeLeaf);
+        let page = builder.build();
+        assert_eq!(page.page_type(), SlottedPageType::BTreeLeaf);
+    }
+
+    #[test]
+    fn test_page_builder_try_insert() {
+        let mut builder = PageBuilder::new(PageId::new(0, 0));
+
+        assert!(builder.try_insert(b"First tuple"));
+        assert!(builder.try_insert(b"Second tuple"));
+        assert!(builder.try_insert(b"Third tuple"));
+
+        assert_eq!(builder.tuple_count(), 3);
+    }
+
+    #[test]
+    fn test_page_builder_insert() {
+        let mut builder = PageBuilder::new(PageId::new(0, 0));
+
+        let slot0 = builder.insert(b"First");
+        let slot1 = builder.insert(b"Second");
+
+        assert_eq!(slot0, Some(0));
+        assert_eq!(slot1, Some(1));
+    }
+
+    #[test]
+    fn test_page_builder_can_fit() {
+        let builder = PageBuilder::new(PageId::new(0, 0));
+
+        assert!(builder.can_fit(100));
+        assert!(builder.can_fit(1000));
+        assert!(!builder.can_fit(PAGE_SIZE)); // Too large
+    }
+
+    #[test]
+    fn test_page_builder_fill_page() {
+        let mut builder = PageBuilder::new(PageId::new(0, 0));
+
+        let large_data = vec![0u8; 4000];
+        let mut count = 0;
+
+        while builder.try_insert(&large_data) {
+            count += 1;
+        }
+
+        // Should fit at least 3 large tuples
+        assert!(count >= 3);
+
+        // Next insert should fail
+        assert!(!builder.try_insert(&large_data));
+        assert!(builder.insert(&large_data).is_none());
+    }
+
+    #[test]
+    fn test_page_builder_build() {
+        let mut builder = PageBuilder::new(PageId::new(0, 42));
+
+        builder.try_insert(b"First tuple");
+        builder.try_insert(b"Second tuple");
+
+        let page = builder.build();
+
+        assert_eq!(page.page_id(), PageId::new(0, 42));
+        assert_eq!(page.tuple_count(), 2);
+        assert!(page.verify_checksum());
+    }
+
+    #[test]
+    fn test_page_builder_build_unchecked() {
+        let mut builder = PageBuilder::new(PageId::new(0, 0));
+
+        builder.try_insert(b"Test");
+
+        let page = builder.build_unchecked();
+
+        // Checksum was not computed
+        assert!(!page.verify_checksum());
+    }
+
+    #[test]
+    fn test_page_builder_remaining_space() {
+        let mut builder = PageBuilder::new(PageId::new(0, 0));
+
+        let initial_space = builder.remaining_space();
+
+        builder.try_insert(b"Some data here");
+
+        // Space should decrease
+        assert!(builder.remaining_space() < initial_space);
     }
 }
