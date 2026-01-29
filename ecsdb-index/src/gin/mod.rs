@@ -15,6 +15,7 @@
 //!
 //! ```rust,ignore
 //! use ecsdb_index::gin::{GinIndex, PropertyPath, PropertyValue, JsonExtractor};
+//! use ecsdb_index::gin::operations::{GinQuery, GinCondition};
 //!
 //! // Create an index
 //! let index = GinIndex::new("player_props");
@@ -24,14 +25,22 @@
 //! let value = PropertyValue::String("active".into());
 //! index.insert(entity_id, path, value);
 //!
-//! // Query
-//! let entities = index.lookup(&path, &value);
+//! // Query with fluent API
+//! let result = GinQuery::new(&index)
+//!     .filter(GinCondition::eq(path, value))
+//!     .execute()
+//!     .unwrap();
 //! ```
 //!
-//! # Implementation: TICKET-06-010
+//! # Implementation: TICKET-06-010, TICKET-06-011
 
+pub mod operations;
 pub mod structure;
 
+pub use operations::{
+    CombineMode, GinAggregator, GinBulkUpdater, GinCondition, GinOperator, GinQuery,
+    GinQueryResult, GinQueryStats,
+};
 pub use structure::{
     ComponentId, EntityId, GinIndex, GinKey, GinStats, JsonExtractor, OrderedFloat, PostingList,
     PropertyPath, PropertyValue,
